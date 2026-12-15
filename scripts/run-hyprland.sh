@@ -1,5 +1,5 @@
 #!/bin/sh
-# Launch the project from a logged-in TTY, without installing dotfiles.
+# Launch KawiilWM from a logged-in TTY, without installing dotfiles.
 set -eu
 
 if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || ! [ -t 0 ]; then
@@ -11,4 +11,21 @@ KAWIILWM_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
 export KAWIILWM_ROOT
 # Keep the candidate Power menu inert for a trial session.
 export CHAACUX_POWER_PREVIEW=1
-exec start-hyprland -- --config "$KAWIILWM_ROOT/config/hyprland/hyprland.lua"
+config="$KAWIILWM_ROOT/config/hyprland/hyprland.lua"
+
+if command -v start-hyprland >/dev/null 2>&1; then
+    set -- start-hyprland -- --config "$config"
+elif command -v Hyprland >/dev/null 2>&1; then
+    set -- Hyprland --config "$config"
+else
+    printf '%s\n' 'Hyprland is not installed on PATH.' >&2
+    exit 1
+fi
+
+# Non-systemd hosts (such as Void Linux / runit) need a session D-Bus for
+# mako, portals, polkit prompts, and secret-tool / gnome-keyring.
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- "$@"
+fi
+
+exec "$@"

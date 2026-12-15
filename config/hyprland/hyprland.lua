@@ -25,6 +25,7 @@ local copper = "rgba(c48b59aa)"
 
 local terminal = 'ghostty --theme="$KAWIILWM_ROOT/config/ghostty/Xibalba"'
 local launcher = 'fuzzel --config "$KAWIILWM_ROOT/config/fuzzel/fuzzel.ini"'
+local creative = os.getenv("KAWIILWM_PROFILE") == "creative"
 
 -- Compartments: workspace id -> name and wallpaper (config/wallpaper/compartments).
 local walls = root .. "/config/wallpaper/compartments/"
@@ -64,13 +65,38 @@ local function shell_quote(path)
     return "'" .. path:gsub("'", "'\\''") .. "'"
 end
 
+local function file_exists(path)
+    local handle = io.open(path, "r")
+    if handle then
+        handle:close()
+        return true
+    end
+    return false
+end
+
+local function find_executable(candidates)
+    for _, path in ipairs(candidates) do
+        if file_exists(path) then return path end
+    end
+    return nil
+end
+
+-- Prefer awww (Fedora) and fall back to swww (Void Linux).
+local wall_tool = find_executable({
+    "/usr/bin/awww", "/usr/local/bin/awww",
+    "/usr/bin/swww", "/usr/local/bin/swww",
+})
+local wall_cmd = wall_tool and (wall_tool:match("swww$") and "swww" or "awww") or "awww"
+local wall_daemon = wall_cmd .. "-daemon"
+local bar_config = creative and "hyprland-creative.json" or "hyprland.json"
+
 -- Show a compartment's wallpaper with a short fade. An image that is not 16:9
 -- can set `fill` (hex colour) to be fitted on that colour instead of cropped.
 local function show_wallpaper(id)
     local c = compartments[id] or (provider_workspaces[id] and compartments[2])
     if not c then return end
     local resize = c.fill and (" --resize fit --fill-color " .. c.fill) or ""
-    hl.exec_cmd("awww img --transition-type fade --transition-duration 0.4" .. resize
+    hl.exec_cmd(wall_cmd .. " img --transition-type fade --transition-duration 0.4" .. resize
         .. " " .. shell_quote(c.wallpaper))
 end
 
@@ -80,24 +106,41 @@ end
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 -- Secondary (AOC 2460G4) mirrors the main AOC 32G1WG4. Delete this line to
 -- return to an extended desktop.
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1, mirror = "HDMI-A-2" })
+if not creative then
+    hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1, mirror = "HDMI-A-2" })
+end
 
 ---------------
 -- AUTOSTART
 ---------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd("/usr/bin/waybar -c \"$CHAACUX_ROOT/config/waybar/hyprland.json\" -s \"$CHAACUX_ROOT/config/waybar/style.css\"")
+    -- On non-systemd hosts (e.g. Void/runit), start user audio and Secret Service daemons.
+    hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v pipewire >/dev/null || pgrep -x pipewire >/dev/null || exec pipewire'")
+    hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v gnome-keyring-daemon >/dev/null || pgrep -x gnome-keyring-daemon >/dev/null || gnome-keyring-daemon --start --components=secrets'")
+    hl.exec_cmd('/usr/bin/waybar -c "$CHAACUX_ROOT/config/waybar/' .. bar_config
+        .. '" -s "$CHAACUX_ROOT/config/waybar/style.css"')
     hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/components/ribbon/shell.py"')
     hl.exec_cmd("/usr/bin/mako -c \"$CHAACUX_ROOT/config/mako/config\"")
-    hl.exec_cmd("/usr/libexec/kf6/polkit-kde-authentication-agent-1")
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sleep 1 && awww img " .. shell_quote(compartments[1].wallpaper))
+    local polkit_agent = find_executable({
+        "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
+        "/usr/libexec/polkit-kde-authentication-agent-1",
+        "/usr/libexec/polkit-gnome-authentication-agent-1",
+    })
+    if polkit_agent then
+        hl.exec_cmd(polkit_agent)
+    end
+    hl.exec_cmd(wall_daemon)
+    if not creative then
+        hl.exec_cmd("sleep 1 && " .. wall_cmd .. " img " .. shell_quote(compartments[1].wallpaper))
+    end
 end)
 
 -- Unassigned workspaces keep the previous wallpaper.
-hl.on("workspace.active", function(ws)
-    if ws and not ws.special then show_wallpaper(ws.id) end
-end)
+if not creative then
+    hl.on("workspace.active", function(ws)
+        if ws and not ws.special then show_wallpaper(ws.id) end
+    end)
+end
 
 ---------------
 -- LOOK AND FEEL
@@ -145,12 +188,13 @@ hl.animation({ leaf = "global",     enabled = true, speed = 8, bezier = "default
 hl.animation({ leaf = "windows",    enabled = true, speed = 4, bezier = "easeOutQuint" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slidevert" })
 
-for id, c in pairs(compartments) do
-    hl.workspace_rule({ workspace = tostring(id), default_name = c.name, persistent = true })
-end
-
-for id, workspace in pairs(provider_workspaces) do
-    hl.workspace_rule({ workspace = tostring(id), default_name = workspace.name, persistent = true })
+if not creative then
+    for id, c in pairs(compartments) do
+        hl.workspace_rule({ workspace = tostring(id), default_name = c.name, persistent = true })
+    end
+    for id, workspace in pairs(provider_workspaces) do
+        hl.workspace_rule({ workspace = tostring(id), default_name = workspace.name, persistent = true })
+    end
 end
 
 ---------------
@@ -186,13 +230,17 @@ bind("CTRL + F",  hl.dsp.layout("fit active"))
 bind("SHIFT + F", hl.dsp.window.fullscreen())
 bind("V",         hl.dsp.window.float({ action = "toggle" }))
 
--- Workspaces 1-9 and moving the focused window to them.
-for i = 1, 9 do
-    bind(tostring(i),            hl.dsp.focus({ workspace = i }))
-    bind("CTRL + " .. i,         hl.dsp.window.move({ workspace = i }))
-end
-for id, workspace in pairs(provider_workspaces) do
-    bind("SHIFT + " .. id, hl.dsp.exec_cmd(workspace.launch))
+if creative then
+    dofile(root .. "/config/hyprland/creative.lua")(root, wall_cmd, bind, shell_quote)
+else
+    -- Workspaces 1-9 and moving the focused window to them.
+    for i = 1, 9 do
+        bind(tostring(i),    hl.dsp.focus({ workspace = i }))
+        bind("CTRL + " .. i, hl.dsp.window.move({ workspace = i }))
+    end
+    for id, workspace in pairs(provider_workspaces) do
+        bind("SHIFT + " .. id, hl.dsp.exec_cmd(workspace.launch))
+    end
 end
 bind("Page_Down", hl.dsp.focus({ workspace = "e+1" }))
 bind("Page_Up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -234,11 +282,13 @@ end
 -- Video stays opaque even when windowed.
 hl.window_rule({ name = "opaque-video", match = { class = "^(vlc|mpv)$" }, opacity = "1.0 override 1.0 override" })
 
-place("media-browser",   "^(org\\.mozilla\\.firefox|vlc)$",                          "1")
-place("system-tools",    "^(org\\.gnome\\.(SystemMonitor|DiskUtility|baobab|Settings)|org\\.pulseaudio\\.pavucontrol|nvidia-settings)$", "3")
-place("private-apps",    "^(Tor Browser|org\\.kde\\.kleopatra|FeatherWallet)$",       "4")
 place("scratchpad-vault", "^(org\\.keepassxc\\.KeePassXC)$",                           "special:scratchpad")
 
-for id, workspace in pairs(provider_workspaces) do
-    place("dev-provider-" .. id, workspace.class, tostring(id))
+if not creative then
+    place("media-browser",   "^(org\\.mozilla\\.firefox|vlc)$",                          "1")
+    place("system-tools",    "^(org\\.gnome\\.(SystemMonitor|DiskUtility|baobab|Settings)|org\\.pulseaudio\\.pavucontrol|nvidia-settings)$", "3")
+    place("private-apps",    "^(Tor Browser|org\\.kde\\.kleopatra|FeatherWallet)$",       "4")
+    for id, workspace in pairs(provider_workspaces) do
+        place("dev-provider-" .. id, workspace.class, tostring(id))
+    end
 end
