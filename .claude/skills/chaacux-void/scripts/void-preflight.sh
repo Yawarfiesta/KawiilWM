@@ -61,7 +61,7 @@ for v in XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_RUNTIME_DIR WAYLAND_DISPLAY HY
 done
 
 section "KawiilWM binaries (Hyprland + Ribbon + Council)"
-for b in Hyprland hyprctl waybar mako fuzzel ghostty swaylock grim wl-copy \
+for b in Hyprland hyprctl waybar mako notify-send fuzzel ghostty swaylock grim wl-copy \
          wpctl playerctl pavucontrol qt6ct xdg-open python3 dbus-run-session \
          loginctl pipewire wireplumber bluetoothctl secret-tool gnome-keyring-daemon; do
     p=$(command -v "$b" 2>/dev/null || true)

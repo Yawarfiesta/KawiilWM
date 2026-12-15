@@ -16,7 +16,7 @@ transaction before accepting):
 
 ```sh
 xbps-install -S \
-  Waybar mako fuzzel ghostty swaylock grim wl-clipboard swww qt6ct \
+  Waybar mako libnotify fuzzel ghostty swaylock grim wl-clipboard swww qt6ct \
   dbus elogind polkit polkit-kde-agent gnome-keyring libsecret \
   pipewire wireplumber pavucontrol playerctl bluez \
   xdg-utils xdg-desktop-portal xdg-desktop-portal-gtk \
