@@ -86,6 +86,12 @@ class Desktop:
         self.council = self.settings = None
         self.opened = False
         self.dock = layer("chaacux-medallion", EDGE.TOP)
+        if os.getenv("KAWIILWM_PROFILE") == "creative":
+            # On narrow outputs, give the bar's workspace and status buttons
+            # the full top edge. Zone zero places the dock below Waybar.
+            monitor = Gdk.Display.get_default().get_monitor(0)
+            if monitor and monitor.get_geometry().width < 960:
+                Layer.set_exclusive_zone(self.dock, 0)
         app.add_window(self.dock)
         self.dock.connect("key-press-event", self.on_key)
         self.canvas = Gtk.Fixed()

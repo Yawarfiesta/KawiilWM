@@ -32,6 +32,10 @@ config = Path("config/hyprland/hyprland.lua").read_text()
 for filename in re.findall(r'wallpaper = walls \.\. "([^"]+)"', config):
     if not (Path("config/wallpaper/compartments") / filename).is_file():
         raise SystemExit(f"Missing compartment wallpaper: {filename}")
+creative = Path("config/hyprland/creative.lua").read_text()
+for filename in re.findall(r'(?:wallpaper|obsidian) = "/([^"]+)"', creative):
+    if not Path(filename).is_file():
+        raise SystemExit(f"Missing creative workspace wallpaper: {filename}")
 PY
 
 for suite in components/tzolkin components/diagnostics components/realm-preview \
@@ -41,12 +45,15 @@ do
 done
 
 if command -v Hyprland >/dev/null 2>&1; then
-    config=$(Hyprland --verify-config -c "$PWD/config/hyprland/hyprland.lua" 2>&1) || {
-        printf '%s\n' "$config" >&2
-        exit 1
-    }
-    printf '%s\n' "$config"
-    printf '%s\n' "$config" | grep -Fxq 'config ok'
+    for profile in compartments creative; do
+        printf 'Checking Hyprland profile %s\n' "$profile"
+        config=$(KAWIILWM_PROFILE="$profile" Hyprland --verify-config -c "$PWD/config/hyprland/hyprland.lua" 2>&1) || {
+            printf '%s\n' "$config" >&2
+            exit 1
+        }
+        printf '%s\n' "$config"
+        printf '%s\n' "$config" | grep -Fxq 'config ok'
+    done
 else
     printf '%s\n' 'Skipped Hyprland config validation (Hyprland unavailable).'
 fi

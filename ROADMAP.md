@@ -4,6 +4,10 @@
 
 Hyprland is the KawiilWM session. [Niri experiments](prototypes/niri-reference/README.md) are archived.
 
+The [creative workspace candidate](config/hyprland/creative.md) introduces the
+twelve-workspace ChaacUX layout on Fedora. Its trial covers orientation,
+keyboard navigation, capture, return, and static workspace artwork.
+
 1. Trial the consolidated Hyprland session at login. Verify the four
    compartments, wallpaper transitions, Ribbon and medallion, Waybar panels,
    app routing, scratchpad, lock, and the monitor layout. Rehearse rollback

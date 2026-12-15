@@ -7,6 +7,8 @@ Power, Bluetooth, and Diagnostics panels and displays Tzolk’in. The Ribbon
 opens a local Council planner. It uses existing preferences in
 `$XDG_CONFIG_HOME/chaacux/ribbon.json` (default `~/.config/chaacux/ribbon.json`).
 
+For the twelve-workspace layout, see the [creative workspace candidate](creative.md).
+
 ## Compartments
 
 Workspaces 1-4 are practical compartments, always shown in Waybar by name.

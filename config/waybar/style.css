@@ -25,6 +25,13 @@ window#waybar {
   margin-bottom: 12px;
 }
 
+window#waybar.chaacux-creative .modules-center {
+  background: none;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+
 .modules-center,
 #custom-power-menu,
 #custom-tzolkin image {
@@ -149,7 +156,8 @@ window#waybar {
   background-color: @slate;
 }
 
-#workspaces button.active {
+#workspaces button.active,
+window#waybar.chaacux-creative #workspaces button.visible {
   border-bottom-color: @jade;
   color: @jade;
 }

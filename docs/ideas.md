@@ -16,6 +16,15 @@
   with Escape. Show the available history during the first hour and leave
   gaps where data is missing.
 
+# Creative workspace parking lot
+
+- Consider a manual reduced-motion switch after the static wallpaper fades
+  have been tried in a normal session.
+- Revisit a minimal portrait status strip once Read, Dialogue, Memory, and
+  Witness have been used on the physical display.
+- Defer shaders, complex animations, reactive wallpaper, and new wallpaper
+  infrastructure until the functional baseline has been accepted.
+
 # KawiilWM compositor
 
 - Build KawiilWM as a new Wayland compositor, named for K’awiil (God K). This
