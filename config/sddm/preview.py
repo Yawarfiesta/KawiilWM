@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Open the ChaacUX greeter in a regular window with inert SDDM substitutes."""
+"""Open the KawiilWM greeter in a regular window with inert SDDM substitutes."""
 
 import argparse
 from pathlib import Path
 import sys
 import tempfile
 
+from PySide6 import QtMultimedia  # noqa: F401 - register QtMultimedia QML types
 from PySide6.QtCore import (
     QAbstractListModel, QModelIndex, QObject, Property, QSettings, QSize,
     Qt, QTimer, QUrl, Signal, Slot,
@@ -13,7 +14,7 @@ from PySide6.QtCore import (
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQuick import QQuickView
 
-from stage import DEFAULT_PACK, stage
+from stage import DEFAULT_VIDEO, stage
 
 
 class ThemeConfig(QObject):
@@ -28,7 +29,7 @@ class ThemeConfig(QObject):
 
 
 class PreviewSessions(QAbstractListModel):
-    names = ("Niri", "GNOME", "GNOME Classic")
+    names = ("Hyprland", "GNOME", "GNOME Classic")
     name_role = Qt.ItemDataRole.UserRole + 1
 
     @Property(int, constant=True)
@@ -59,7 +60,7 @@ class PreviewSddm(QObject):
 
     @Property(str, constant=True)
     def hostName(self):
-        return "CHAAC"
+        return "KAWIIL"
 
     @Property(bool, constant=True)
     def canReboot(self):
@@ -85,14 +86,14 @@ class PreviewSddm(QObject):
 
 def load_view(directory: Path, width: int, height: int) -> QQuickView:
     view = QQuickView()
-    view.setTitle("ChaacUX Three Realms — simulated greeter")
+    view.setTitle("KawiilWM — simulated greeter")
     view.setResizeMode(QQuickView.ResizeMode.SizeRootObjectToView)
     size = QSize(width, height)
     view.setMinimumSize(size)
     view.setMaximumSize(size)
     view.resize(width, height)
     proxy = PreviewSddm(view)
-    proxy.simulatedPower.connect(lambda name: view.setTitle(f"ChaacUX preview — simulated {name}"))
+    proxy.simulatedPower.connect(lambda name: view.setTitle(f"KawiilWM preview — simulated {name}"))
     for key, value in {
         "config": ThemeConfig(directory, view),
         "sddm": proxy,
@@ -118,16 +119,16 @@ def dimensions(value: str) -> tuple[int, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--theme", type=Path, help="Open an already staged theme (including its .user override)")
-    parser.add_argument("--pack", type=Path, default=DEFAULT_PACK)
+    parser.add_argument("--video", type=Path, default=DEFAULT_VIDEO)
     parser.add_argument("--size", type=dimensions, default=(1024, 576))
     args = parser.parse_args()
     app = QGuiApplication([sys.argv[0]])
-    with tempfile.TemporaryDirectory(prefix="chaacux-sddm-preview-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="kawiilwm-sddm-preview-") as scratch:
         theme = args.theme.expanduser().resolve() if args.theme else Path(scratch) / "theme"
         if not args.theme:
             try:
-                stage(args.pack.expanduser(), theme)
-            except OSError as error:
+                stage(args.video.expanduser(), theme)
+            except (OSError, RuntimeError) as error:
                 print(f"preview.py: {error}", file=sys.stderr)
                 return 1
         view = load_view(theme, *args.size)

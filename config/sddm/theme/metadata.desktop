@@ -1,10 +1,10 @@
 [SddmGreeterTheme]
-Name=ChaacUX Three Realms
-Description=One login scene with Celestial, Terrestrial, and Xibalba palettes
-Author=ChaacUX
+Name=KawiilWM
+Description=KawiilWM obsidian login screen with looping voxel backdrop
+Author=KawiilWM
 Type=sddm-theme
-Theme-Id=chaacux-three-realms
-Version=0.1
+Theme-Id=kawiilwm
+Version=0.2
 Theme-API=2.0
 QtVersion=6
 MainScript=Main.qml

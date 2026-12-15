@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Drive the staged QML greeter with Qt mouse and keyboard events."""
+"""Drive the staged KawiilWM QML greeter with Qt mouse and keyboard events."""
 
 import argparse
 from contextlib import contextmanager
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 
 from PySide6.QtCore import QObject, QPointF, Qt
@@ -11,15 +13,10 @@ from PySide6.QtGui import QColor, QGuiApplication, QImage
 from PySide6.QtTest import QTest
 
 from preview import load_view
-from stage import DEFAULT_PACK, REALMS, stage
+from stage import DEFAULT_VIDEO, stage
 
 K = Qt.Key
 MOD = Qt.KeyboardModifier
-PALETTES = (
-    ("#162A39", "#EAC978"),
-    ("#142821", "#7BC4A5"),
-    ("#231E30", "#DF8F64"),
-)
 
 
 @contextmanager
@@ -30,7 +27,7 @@ def opened(theme, size, warnings):
     view.show()
     try:
         assert QTest.qWaitForWindowExposed(view, 4000), "Preview window did not open"
-        QTest.qWait(160)
+        QTest.qWait(180)
         assert (view.width(), view.height()) == size, (view.width(), view.height())
         yield view
     finally:
@@ -43,7 +40,6 @@ def find(view, name):
     item = view.rootObject().findChild(QObject, name)
     if item is not None:
         return item
-    # Repeater delegates can be visual children without being QObject children.
     items = [view.rootObject()]
     while items:
         item = items.pop()
@@ -59,55 +55,114 @@ def focused(view, name):
 
 def key(view, code, modifier=MOD.NoModifier):
     QTest.keyClick(view, code, modifier)
-    QTest.qWait(35)
+    QTest.qWait(40)
 
 
 def mouse(view, name):
     item = find(view, name)
     point = item.mapToScene(QPointF(item.width() / 2, item.height() / 2)).toPoint()
     QTest.mouseClick(view, Qt.MouseButton.LeftButton, MOD.NoModifier, point)
-    QTest.qWait(60)
+    QTest.qWait(65)
 
 
-def expect_realm(view, index):
-    root = view.rootObject()
-    assert root.property("realmIndex") == index
-    panel, accent = PALETTES[index]
-    assert root.property("surface") == QColor(panel)
-    assert root.property("accent") == QColor(accent)
-    assert find(view, "panel").property("color").alpha() == 255
-    assert [find(view, name).property("selected") for name in REALMS] == [
-        number == index for number in range(len(REALMS))
-    ]
+def wait_until(predicate, timeout_ms=2500, step_ms=50):
+    elapsed = 0
+    while elapsed < timeout_ms:
+        if predicate():
+            return True
+        QTest.qWait(step_ms)
+        elapsed += step_ms
+    return predicate()
 
 
-def artwork_matches(view, theme, index):
+def verify_staged_media(theme: Path):
+    backdrop = theme / "artwork" / "backdrop.mp4"
+    poster = theme / "artwork" / "poster.png"
+    assert backdrop.is_file(), f"Missing staged backdrop: {backdrop}"
+    assert poster.is_file(), f"Missing staged poster: {poster}"
+    assert not QImage(str(poster)).isNull(), f"Unreadable poster: {poster}"
+
+    if shutil.which("ffprobe"):
+        probe = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "stream=codec_type",
+                "-of",
+                "csv=p=0",
+                str(backdrop),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        streams = [line.strip() for line in probe.stdout.splitlines() if line.strip()]
+        assert "video" in streams, streams
+        assert "audio" not in streams, f"Audio stream was not stripped: {streams}"
+
+
+def backdrop_matches(view, theme):
     screen = view.grabWindow()
     assert not screen.isNull()
     assert abs(screen.width() / screen.height() - 16 / 9) < 0.005
-    art = QImage(str(theme / "artwork" / REALMS[index] / "composite.png"))
-    assert not art.isNull()
-    # Compare averaged samples near both edges and the center against the original PNG.
-    # These are below the seam, outside the sign-in panel, and above the footer gradient.
-    for x_fraction in (0.017, 0.50, 0.978):
-        x, y = round(screen.width() * x_fraction), round(screen.height() * 0.716)
-        src_x = round(art.width() * x / screen.width())
-        src_y = round(art.height() * (y - (screen.height() - screen.width() / 3)) / (screen.width() / 3))
-        def mean(image, x, y, radius):
-            colors = [image.pixelColor(x + dx, y + dy).getRgb()[:3]
-                      for dx in range(-radius, radius + 1) for dy in range(-radius, radius + 1)]
-            return [sum(channel) / len(colors) for channel in zip(*colors)]
-        actual, source = mean(screen, x, y, 3), mean(art, src_x, src_y, 6)
-        assert max(abs(a - b) for a, b in zip(actual, source)) < 28, (REALMS[index], x_fraction, actual, source)
+    poster = QImage(str(theme / "artwork" / "poster.png"))
+    assert not poster.isNull()
+
+    def mean(image, cx, cy, radius):
+        colors = [
+            image.pixelColor(cx + dx, cy + dy).getRgb()[:3]
+            for dx in range(-radius, radius + 1)
+            for dy in range(-radius, radius + 1)
+        ]
+        return [sum(channel) / len(colors) for channel in zip(*colors)]
+
+    # Sample the unobstructed right half (outside the left scrim and above the footer scrim).
+    for x_fraction, y_fraction in ((0.64, 0.35), (0.72, 0.50), (0.88, 0.40)):
+        sx = round(screen.width() * x_fraction)
+        sy = round(screen.height() * y_fraction)
+        px = round(poster.width() * x_fraction)
+        py = round(poster.height() * y_fraction)
+        actual = mean(screen, sx, sy, 3)
+        expected = mean(poster, px, py, 6)
+        assert max(abs(a - b) for a, b in zip(actual, expected)) < 32, (
+            x_fraction,
+            y_fraction,
+            actual,
+            expected,
+        )
     return screen
 
 
 def test_interactions(view, theme, screenshots):
+    root = view.rootObject()
+    assert root.property("animated") is True
+    assert wait_until(
+        lambda: root.property("hasVideo") and root.property("videoPlaying") and root.property("videoPosition") > 0
+    ), (
+        root.property("hasVideo"),
+        root.property("videoPlaying"),
+        root.property("videoPosition"),
+        root.property("videoFailed"),
+    )
+    assert root.property("videoFailed") is False
+
+    panel = find(view, "panel")
+    auth_column = find(view, "authColumn")
+    assert panel.property("color") == QColor("#111619")
+    assert panel.property("color").alpha() == 255
+    assert auth_column.x() + auth_column.width() < root.width() * 0.48
+
+    screen = backdrop_matches(view, theme)
+    if screenshots:
+        assert screen.save(str(screenshots / "desktop-1024x576.png"))
+
     focused(view, "password")
     account = find(view, "account")
     password = find(view, "password")
     session = find(view, "session")
-    expect_realm(view, 0)
+
     key(view, K.Key_Backtab)
     focused(view, "account")
     key(view, K.Key_A, MOD.ControlModifier)
@@ -118,10 +173,12 @@ def test_interactions(view, theme, screenshots):
     for letter in (K.Key_M, K.Key_O, K.Key_C, K.Key_K):
         key(view, letter)
     assert password.property("displayText") != password.property("text")
+
     frame = view.grabWindow()
     scale = frame.width() / view.width()
     edge = password.mapToScene(QPointF(password.width() / 2, 1))
     assert frame.pixelColor(round(edge.x() * scale), round(edge.y() * scale)) == QColor("#E5DDC9")
+
     key(view, K.Key_Tab)
     focused(view, "submit")
     key(view, K.Key_Tab)
@@ -133,33 +190,31 @@ def test_interactions(view, theme, screenshots):
     assert session.property("highlightedIndex") == 1
     key(view, K.Key_Return)
     assert session.property("currentIndex") == 1, session.property("currentIndex")
-    key(view, K.Key_Tab)
-    focused(view, "celestial")
-    key(view, K.Key_Right)
-    focused(view, "terrestrial")
-    expect_realm(view, 1)
-    mouse(view, "xibalba")
-    expect_realm(view, 2)
-    mouse(view, "xibalba")
-    expect_realm(view, 2)
-    assert account.property("text") == "sky"
-    assert password.property("text") == "mock"
-    assert session.property("currentText") == "GNOME"
 
-    for index, realm in enumerate(REALMS):
-        mouse(view, realm)
-        expect_realm(view, index)
-        screen = artwork_matches(view, theme, index)
-        if screenshots:
-            assert screen.save(str(screenshots / f"{realm}.png"))
-    assert (account.property("text"), password.property("text"), session.property("currentIndex")) == ("sky", "mock", 1)
+    # Toggle motion off and back on while preserving form state.
+    key(view, K.Key_Tab)
+    focused(view, "motionToggle")
+    key(view, K.Key_Space)
+    assert root.property("animated") is False
+    assert wait_until(lambda: root.property("videoPlaying") is False)
+    if screenshots:
+        assert view.grabWindow().save(str(screenshots / "paused-1024x576.png"))
+    assert (account.property("text"), password.property("text"), session.property("currentText")) == (
+        "sky",
+        "mock",
+        "GNOME",
+    )
+    mouse(view, "motionToggle")
+    assert root.property("animated") is True
+    assert wait_until(lambda: root.property("videoPlaying") is True)
+
     mouse(view, "submit")
     QTest.qWait(300)
-    assert view.rootObject().property("notice") == "Sign-in accepted."
+    assert root.property("notice") == "Sign-in accepted."
     assert not password.property("text")
     mouse(view, "submit")
     QTest.qWait(300)
-    assert view.rootObject().property("notice") == "Sign-in failed. Try again."
+    assert root.property("notice") == "Sign-in failed. Try again."
     focused(view, "password")
 
     mouse(view, "power")
@@ -172,6 +227,7 @@ def test_interactions(view, theme, screenshots):
     assert not find(view, "confirmation").property("visible")
     focused(view, "power")
     assert "simulated restart" not in view.title()
+
     mouse(view, "power")
     key(view, K.Key_Down)
     key(view, K.Key_Return)
@@ -179,22 +235,22 @@ def test_interactions(view, theme, screenshots):
     focused(view, "confirmPower")
     key(view, K.Key_Return)
     assert "simulated restart" in view.title()
-    print("1024×576: all palettes, full-width artwork, form persistence, keyboard session picker, and simulated actions passed")
+    print("1024×576: video loop, unobstructed right backdrop, motion toggle, keyboard flow, and simulated actions passed")
 
 
 def test_compact(view, screenshots):
     root = view.rootObject()
-    body, panel, footer = (find(view, key) for key in ("body", "panel", "footer"))
-    identity = find(view, "identity")
-    if root.property("stacked"):
-        assert panel.y() >= identity.y() + identity.height()
+    body, auth_column, footer = (find(view, name) for name in ("body", "authColumn", "footer"))
+    motion_toggle, power = find(view, "motionToggle"), find(view, "power")
+
+    if not root.property("compact"):
+        assert auth_column.x() + auth_column.width() < root.width() * 0.48
     else:
-        assert panel.x() >= identity.x() + identity.width()
-    power, xibalba = find(view, "power"), find(view, "xibalba")
-    assert xibalba.mapToScene(QPointF()).x() + xibalba.width() < power.mapToScene(QPointF()).x()
+        assert auth_column.x() >= 0 and auth_column.x() + auth_column.width() <= root.width()
+
+    assert motion_toggle.mapToScene(QPointF()).x() + motion_toggle.width() < power.mapToScene(QPointF()).x()
     assert body.height() < footer.y()
 
-    # Tab through the clipped body: focus must scroll the session picker fully into view.
     focused(view, "password")
     key(view, K.Key_Tab)
     key(view, K.Key_Tab)
@@ -206,37 +262,74 @@ def test_compact(view, screenshots):
     assert find(view, "sessionPopup").property("visible")
     key(view, K.Key_Escape)
     key(view, K.Key_Tab)
-    focused(view, "celestial")
-    key(view, K.Key_Left)
-    expect_realm(view, 2)
+    focused(view, "motionToggle")
     if screenshots:
         assert view.grabWindow().save(str(screenshots / f"compact-{view.width()}x{view.height()}.png"))
     print(f"{view.width()}×{view.height()}: compact focus order, scrolling, popup, and footer fit passed")
 
 
+def make_synthetic_video(target: Path) -> Path:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=size=640x360:rate=24:duration=2",
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=48000:cl=stereo",
+            "-t",
+            "2",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            str(target),
+        ],
+        check=True,
+    )
+    return target
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, default=DEFAULT_PACK)
+    parser.add_argument("--video", type=Path, default=DEFAULT_VIDEO)
+    parser.add_argument("--synthetic", action="store_true", help="Generate a short synthetic MP4 instead of using --video")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
-    app = QGuiApplication(["chaacux-greeter-test"])
+    app = QGuiApplication(["kawiilwm-greeter-test"])
     warnings = []
-    with tempfile.TemporaryDirectory(prefix="chaacux-sddm-test-") as scratch:
-        theme = Path(scratch) / "theme"
-        stage(args.pack, theme)
+    with tempfile.TemporaryDirectory(prefix="kawiilwm-sddm-test-") as scratch:
+        scratch_dir = Path(scratch)
+        video = make_synthetic_video(scratch_dir / "synthetic.mp4") if args.synthetic else args.video.expanduser()
+        theme = scratch_dir / "theme"
+        stage(video, theme)
+        verify_staged_media(theme)
         with opened(theme, (1024, 576), warnings) as view:
             test_interactions(view, theme, args.screenshots)
         for size in ((640, 360), (360, 600), (280, 245)):
             with opened(theme, size, warnings) as view:
                 test_compact(view, args.screenshots)
         override = theme / "theme.conf.user"
-        for name, expected in (("teRRestrial", 1), ("Xibalba", 2), ("invalid", 0)):
-            override.write_text(f"[General]\nRealm={name}\n", encoding="utf-8")
+        for setting, expected in (("false", False), ("0", False), ("true", True), ("invalid", True)):
+            override.write_text(f"[General]\nAnimated={setting}\n", encoding="utf-8")
             with opened(theme, (640, 360), warnings) as view:
-                expect_realm(view, expected)
-        print("theme.conf.user: both overrides and the invalid-name fallback passed")
+                root = view.rootObject()
+                assert root.property("animated") is expected, (setting, root.property("animated"))
+                assert wait_until(lambda: root.property("videoPlaying") is expected), (
+                    setting,
+                    root.property("videoPlaying"),
+                )
+        print("theme.conf.user: Animated overrides and invalid-value fallback passed")
     assert not warnings, "\n".join(warnings)
     app.quit()
 
