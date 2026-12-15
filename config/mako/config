@@ -1,6 +1,6 @@
 # ChaacUX notifications for mako.
 # Colors mirror themes/palette.toml (obsidian, limestone, jade, copper).
-# Launched from config/niri/session-services.kdl with `mako -c <this file>`.
+# Launched from the Hyprland startup config with `mako -c <this file>`.
 
 font=sans-serif 11
 anchor=top-right

@@ -37,12 +37,12 @@ an item only shows preview feedback.
   export CHAACUX_POWER_PREVIEW=1
   stage=$(mktemp -d)
   trap 'rm -f -- "$stage/config" "$stage/config.kdl"; rmdir -- "$stage"' EXIT
-  ln -s "$CHAACUX_ROOT/config" "$stage/config"
-  sed '/^spawn-at-startup "waybar"$/d' niri-config.candidate.kdl > "$stage/config.kdl"
-  python3 -m json.tool config/waybar/config.json >/dev/null
+  ln -s "$CHAACUX_ROOT/prototypes/niri-reference/config" "$stage/config"
+  sed '/^spawn-at-startup "waybar"$/d' prototypes/niri-reference/config.kdl > "$stage/config.kdl"
+  python3 -m json.tool prototypes/niri-reference/waybar.json >/dev/null
   niri validate -c "$stage/config.kdl"
   dbus-run-session -- niri -c "$stage/config.kdl" -- \
-    waybar -c "$CHAACUX_ROOT/config/waybar/config.json" \
+    waybar -c "$CHAACUX_ROOT/prototypes/niri-reference/waybar.json" \
     -s "$CHAACUX_ROOT/config/waybar/style.css"
 )
 ```

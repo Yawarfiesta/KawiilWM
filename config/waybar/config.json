@@ -5,29 +5,18 @@
   "exclusive": true,
   "height": 52,
   "fixed-center": true,
-  "modules-left": ["custom/power-menu", "niri/workspaces"],
-  "modules-center": ["niri/window"],
   "modules-right": [
     "idle_inhibitor", "pulseaudio", "network", "tray",
     "custom/bluetooth", "custom/diagnostics", "custom/tzolkin", "clock"
   ],
-  "niri/workspaces": {
-    "format": "{index}"
-  },
   "custom/power-menu": {
     "format": "⏻",
     "tooltip-format": "Power menu",
-    "exec": "exec /usr/bin/env CHAACUX_POWER_ACTIONS=live /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/power_panel.py\" --serve",
-    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/power_panel.py\" --toggle",
+    "exec": "exec /usr/bin/env CHAACUX_POWER_ACTIONS=live /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/power_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/power_panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false
-  },
-  "niri/window": {
-    "format": "{title}",
-    "max-length": 42,
-    "tooltip": true,
-    "separate-outputs": true
   },
   "idle_inhibitor": {
     "format": "{icon}",
@@ -54,23 +43,23 @@
     "tooltip-format": "{ifname} via {gwaddr}"
   },
   "custom/bluetooth": {
-    "exec": "exec /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/bluetooth_panel.py\" --serve",
-    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/bluetooth_panel.py\" --toggle",
+    "exec": "exec /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false,
     "tooltip": false
   },
   "custom/diagnostics": {
-    "exec": "exec /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/panel.py\" --serve",
-    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/diagnostics/panel.py\" --toggle",
+    "exec": "exec /usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false,
     "tooltip": false
   },
   "custom/tzolkin": {
-    "exec": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/tzolkin/waybar.py\" --limestone",
+    "exec": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/tzolkin/waybar.py\" --limestone",
     "interval": 30,
     "hide-empty-text": true,
     "return-type": "json",
@@ -79,7 +68,7 @@
     "icon-size": 32,
     "icon-spacing": 3,
     "max-length": 14,
-    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/components/tzolkin/popup.py\"",
+    "on-click": "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/components/tzolkin/popup.py\"",
     "exec-on-event": false
   },
   "clock": {

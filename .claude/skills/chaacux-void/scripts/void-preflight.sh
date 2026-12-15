@@ -93,7 +93,7 @@ fi
 
 section "Niri config"
 if command -v niri >/dev/null 2>&1; then
-    for cfg in "$HOME/.config/niri/config.kdl" "$root/niri-config.candidate.kdl"; do
+    for cfg in "$HOME/.config/niri/config.kdl" "$root/prototypes/niri-reference/config.kdl"; do
         [ -f "$cfg" ] || continue
         if niri validate -c "$cfg" >/dev/null 2>&1; then ok "valid: $cfg"; else warn "invalid: $cfg (run: niri validate -c '$cfg')"; fi
     done
@@ -118,7 +118,7 @@ if [ -f "$root/components/diagnostics/power_actions.py" ]; then
 else
     info "not in a ChaacUX checkout (set CHAACUX_ROOT); skipping repo checks"
 fi
-if [ -f "$root/config/waybar/config.json" ] && grep -q '/usr/bin/python3' "$root/config/waybar/config.json"; then
+if [ -f "$root/prototypes/niri-reference/waybar.json" ] && grep -q '/usr/bin/python3' "$root/prototypes/niri-reference/waybar.json"; then
     if [ -x /usr/bin/python3 ]; then ok "waybar config's /usr/bin/python3 exists"; else warn "waybar config needs /usr/bin/python3"; fi
 fi
 

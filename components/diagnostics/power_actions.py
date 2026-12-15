@@ -12,6 +12,7 @@ SESSION_COMMANDS = {
     "Lock": ("/usr/bin/swaylock", "--daemonize"),
     "Log out": ("/usr/bin/niri", "msg", "action", "quit", "--skip-confirmation"),
 }
+HYPRLAND_LOGOUT = ("/usr/bin/hyprctl", "dispatch", "hl.dsp.exit()")
 
 POWER_COMMANDS = {
     "systemd": {
@@ -35,11 +36,14 @@ def detect_init():
     return None
 
 
-def commands_for(init):
-    return {**SESSION_COMMANDS, **POWER_COMMANDS.get(init, {})}
+def commands_for(init, session=None):
+    commands = {**SESSION_COMMANDS, **POWER_COMMANDS.get(init, {})}
+    if session == "hyprland":
+        commands["Log out"] = HYPRLAND_LOGOUT
+    return commands
 
 
-COMMANDS = commands_for(detect_init())
+COMMANDS = commands_for(detect_init(), os.environ.get("CHAACUX_SESSION"))
 
 
 def live_enabled(env):

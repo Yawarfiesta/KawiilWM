@@ -40,8 +40,8 @@ if [[ -n $iso ]]; then
 fi
 
 cd "$repo"
-cp --parents -r niri-config.candidate.kdl vm/nixos/{desktop.nix,install.sh} \
-    config/niri/terminal.kdl config/waybar/{config.json,style.css,palette.css,strip-shadow-left.svg,strip-shadow-right.svg} \
+cp --parents -r prototypes/niri-reference/config.kdl prototypes/niri-reference/config/niri/terminal.kdl prototypes/niri-reference/waybar.json vm/nixos/{desktop.nix,install.sh} \
+    config/waybar/{style.css,palette.css,strip-shadow-left.svg,strip-shadow-right.svg} \
     components/{diagnostics,tzolkin} "$share"
 
 accel=tcg

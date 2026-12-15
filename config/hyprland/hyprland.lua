@@ -1,4 +1,4 @@
--- ChaacUX on Hyprland: a minimal trial session (Hyprland 0.57 Lua config).
+-- KawiilWM's current desktop session (Hyprland 0.57 Lua config).
 --
 -- Goal: compare Hyprland's scrolling layout with the Niri session using the
 -- same ChaacUX parts (Waybar, mako, polkit agent, Ghostty, fuzzel). No
@@ -9,8 +9,11 @@
 -- Check syntax with:  Hyprland --verify-config -c config/hyprland/hyprland.lua
 
 local home = os.getenv("HOME")
-local root = os.getenv("CHAACUX_ROOT") or (home .. "/Projects/chaacux")
+local root = os.getenv("KAWIILWM_ROOT") or (home .. "/Projects/KawiilWM")
+hl.env("KAWIILWM_ROOT", root)
+-- Shared panel and bar configuration uses this variable.
 hl.env("CHAACUX_ROOT", root)
+hl.env("CHAACUX_SESSION", "hyprland")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- Qt apps take the ChaacUX palette from config/qt/ via qt6ct.
@@ -20,8 +23,8 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 local jade   = "rgba(4fae91ff)"
 local copper = "rgba(c48b59aa)"
 
-local terminal = "ghostty"
-local launcher = "fuzzel"
+local terminal = 'ghostty --theme="$KAWIILWM_ROOT/config/ghostty/Xibalba"'
+local launcher = 'fuzzel --config "$KAWIILWM_ROOT/config/fuzzel/fuzzel.ini"'
 
 -- Compartments: workspace id -> name and wallpaper (config/wallpaper/compartments).
 local walls = root .. "/config/wallpaper/compartments/"
@@ -32,14 +35,43 @@ local compartments = {
     [4] = { name = "Private", wallpaper = walls .. "chaacux-ah-puch-jade-4k.png" },
 }
 
+-- DEV workspaces share its wallpaper. Dedicated terminal app IDs let Hyprland
+-- route CLI tools without matching window titles or moving ordinary terminals.
+local provider_workspaces = {
+    [5] = {
+        name = "ChatGPT",
+        class = "^Chatgpt$",
+        launch = "gtk-launch chatgpt",
+    },
+    [6] = {
+        name = "Claude",
+        class = "^org\\.kawiilwm\\.Claude$",
+        launch = terminal .. " --class=org.kawiilwm.Claude -e claude",
+    },
+    [7] = {
+        name = "Gemini",
+        class = "^org\\.kawiilwm\\.Gemini$",
+        launch = terminal .. " --class=org.kawiilwm.Gemini -e gemini",
+    },
+    [8] = {
+        name = "Factory/Droid",
+        class = "^(factory-desktop|org\\.kawiilwm\\.Droid)$",
+        launch = terminal .. " --class=org.kawiilwm.Droid -e droid",
+    },
+}
+
+local function shell_quote(path)
+    return "'" .. path:gsub("'", "'\\''") .. "'"
+end
+
 -- Show a compartment's wallpaper with a short fade. An image that is not 16:9
 -- can set `fill` (hex colour) to be fitted on that colour instead of cropped.
 local function show_wallpaper(id)
-    local c = compartments[id]
+    local c = compartments[id] or (provider_workspaces[id] and compartments[2])
     if not c then return end
     local resize = c.fill and (" --resize fit --fill-color " .. c.fill) or ""
     hl.exec_cmd("awww img --transition-type fade --transition-duration 0.4" .. resize
-        .. " '" .. c.wallpaper .. "'")
+        .. " " .. shell_quote(c.wallpaper))
 end
 
 ---------------
@@ -55,13 +87,14 @@ hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale =
 ---------------
 hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/bin/waybar -c \"$CHAACUX_ROOT/config/waybar/hyprland.json\" -s \"$CHAACUX_ROOT/config/waybar/style.css\"")
+    hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/components/ribbon/shell.py"')
     hl.exec_cmd("/usr/bin/mako -c \"$CHAACUX_ROOT/config/mako/config\"")
     hl.exec_cmd("/usr/libexec/kf6/polkit-kde-authentication-agent-1")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sleep 1 && awww img '" .. compartments[1].wallpaper .. "'")
+    hl.exec_cmd("sleep 1 && awww img " .. shell_quote(compartments[1].wallpaper))
 end)
 
--- Workspaces 5-9 keep the wallpaper of the last compartment.
+-- Unassigned workspaces keep the previous wallpaper.
 hl.on("workspace.active", function(ws)
     if ws and not ws.special then show_wallpaper(ws.id) end
 end)
@@ -116,8 +149,12 @@ for id, c in pairs(compartments) do
     hl.workspace_rule({ workspace = tostring(id), default_name = c.name, persistent = true })
 end
 
+for id, workspace in pairs(provider_workspaces) do
+    hl.workspace_rule({ workspace = tostring(id), default_name = workspace.name, persistent = true })
+end
+
 ---------------
--- KEY BINDINGS (mirroring ~/.config/niri/config.kdl)
+-- KEY BINDINGS
 ---------------
 local mod = "SUPER"
 local function bind(keys, dsp, opts) hl.bind(mod .. " + " .. keys, dsp, opts) end
@@ -153,6 +190,9 @@ bind("V",         hl.dsp.window.float({ action = "toggle" }))
 for i = 1, 9 do
     bind(tostring(i),            hl.dsp.focus({ workspace = i }))
     bind("CTRL + " .. i,         hl.dsp.window.move({ workspace = i }))
+end
+for id, workspace in pairs(provider_workspaces) do
+    bind("SHIFT + " .. id, hl.dsp.exec_cmd(workspace.launch))
 end
 bind("Page_Down", hl.dsp.focus({ workspace = "e+1" }))
 bind("Page_Up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -198,3 +238,7 @@ place("media-browser",   "^(org\\.mozilla\\.firefox|vlc)$",                     
 place("system-tools",    "^(org\\.gnome\\.(SystemMonitor|DiskUtility|baobab|Settings)|org\\.pulseaudio\\.pavucontrol|nvidia-settings)$", "3")
 place("private-apps",    "^(Tor Browser|org\\.kde\\.kleopatra|FeatherWallet)$",       "4")
 place("scratchpad-vault", "^(org\\.keepassxc\\.KeePassXC)$",                           "special:scratchpad")
+
+for id, workspace in pairs(provider_workspaces) do
+    place("dev-provider-" .. id, workspace.class, tostring(id))
+end

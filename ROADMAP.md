@@ -1,4 +1,30 @@
-# ChaacUX roadmap
+# KawiilWM roadmap
+
+## Current priorities
+
+Hyprland is the KawiilWM session. [Niri experiments](prototypes/niri-reference/README.md) are archived.
+
+1. Trial the consolidated Hyprland session at login. Verify the four
+   compartments, wallpaper transitions, Ribbon and medallion, Waybar panels,
+   app routing, scratchpad, lock, and the monitor layout. Rehearse rollback
+   before changing the live symlink.
+2. Reuse the existing GTK and Waybar components for the desktop. Evaluate a
+   Hyprland backend for Three Realms and Overview. Use the archived Niri backend and reduced-motion profile as references.
+3. Review the SDDM candidate and conceptual login art together. Keep modern
+   concept art identified and resolve glyph provenance before distribution.
+4. Try Fedora first. Keep Void and NixOS preview recipes and verify their
+   session and power integration independently.
+5. Keep the local Council planner available. Evaluate the provider-backed
+   prototype separately before exposing any network or CLI integration in the
+   desktop. Retain manual compartment assignments; see the
+   [compartment advisor proposal](docs/ideas.md#compartment-advisor-app-clusters).
+   Verify [DEV provider routing](config/hyprland/README.md#dev-provider-workspaces)
+   for ChatGPT, Claude, Gemini, and Factory/Droid in a candidate session.
+6. The separate Wayland compositor remains a design proposal. See the
+   [foundation options](docs/ideas.md#kawiilwm-compositor) before committing to
+   a compositor, fork, or plugin.
+
+## ChaacUX acceptance history
 
 ChaacUX owns the desktop components, themes, and preview and integration
 instructions. The sibling Chaac Assist workspace tracks workstation diagnosis,
@@ -9,10 +35,10 @@ toolchain and checks. A checked-in configuration is not proof that it is active.
 
 | Area | Status |
 | --- | --- |
-| Terminal | The [Xibalba theme and isolated Ghostty preview](README.md#xibalba-v01-for-ghostty) and [Niri shortcut](config/niri/terminal.kdl) are checked in. Chaac Assist records a config check and a preview smoke test, not a normal work trial. |
+| Terminal | The [Xibalba theme and isolated Ghostty preview](README.md#xibalba-v01-for-ghostty) and [Niri shortcut](prototypes/niri-reference/config/niri/terminal.kdl) are checked in. Chaac Assist records a config check and a preview smoke test, not a normal work trial. |
 | Bar | [Waybar v0.1](config/waybar/README.md) integrates the Tzolk’in indicator and GTK inset, [Diagnostics and Bluetooth dropdowns](components/diagnostics/README.md), and the far-left copper **Power menu** (inert preview + live confirmed actions). The repeat desktop login, live Waybar rollback, and nested startup rehearsals passed. |
 | Wallpaper | The [layered Three Realms landscape](config/wallpaper/three-realms.md#layered-landscape) is live on `HDMI-A-1`, with a [focus-following Overview backdrop](config/wallpaper/three-realms.md#focus-following-overview). The composite watcher and Parra provide the workspace fallback. The [preview tools](components/realm-preview/README.md) support isolated comparison. |
-| Layout | The [Niri column separation preview](config/niri/README.md) (`column-gutters.kdl`, `columns-preview.sh`) is checked in as an isolated nested comparison, separate from wallpaper switching. |
+| Layout | The [Niri column separation preview](prototypes/niri-reference/config/niri/README.md) (`column-gutters.kdl`, `columns-preview.sh`) is checked in as an isolated nested comparison, separate from wallpaper switching. |
 
 On 29 November 2026, the live Niri session was observed running one ChaacUX
 Waybar at the top of the screen (with `power_panel.py`, `bluetooth_panel.py`,
@@ -20,16 +46,16 @@ and `panel.py` servers active), `earth_realm.py`, `parra daemon` (0.2.1,
 `heaven.jpg` saved default), and `swaybg` (`terrestrial/composite.png` in
 Overview). The active `~/.config/niri/config.kdl`, its rollback backup
 (`config.kdl.pre-chaacux-waybar.y1n9ny4t`), and the repository’s
-`niri-config.candidate.kdl` all passed `niri validate -c`.
+`prototypes/niri-reference/config.kdl` all passed `niri validate -c`.
 
-## Decisions
+## Historical naming decision
 
 - **Window manager name (9 Dec 2026):** The ChaacUX window manager is named
   **KawiilWM**, after K’awiil (God K); see the [README](README.md#kawiilwm).
   Use `kawiilwm` in commands, packages, and paths. The intent is a new
   compositor (user decision, 9 Dec 2026), recorded in
   [`docs/ideas.md`](docs/ideas.md#kawiilwm-compositor) and not scheduled.
-  Niri stays the reference setup, and no milestone depends on KawiilWM.
+  At that point Niri was the reference and no milestone depended on the compositor.
 
 ## Waybar and Tzolk’in acceptance
 
@@ -78,7 +104,7 @@ legibility.
   tests (including Bluetooth, Diagnostics metrics, and Power menu safety).
 - **Pass:** `config/waybar/config.json` and `components/diagnostics/waybar.json`
   parsed cleanly; live `~/.config/niri/config.kdl`, rollback backup, and
-  `niri-config.candidate.kdl` passed `niri validate -c`.
+  `prototypes/niri-reference/config.kdl` passed `niri validate -c`.
 - **Pass:** GTK 3, `GtkLayerShell-0.1`, and `Rsvg` dependencies imported
   cleanly, and all 20 Tzolk’in original SVG SHA-256 checksums matched
   `manifest.json`.
@@ -177,7 +203,7 @@ than substituting a Git checkout.
      baseline; launcher (`fuzzel`) and notification (`mako`) themes apply only
      to tools the user already runs.
    - **Layout separation:** Keep Niri layout changes
-     ([`config/niri/column-gutters.kdl`](config/niri/column-gutters.kdl))
+     ([`config/niri/column-gutters.kdl`](prototypes/niri-reference/config/niri/column-gutters.kdl))
      separate from wallpaper switching. Validate candidate configs outside the
      live config tree and require explicit approval, a backup, and a rollback
      path before activation.

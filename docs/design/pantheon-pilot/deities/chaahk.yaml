@@ -1,0 +1,37 @@
+id: chaahk
+names:
+  primary: "Chahk / Chaahk"
+  alternatives: ["Chaac (common modern spelling)"]
+classification:
+  convention: "Rain/storm deity; deity designations and depictions differ by period"
+  region: "Classic Maya lowlands; specific reference objects include later northern lowland depictions"
+  period: "Classic and Postclassic attestations; do not merge individual features uncritically"
+historical:
+  attributes:
+    - feature: "Wielded axe associated with lightning"
+      confidence: high
+      evidence: "Met Museum Chahk sculpture and vessel; Princeton Chahk wielding a lightning axe"
+    - feature: "Storm, rain and agricultural renewal associations"
+      confidence: high
+      evidence: "Met Museum Lives of the Gods exhibition"
+    - feature: "Spondylus earspools in a specific painted-plate representation"
+      confidence: high
+      evidence: "Met Museum Plate with the god Chahk; do not universalize across all representations"
+  source_urls:
+    - https://www.metmuseum.org/art/collection/search/309404
+    - https://www.metmuseum.org/art/collection/search/718242
+    - https://www.metmuseum.org/pt/exhibitions/gods-divinity-maya-art/visiting-guide
+interpretation:
+  associations: ["Animate storm", "Lightning splitting stone", "Rain as life-giving and potentially destructive"]
+  cautions: ["Avoid fixed good/evil temperament", "Do not confuse Chahk with K'awiil, even when the axe may embody K'awiil"]
+art_direction:
+  polarity: 0.4
+  palette: ["limestone ivory", "jade blue-green", "storm indigo", "copper-red"]
+  mood: "Stillness before the first strike, decisive motion"
+  inventions: ["A controlled spiral of rain across cloak fabric", "Franco-Belgian clear-line spatial composition"]
+reduction:
+  invariants: ["Distinctive storm-deity facial profile taken from selected reference", "Lightning axe", "One water/stone cue"]
+  removable_details: ["Extra jewelry", "Secondary rain trails", "Multiple overlapping headdress ornaments"]
+  glyph_anchor: "Axe cleaving an angular stone or rain-bearing form"
+workflow:
+  approved_stage: research

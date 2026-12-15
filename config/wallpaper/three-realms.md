@@ -111,7 +111,7 @@ then add the startup line and include using the absolute checkout path.
 
 ```kdl
 spawn-at-startup "/usr/bin/python3" "-B" "/absolute/path/to/chaacux/config/wallpaper/live_realms.py" "--output" "HDMI-A-1"
-include "/absolute/path/to/chaacux/config/niri/realm-pan.kdl"
+include "/absolute/path/to/KawiilWM/prototypes/niri-reference/config/niri/realm-pan.kdl"
 ```
 
 The included bindings use `${CHAACUX_ROOT:-$HOME/Projects/chaacux}` for
@@ -138,7 +138,7 @@ image. The manual pan hotkeys continue to move only the workspace landscape.
 Include the backdrop rule using the absolute checkout path:
 
 ```kdl
-include "/absolute/path/to/chaacux/config/niri/realm-overview.kdl"
+include "/absolute/path/to/KawiilWM/prototypes/niri-reference/config/niri/realm-overview.kdl"
 ```
 
 Back up the active config. In the candidate, remove only the old Overview

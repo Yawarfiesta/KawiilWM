@@ -13,7 +13,7 @@ CHAACUX_ROOT=$(CDPATH= cd -- "$here/../.." && pwd)
 export CHAACUX_ROOT
 case "${1:-}" in
     '') bar="$here/waybar.json"; style="$here/waybar.css" ;;
-    --live-layout) bar="$CHAACUX_ROOT/config/waybar/config.json"
+    --live-layout) bar="$CHAACUX_ROOT/prototypes/niri-reference/waybar.json"
                    style="$CHAACUX_ROOT/config/waybar/style.css" ;;
     *) printf '%s\n' "Usage: $0 [--live-layout]" >&2; exit 2 ;;
 esac

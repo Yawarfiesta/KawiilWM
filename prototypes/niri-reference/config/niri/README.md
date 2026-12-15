@@ -3,8 +3,8 @@
 Compare both layouts from the checkout root:
 
 ```sh
-sh config/niri/columns-preview.sh --baseline
-sh config/niri/columns-preview.sh
+sh prototypes/niri-reference/config/niri/columns-preview.sh --baseline
+sh prototypes/niri-reference/config/niri/columns-preview.sh
 ```
 
 Both commands open an isolated Niri window with three Ghostty columns on a

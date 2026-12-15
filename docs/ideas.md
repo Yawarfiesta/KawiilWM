@@ -69,6 +69,17 @@
 - This is an impression, not a decision; Niri remains the reference until
   the trial is concluded.
 
+# AI workspaces inside DEV
+
+- The [first version](../config/hyprland/README.md#dev-provider-workspaces)
+  gives ChatGPT, Claude, Gemini, and Factory/Droid one named workspace each.
+  DEV remains the shared workspace for the editor, diffs, and test output.
+- Consider a second workspace for a provider when two tasks need separate
+  windows and context. Consider adding direct jumps to the Ribbon after
+  trying the keyboard and Waybar navigation.
+- Evaluate browser routing if each provider gets a dedicated browser profile
+  or browser app with its own window class.
+
 # Compartment advisor (app clusters)
 
 - A small local service listens to Hyprland window events (`window.open`,

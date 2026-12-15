@@ -102,16 +102,16 @@ cp "$share/config/ghostty/Xibalba" "/mnt$root/config/ghostty/"
 
 # Niri reads /etc/niri/config.kdl when the user has no config of their own.
 mkdir -p /mnt/etc/niri/config/niri
-{ cat "$share/niri-config.candidate.kdl"; printf '\ninclude "config/niri/void-session.kdl"\n'; } \
+{ cat "$share/prototypes/niri-reference/config.kdl"; printf '\ninclude "config/niri/void-session.kdl"\n'; } \
     > /mnt/etc/niri/config.kdl
 cp "$share/vm/void/session.kdl" /mnt/etc/niri/config/niri/void-session.kdl
 # VirGL exposes OpenGL 4.2; Ghostty needs 4.3, so it renders in software here.
 sed 's/spawn "ghostty"/spawn "env" "LIBGL_ALWAYS_SOFTWARE=1" "ghostty"/' \
-    "$share/config/niri/terminal.kdl" > /mnt/etc/niri/config/niri/terminal.kdl
+    "$share/prototypes/niri-reference/config/niri/terminal.kdl" > /mnt/etc/niri/config/niri/terminal.kdl
 
 # Power actions stay live: checking elogind's Restart/Shut down is the point of this VM.
 mkdir -p /mnt/etc/xdg/waybar
-sed "s|\${CHAACUX_ROOT:-\$HOME/Projects/chaacux}|$root|g" "$share/config/waybar/config.json" \
+sed "s|\${CHAACUX_ROOT:-\$HOME/Projects/chaacux}|$root|g" "$share/prototypes/niri-reference/waybar.json" \
     > /mnt/etc/xdg/waybar/config
 cp "$share"/config/waybar/{style.css,palette.css,strip-shadow-left.svg,strip-shadow-right.svg} \
     /mnt/etc/xdg/waybar/

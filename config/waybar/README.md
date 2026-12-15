@@ -1,24 +1,21 @@
-# Waybar v0.1
+# KawiilWM Waybar
 
-To start the bar manually in a Niri session where it is not already running,
-run this from the repository root:
+Hyprland starts Waybar with `hyprland.json` and `style.css`. The
+Hyprland profile adds workspace and window controls to the common
+widgets in `config.json`. To launch it manually from the project root
+in a Hyprland session without a running bar:
 
 ```sh
-CHAACUX_ROOT="$PWD" waybar -c "$PWD/config/waybar/config.json" -s "$PWD/config/waybar/style.css"
+CHAACUX_ROOT="$PWD" CHAACUX_SESSION=hyprland CHAACUX_POWER_PREVIEW=1 \
+  waybar -c "$PWD/config/waybar/hyprland.json" -s "$PWD/config/waybar/style.css"
 ```
 
-The bar reserves space at the top of the screen. For persistent use, replace
-the plain `spawn-at-startup "waybar"` line in `~/.config/niri/config.kdl`
-with a single startup entry that uses the checkout’s absolute config and CSS
-paths. Set `CHAACUX_ROOT` to the absolute checkout path in that entry. Adding
-a second entry would start both bars. To stop a manually launched instance,
-close the calendar inset with **Escape** or **Close**, then press **Ctrl+C**
-in its launch terminal.
+The manually launched bar keeps power actions inert. Close it with
+**Ctrl+C** in the launch terminal.
 
-Workspace cells show their Niri index. A jade underline marks the workspace
-visible on each output, and a slate fill with bold text marks the focused
-workspace. Long window titles are shortened in the obsidian center block.
-Both side blocks have matching solid gold ends that follow the rounded
+Workspace cells show the compartment name. A jade underline and slate
+fill indicate the active workspace. The window label shortens long
+titles. Both side blocks have matching solid gold ends that follow the rounded
 corners, then fade through copper and dark brass to obsidian toward the
 center. The right group
 shows idle inhibition, audio and microphone levels, network status, the tray,
@@ -31,19 +28,17 @@ The three bar sections and both medallions cast the same hard black shadow
 The far-left **Power menu** opens from a dark, copper-tinted medallion with a
 limestone ⏻ symbol and a black shadow over the copper backing.
 Its Lock action uses `swaylock`. Log out ends the current
-Niri session. Restart and Shut down use `systemctl` on systemd hosts and
+Hyprland session. Restart and Shut down use `systemctl` on systemd hosts and
 elogind’s `loginctl` on hosts such as Void, with the normal inhibitor checks.
 The menu omits both entries if the corresponding executable is unavailable.
 Log out, Restart, and Shut down require confirmation, with **Cancel** focused
 by default. The nested preview blocks all four actions. The idle inhibitor
-remains a separate control. See the [Void setup](../../docs/void-linux.md) for
-session requirements and guest checks.
+remains a separate control. See the [Hyprland session guide](../hyprland/README.md) for the candidate session.
 
 **Diagnostics** shows CPU, GPU, and RAM usage with 20 minutes of in-memory
 history. **Bluetooth** lists paired devices and their connection and battery
 status without changing any devices. Click the tab again or press **Escape**
-to close its dropdown. The tabs are aligned for the reference single-output
-Niri session. Use the [nested live-layout preview](../../components/diagnostics/README.md)
+to close its dropdown. The tabs are aligned for the single-output reference layout. Use the [nested live-layout preview](../../components/diagnostics/README.md)
 to test changes without reloading your live bar.
 
 The Tzolk’in indicator polls the [standalone calculator](../../components/tzolkin/README.md)
@@ -56,7 +51,7 @@ The tooltip shows the civil date, name convention,
 GMT correlation, and glyph credit. If the glyph is unavailable, the text
 stays visible. If the command fails, Waybar hides the indicator.
 Set `CHAACUX_ROOT` to the absolute checkout path when launching Waybar
-elsewhere. The default checkout path is `$HOME/Projects/chaacux`.
+elsewhere. The default checkout path is `$HOME/Projects/KawiilWM`.
 
 The indicator uses Waybar 0.16.0’s embedded image support and the existing
 [glyph manifest and licensed previews](../../components/tzolkin/glyphs/README.md).
@@ -67,8 +62,7 @@ markup. Its embedded image directive applies to the bar label. The
 existing tooltip stays text-only. Click the indicator to open a GTK 3
 inset with a 120 px copper sign. It renders the manifest’s original SVG
 at display scale with the bar’s copper color and can fall back to the
-existing copper PNG. On Niri the GTK 3 layer-shell inset opens below the bar
-at the upper right. The Fedora reference host already provides
+existing copper PNG. The GTK 3 layer-shell inset opens below the bar at the upper right. The Fedora reference host already provides
 `gtk-layer-shell` with the `GtkLayerShell-0.1` typelib. Only 23–27 November
 2026 (Europe/Oslo) show the dated notes. The note links open John Montgomery’s
 day-sign catalog and the Komon Tohil K’iche’ day keepers’ own account of the
@@ -85,8 +79,3 @@ neither, and omits the inactive power-profiles service.
 Update [the shared palette](../../themes/palette.toml) first when changing colors,
 then sync [the GTK color definitions](palette.css). Layout and state styles
 live in [style.css](style.css).
-
-Before replacing the startup entry, back up the active Niri configuration and
-validate the edited file with `niri validate -c`. To revert, restore that
-backup, stop the ChaacUX instance, and launch plain `waybar` again or sign
-back in to Niri. The packaged Waybar defaults do not need to change.

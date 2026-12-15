@@ -40,4 +40,4 @@ exec dbus-run-session -- niri -c "$config" -- sh -eu -c '
             -e sh -c '"'"'printf "\n  FOLIO %s\n\n  Alt+Left/Right: Focus\n  Alt+O: Overview\n  Alt+Shift+Q: Quit\n" "$1"; exec sleep infinity'"'"' \
             sh "$column"
     done
-' sh "$wallpaper" "$here/../ghostty/Xibalba"
+' sh "$wallpaper" "$here/../../../../config/ghostty/Xibalba"

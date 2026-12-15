@@ -1,20 +1,11 @@
-# ChaacUX on Hyprland (trial)
+# KawiilWM on Hyprland
 
-A minimal Hyprland 0.57 session for comparing Hyprland's scrolling layout with
-the Niri reference session. It reuses ChaacUX parts and adds nothing new: no
-plugins, no greeter, no custom daemons. Niri and GNOME are unchanged.
-
-What it starts:
-
-- ChaacUX Waybar through `config/waybar/hyprland.json`, which includes
-  `config.json` and swaps the Niri workspace and window modules for the
-  Hyprland ones. Same style, power menu, Diagnostics and Tzolk'in.
-- mako with `config/mako/config`, and the polkit-kde agent.
-- `awww` with one voxel wallpaper per compartment, switched by the config
-  itself on each workspace change (no separate daemon logic).
-
-Layout: scrolling columns, half-width by default; Super+R cycles 1/3, 1/2 and
-2/3. Jade border on the focused window, copper on the others.
+The current session uses Hyprland 0.57 Lua configuration and the scrolling
+layout. The compositor starts Waybar, the Ribbon and medallion, mako, the KDE
+polkit agent, and the awww wallpaper daemon. The bar brings up the shared
+Power, Bluetooth, and Diagnostics panels and displays Tzolk’in. The Ribbon
+opens a local Council planner. It uses existing preferences in
+`$XDG_CONFIG_HOME/chaacux/ribbon.json` (default `~/.config/chaacux/ribbon.json`).
 
 ## Compartments
 
@@ -31,10 +22,26 @@ Listed apps open in their compartment and focus follows them there.
 | 4 | Private | Tor Browser, Kleopatra, Feather |
 | scratchpad | KeePassXC, over any workspace | KeePassXC |
 
-Workspaces 5-9 still exist and keep the last compartment's wallpaper.
-To add or change a compartment, edit the `compartments` table and the
-`place(...)` rules in `hyprland.lua`. Window classes come from
-`hyprctl clients`.
+### DEV provider workspaces
+
+Workspaces 5–8 use the DEV wallpaper and appear in Waybar. Press **Super+2**
+to return to the shared DEV workspace.
+
+| Workspace | Go to | Open tool | Windows routed here |
+|---|---|---|---|
+| 5 ChatGPT | Super+5 | Super+Shift+5 | ChatGPT desktop app |
+| 6 Claude | Super+6 | Super+Shift+6 | Claude Code in its dedicated Ghostty window |
+| 7 Gemini | Super+7 | Super+Shift+7 | Gemini CLI in its dedicated Ghostty window |
+| 8 Factory/Droid | Super+8 | Super+Shift+8 | Factory Desktop, and Droid in its dedicated Ghostty window |
+
+The shortcuts use the installed ChatGPT desktop entry and the `claude`,
+`gemini`, and `droid` commands on the session's PATH. The Factory desktop
+entry can also be opened through fuzzel. Browser tabs follow the browser
+window's placement. Use **Super+Ctrl+5…8** to move a separate browser window
+to a provider workspace.
+
+Edit the `compartments` and `provider_workspaces` tables in `hyprland.lua`
+to adjust labels and routing. Window classes come from `hyprctl clients`.
 
 ## Keys (same as Niri where possible)
 
@@ -56,23 +63,17 @@ To add or change a compartment, edit the `compartments` table and the
 | Super+Shift+E | Leave Hyprland |
 | Print | Screenshot of the whole screen to the clipboard |
 
-Not carried over: Overview (Mod+O), tabbed columns, consume/expel windows,
-Parra and the animated wallpapers.
+## Candidate session
 
-## Install and check
+From the project root run `./scripts/check.sh`. After signing out of the
+graphical session, run `./scripts/run-hyprland.sh` from a TTY. Power actions
+are inert in this trial. The launcher and terminal use the in-tree fuzzel
+and Xibalba profiles. The current mirror rule is specific to CHAAC: it
+mirrors HDMI-A-2 on HDMI-A-1 when both are available. Adapt that rule for
+other machines.
 
-```sh
-Hyprland --verify-config -c config/hyprland/hyprland.lua
-ln -s ~/Projects/chaacux/config/hyprland/hyprland.lua ~/.config/hypr/hyprland.lua
-```
-
-Then pick **Hyprland** on the SDDM login screen.
-
-`--verify-config` checks option names and types but not the text of layout
-commands (`swapcol l`, `colresize +conf`, `fit active`); try those keys once
-after logging in.
-
-## Rollback
-
-`rm ~/.config/hypr/hyprland.lua` (it is only a symlink) and log in to Niri as
-before. Nothing else outside the repo is changed.
+The parser checks option names and types. During the trial verify the
+scrolling commands (`swapcol l`, `colresize +conf`, `fit active`), the four
+wallpaper transitions, the Ribbon's focus controls, and the Power menu.
+The [migration audit](../../docs/migration/README.md#cutover-and-rollback)
+records the live links, optional integrations, and rollback.

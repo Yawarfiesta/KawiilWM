@@ -1,3 +1,4 @@
+import os
 import unittest
 from unittest.mock import Mock, patch
 
@@ -68,7 +69,17 @@ class PowerActionsTests(unittest.TestCase):
                 spawn.assert_not_called()
 
     def test_this_host_keeps_its_commands(self):
-        self.assertEqual(COMMANDS, commands_for(detect_init()))
+        self.assertEqual(COMMANDS, commands_for(detect_init(), os.environ.get("CHAACUX_SESSION")))
+
+    def test_hyprland_logout_targets_hyprland(self):
+        commands = commands_for("systemd", "hyprland")
+        spawn = Mock()
+        env = {"CHAACUX_POWER_ACTIONS": "live", "CHAACUX_POWER_PREVIEW": "1"}
+        self.assertIsNone(request_action("Log out", env, spawn, commands))
+        spawn.assert_not_called()
+        del env["CHAACUX_POWER_PREVIEW"]
+        request_action("Log out", env, spawn, commands)
+        spawn.assert_called_once_with(("/usr/bin/hyprctl", "dispatch", "hl.dsp.exit()"))
 
 
 if __name__ == "__main__":

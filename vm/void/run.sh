@@ -26,9 +26,9 @@ share=$scratch/source
 mkdir "$share"
 
 cd "$repo"
-cp --parents -r niri-config.candidate.kdl vm/void/{install.sh,session.kdl,greetd.toml} \
-    config/niri/terminal.kdl config/ghostty/Xibalba \
-    config/waybar/{config.json,style.css,palette.css,strip-shadow-left.svg,strip-shadow-right.svg} \
+cp --parents -r prototypes/niri-reference/config.kdl prototypes/niri-reference/config/niri/terminal.kdl prototypes/niri-reference/waybar.json vm/void/{install.sh,session.kdl,greetd.toml} \
+    config/ghostty/Xibalba \
+    config/waybar/{style.css,palette.css,strip-shadow-left.svg,strip-shadow-right.svg} \
     components/{diagnostics,tzolkin} "$share"
 find "$share" -name __pycache__ -prune -exec rm -r {} +
 

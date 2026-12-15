@@ -1,0 +1,30 @@
+window#waybar {
+    background: #16171a;
+    color: #f1efed;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+#workspaces {
+    margin-left: 8px;
+}
+
+#workspaces button {
+    margin: 4px 2px 0;
+    padding: 0 13px;
+    color: #eeeceb;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    background: #2c2a32;
+}
+
+#workspaces button:hover {
+    background: #34313b;
+}

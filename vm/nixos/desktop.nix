@@ -19,7 +19,7 @@ let
   terminalConfig = pkgs.writeText "chaacux-terminal.kdl" (lib.replaceStrings
     [ ''spawn "ghostty"'' ]
     [ ''spawn "env" "LIBGL_ALWAYS_SOFTWARE=1" "ghostty"'' ]
-    (builtins.readFile ../../config/niri/terminal.kdl));
+    (builtins.readFile ../../prototypes/niri-reference/config/niri/terminal.kdl));
   baseWaybarConfig = lib.mapAttrsRecursive (
     _: value:
     if builtins.isString value then
@@ -29,7 +29,7 @@ let
         value
     else
       value
-  ) (builtins.fromJSON (builtins.readFile ../../config/waybar/config.json));
+  ) (builtins.fromJSON (builtins.readFile ../../prototypes/niri-reference/waybar.json));
   # Waybar 0.15 renders ChaacUX's inline glyph marker as text.
   calendarText = lib.escapeShellArg '' .text |= (split("\\n") | last) '';
   waybarConfig = lib.recursiveUpdate baseWaybarConfig {
@@ -53,7 +53,7 @@ in
   environment.etc = {
     "niri".source = pkgs.runCommand "chaacux-niri-config" { } ''
       mkdir -p "$out/config/niri"
-      cp ${../../niri-config.candidate.kdl} "$out/config.kdl"
+      cp ${../../prototypes/niri-reference/config.kdl} "$out/config.kdl"
       cp ${terminalConfig} "$out/config/niri/terminal.kdl"
     '';
     "xdg/waybar".source = pkgs.runCommand "chaacux-waybar-config" { } ''

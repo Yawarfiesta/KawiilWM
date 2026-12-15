@@ -1,0 +1,36 @@
+id: kinich-ajaw
+names:
+  primary: "K'inich Ajaw"
+  alternatives: ["K'inich Ahau", "Kinich Ahau"]
+classification:
+  convention: "Sun deity; iconographic identification"
+  region: "Classic Maya lowlands; use specifically dated objects as anchors"
+  period: "Primarily Classic-period iconographic pilot"
+historical:
+  attributes:
+    - feature: "Close-set / crossed eyes and square pupils"
+      confidence: high
+      evidence: "Princeton University Art Museum, Head of K'inich Ajaw"
+    - feature: "Prominent curved nose and T-shaped central tooth or filed incisors"
+      confidence: high
+      evidence: "Princeton University Art Museum; Met head of solar deity"
+    - feature: "K'IN solar sign on forehead or cheek"
+      confidence: high
+      evidence: "Princeton University Art Museum"
+  source_urls:
+    - https://artmuseum.princeton.edu/art/collections/objects/55772
+    - https://www.metmuseum.org/art/collection/search/889934
+interpretation:
+  associations: ["Radiant solar personhood", "Authority and transformative heat"]
+  cautions: ["Lucidity is a modern visual choice, not an equation of sun and moral goodness", "Avoid generic glowing sun head that erases diagnostic face"]
+art_direction:
+  polarity: 0.15
+  palette: ["warm ivory", "ochre", "pale vermilion", "charcoal"]
+  mood: "Unblinking, lucid, intensely radiant"
+  inventions: ["Broad negative space", "Crisp architectural light fields"]
+reduction:
+  invariants: ["Squared crossed eye", "T-shaped tooth", "K'IN sign in documented position"]
+  removable_details: ["Peripheral headdress layers", "Fine facial wrinkles", "Secondary rays"]
+  glyph_anchor: "Distinctive solar face, not a generic sun disk"
+workflow:
+  approved_stage: research
