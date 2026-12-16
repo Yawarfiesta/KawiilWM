@@ -15,16 +15,15 @@ The manually launched bar keeps power actions inert. Close it with
 
 Workspace cells show the compartment name. A jade underline and slate
 fill indicate the active workspace. The window label shortens long
-titles. Both side blocks have matching solid gold ends that follow the rounded
-corners, then fade through copper and dark brass to obsidian toward the
-center. The right group
+titles. Both side blocks have top and outside edges. A gold and copper wash
+fans inward from the outside corners, with a small outward spill below each
+island that fades into the desktop. The right group
 shows idle inhibition, audio and microphone levels, network status, the tray,
 Bluetooth, Diagnostics, the clock, and the Tzolk’in date. The Tzolk’in
 medallion sits at the far right, opposite the Power menu. Click the audio
 levels to open the installed `pavucontrol` mixer.
 
-The three bar sections and both medallions cast the same hard black shadow
-2 px down and to the right on a diagonal.
+The Power and Tzolk’in medallions cast a small diagonal shadow.
 
 The far-left **Power menu** opens from a dark, copper-tinted medallion with a
 limestone ⏻ symbol and a black shadow over the copper backing.

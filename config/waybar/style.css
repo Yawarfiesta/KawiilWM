@@ -1,12 +1,15 @@
 @import url("palette.css");
 
-/* Darker metal tones leave room for light labels on the outer strips. */
-@define-color strip-gold mix(@obsidian, @gold, 0.40);
-@define-color strip-copper mix(@obsidian, @copper, 0.32);
-@define-color strip-brass mix(@obsidian, @dark-brass, 0.72);
-
 window#waybar {
   background-color: transparent;
+  /* The lower outside corners sit on the bar's 10 px insets. Paint the
+     spill on the bar window so the island boxes don't clip it. */
+  background-image:
+    radial-gradient(circle 8px at center, alpha(@copper, .52), alpha(@gold, .16) 50%, transparent),
+    radial-gradient(circle 8px at center, alpha(@copper, .52), alpha(@gold, .16) 50%, transparent);
+  background-repeat: no-repeat;
+  background-size: 16px 16px, 16px 16px;
+  background-position: left 33px, right 33px;
   color: @limestone;
   font-family: sans-serif;
   font-size: 13px;
@@ -38,9 +41,8 @@ window#waybar.chaacux-creative .modules-center {
   box-shadow: 1.414px 1.414px 0 #000;
 }
 
-/* The 33 px strip is shorter than its clickable box. Paint the shadow
-   outside the strip, not outside the box or under the translucent fill.
-   Trade 2 px of right margin for transparent border to keep modules in place. */
+/* Paint the 33 px strip inside the taller clickable box. The transparent
+   borders and margins keep the medallion insets and dropdown offsets aligned. */
 .modules-left,
 .modules-right {
   background-color: transparent;
@@ -49,53 +51,30 @@ window#waybar.chaacux-creative .modules-center {
   margin-right: 8px;
   background-origin: border-box;
   background-repeat: no-repeat;
-  background-size: 4px 4px, 4px 4px, 4px 4px, 4px 4px, 4px 25px, 4px 25px,
-    calc(100% - 10px) 1px, calc(100% - 10px) 1px, 6px 6px, calc(100% - 12px) 1.414px, 6px 35px,
-    calc(100% - 10px) 31px;
-  background-position: left top, calc(100% - 2px) 0, 0 29px, calc(100% - 2px) 29px,
-    0 4px, calc(100% - 2px) 4px, 4px 0, 4px 32px, 0 29px, 6px 33px, right top, 4px 1px;
+  background-size: calc(100% - 2px) 1px, 1px 32px,
+    calc(100% - 3px) 32px, calc(100% - 3px) 32px, calc(100% - 3px) 32px;
 }
 
-/* The four tiles are top-left, top-right, bottom-left, bottom-right.
-   The gold caps and straight edge meet an 8 px flat stop in the panel fill. */
+/* The warm washes fan inward from the two outer corners. Fade the top line
+   and dark backing toward the center and leave the bottom edge unframed. */
 .modules-left {
+  background-position: 0 0, 0 1px, 1px 1px, 1px 1px, 1px 1px;
   background-image:
-    radial-gradient(circle 4px at right bottom, @gold 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at left bottom, @obsidian 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at right top, @gold 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at left top, @obsidian 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    linear-gradient(to right, @bronze 1px, @gold 1px),
-    linear-gradient(to left, @bronze 1px, @obsidian 1px),
-    linear-gradient(@bronze, @bronze),
-    linear-gradient(@bronze, @bronze),
-    url("strip-shadow-left.svg"),
-    linear-gradient(#000, #000),
-    url("strip-shadow-right.svg"),
-    linear-gradient(to right, @gold 8px, @strip-gold 16px, @strip-copper 30%, @strip-brass 60%, @obsidian);
+    linear-gradient(to right, @gold, @bronze 60%, transparent),
+    linear-gradient(to bottom, @gold, @bronze 55%, transparent),
+    radial-gradient(ellipse farthest-side at left top, alpha(@gold, .56), alpha(@copper, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at left bottom, alpha(@copper, .50), alpha(@dark-brass, .26) 35%, transparent 76%),
+    linear-gradient(to right, alpha(@obsidian, .96) calc(100% - 12px), transparent);
 }
 
 .modules-right {
+  background-position: 0 0, calc(100% - 2px) 1px, 0 1px, 0 1px, 0 1px;
   background-image:
-    radial-gradient(circle 4px at right bottom, @obsidian 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at left bottom, @gold 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at right top, @obsidian 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    radial-gradient(circle 4px at left top, @gold 2.6px, @bronze 3.4px, @bronze 3.7px, transparent),
-    linear-gradient(to right, @bronze 1px, @obsidian 1px),
-    linear-gradient(to left, @bronze 1px, @gold 1px),
-    linear-gradient(@bronze, @bronze),
-    linear-gradient(@bronze, @bronze),
-    url("strip-shadow-left.svg"),
-    linear-gradient(#000, #000),
-    url("strip-shadow-right.svg"),
-    linear-gradient(to left, @gold 8px, @strip-gold 16px, @strip-copper 30%, @strip-brass 60%, @obsidian);
-}
-
-/* Keep a brighter gold-to-copper backing behind the power medallion. */
-.modules-left > widget:first-child {
-  background-image: linear-gradient(to right, @gold 8px, @copper 30%, @strip-brass);
-  background-repeat: no-repeat;
-  background-size: calc(100% - 3px) 31px;
-  background-position: right 1px;
+    linear-gradient(to left, @gold, @bronze 60%, transparent),
+    linear-gradient(to bottom, @gold, @bronze 55%, transparent),
+    radial-gradient(ellipse farthest-side at right top, alpha(@gold, .56), alpha(@copper, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at right bottom, alpha(@copper, .50), alpha(@dark-brass, .26) 35%, transparent 76%),
+    linear-gradient(to left, alpha(@obsidian, .96) calc(100% - 12px), transparent);
 }
 
 #custom-power-menu {
