@@ -23,6 +23,10 @@ Bluetooth, Diagnostics, the clock, and the Tzolk’in date. The Tzolk’in
 medallion sits at the far right, opposite the Power menu. Click the audio
 levels to open the installed `pavucontrol` mixer.
 
+Both Hyprland profiles place the islands' visible borders 42 px in from the
+screen edges, aligned with the lower Ribbon. Waybar's surface has a 32 px
+margin and the islands add a 10 px inset.
+
 The Power and Tzolk’in medallions cast a small diagonal shadow.
 
 The far-left **Power menu** opens from a dark, copper-tinted medallion with a

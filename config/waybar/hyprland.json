@@ -1,8 +1,8 @@
 {
   "include": ["${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/config/waybar/config.json"],
   "margin-top": 14,
-  "margin-left": 56,
-  "margin-right": 56,
+  "margin-left": 32,
+  "margin-right": 32,
   "modules-left": ["custom/power-menu", "hyprland/workspaces", "hyprland/window"],
   "modules-center": [],
   "hyprland/workspaces": {
