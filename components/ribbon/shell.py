@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import tomllib
 
 import cairo
 import gi
@@ -21,6 +22,11 @@ DEFAULT = ["Terminal", "Files", "The Council", "Audio", "Diagnostics"]
 MARKS = dict(zip(DEFAULT, ["›_", "▱", "♜", "♫", "⌁"]))
 MARKS.update({"Launcher": "⠿", "Bluetooth": "ᛒ", "Calendar": "◈"})
 ANGLES = (157, 124, 90, 56, 23)
+ARC_RADIUS = 156
+ARC_DEPTH = ARC_RADIUS // 2
+AVATAR_SIZE = 72
+AVATAR_TOP = 7
+OPEN_DURATION = 300_000  # microseconds
 EDGE = Layer.Edge
 
 
@@ -85,6 +91,11 @@ class Desktop:
         self.avatar, self.slots = load_prefs()
         self.council = self.settings = None
         self.opened = False
+        with (ROOT / "themes" / "palette.toml").open("rb") as palette:
+            self.colors = {
+                name: tuple(channel / 255 for channel in bytes.fromhex(value.removeprefix("#")))
+                for name, value in tomllib.load(palette)["colors"].items()
+            }
         self.dock = layer("chaacux-medallion", EDGE.TOP)
         if os.getenv("KAWIILWM_PROFILE") == "creative":
             # On narrow outputs, give the bar's workspace and status buttons
@@ -134,30 +145,28 @@ class Desktop:
     def redraw_dock(self):
         for widget in self.canvas.get_children():
             widget.destroy()
-        width, height = (382, 202) if self.opened else (80, 85)
+        width, height = (382, 142) if self.opened else (80, 85)
         center = width // 2
         self.canvas.set_size_request(width, height)
         self.dock.resize(width, height)
         Layer.set_keyboard_mode(self.dock, Layer.KeyboardMode.ON_DEMAND if self.opened else Layer.KeyboardMode.NONE)
+        bg = shortcuts = None
+        self.open_progress = float(self.opened)
+        self.frame = None
+        started = GLib.get_monotonic_time()
+        settings = Gtk.Settings.get_default()
         if self.opened:
+            if settings.get_property("gtk-enable-animations"):
+                self.open_progress = 0.0
             bg = Gtk.DrawingArea()
             bg.set_size_request(width, height)
             bg.connect("draw", self.draw_arc)
             self.canvas.put(bg, 0, 0)
-        self.pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(ROOT / "assets" / (self.avatar + ".svg")), 44, 44, True)
-        avatar = Gtk.Button()
-        avatar.set_tooltip_text("Quick dock")
-        avatar.connect("clicked", lambda *_: self.toggle())
-        avatar.set_name("avatar")
-        avatar.get_accessible().set_name("Quick dock")
-        drawing = Gtk.DrawingArea()
-        drawing.set_size_request(72, 72)
-        avatar.add(drawing)
-        drawing.connect("draw", self.draw_medallion)
-        drawing.add_tick_callback(self.tick)
-        self.canvas.put(avatar, center - 36, 7)
-        if self.opened:
-            self.canvas.put(button("Customize", self.customize), center - 47, 83)
+            shortcuts = Gtk.Fixed()
+            shortcuts.set_size_request(width, height)
+            shortcuts.set_opacity(self.open_progress)
+            self.canvas.put(shortcuts, 0, 0)
+            shortcuts.put(button("Customize", self.customize), center + 44, 11)
             for angle, name in zip(ANGLES, self.slots):
                 if not name:
                     continue
@@ -166,84 +175,119 @@ class Desktop:
                 action.set_name("satellite")
                 action.get_accessible().set_name(name)
                 action.set_size_request(38, 38)
-                x, y = round(center + 156 * math.cos(rad)), round(156 * math.sin(rad))
-                self.canvas.put(action, x - 19, y - 19)
+                x = center + round(ARC_RADIUS * math.cos(rad))
+                y = 20 + round(ARC_DEPTH * math.sin(rad))
+                shortcuts.put(action, x - 19, y - 19)
                 caption = Gtk.Label(label=name)
                 caption.set_name("caption")
-                self.canvas.put(caption, x - caption.get_layout().get_pixel_size()[0] // 2, y + 19)
+                shortcuts.put(caption, x - caption.get_layout().get_pixel_size()[0] // 2, y + 19)
+        self.pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(ROOT / "assets" / (self.avatar + ".svg")), 44, 44, True)
+        avatar = Gtk.Button()
+        avatar.set_tooltip_text("Quick dock")
+        avatar.connect("clicked", lambda *_: self.toggle())
+        avatar.set_name("avatar")
+        avatar.get_accessible().set_name("Quick dock")
+        drawing = Gtk.DrawingArea()
+        drawing.set_size_request(AVATAR_SIZE, AVATAR_SIZE)
+        avatar.add(drawing)
+        drawing.connect("draw", self.draw_medallion)
+        radius = AVATAR_SIZE // 2
+        self.canvas.put(avatar, center - radius, AVATAR_TOP)
         self.canvas.show_all()
+
         def input_region(*_):
-            if self.dock.get_window():
+            if self.dock.get_window() and avatar.get_parent() is self.canvas:
                 region = cairo.Region()
-                for y in range(height):
-                    if self.opened:
-                        dx = int(math.sqrt(max(0, 156**2 - y**2)))
-                        if dx:
-                            region.union(cairo.RectangleInt(center-dx, y, 2*dx, 1))
-                    elif 7 <= y < 79:
-                        dx = int(math.sqrt(max(0, 36**2 - (y-43)**2)))
-                        if dx:
-                            region.union(cairo.RectangleInt(center-dx, y, 2*dx, 1))
-                if self.opened:
-                    for child in self.canvas.get_children():
-                        if isinstance(child, (Gtk.Button, Gtk.Label)):
+                for offset in range(AVATAR_SIZE):
+                    dx = round(math.sqrt(radius**2 - (offset - radius)**2))
+                    region.union(cairo.RectangleInt(center - dx, AVATAR_TOP + offset, 2 * dx, 1))
+                if shortcuts is not None and self.open_progress > 0:
+                    scale = self.arc_scale()
+                    depth = ARC_DEPTH * scale
+                    for y in range(math.ceil(depth)):
+                        dx = round(ARC_RADIUS * scale * math.sqrt(1 - (y / depth)**2))
+                        region.union(cairo.RectangleInt(center - dx, y, 2 * dx, 1))
+                    if shortcuts.get_opacity() > 0:
+                        for child in shortcuts.get_children():
                             box = child.get_allocation()
                             region.union(cairo.RectangleInt(box.x, box.y, box.width, box.height))
                 self.dock.input_shape_combine_region(region)
             return False
+
+        def tick(widget, clock):
+            now = clock.get_frame_time()
+            animate = settings.get_property("gtk-enable-animations")
+            if bg is not None and self.open_progress < 1:
+                elapsed = min(1, max(0, (now - started) / OPEN_DURATION)) if animate else 1
+                self.open_progress = 1 - (1 - elapsed)**3
+                shortcuts.set_opacity(max(0, (self.open_progress - .45) / .55))
+                bg.queue_draw()
+                input_region()
+                widget.queue_draw()
+            frame = now // 60000 if animate else None
+            if frame != self.frame:
+                self.frame = frame
+                widget.queue_draw()
+            return True
+
+        drawing.add_tick_callback(tick)
         GLib.idle_add(input_region)
 
-    @staticmethod
-    def draw_arc(widget, cr):
-        cr.arc(widget.get_allocated_width()/2, 0, 156, 0, math.pi)
+    def arc_scale(self):
+        return .25 + .75 * self.open_progress
+
+    def draw_arc(self, widget, cr):
+        scale = self.arc_scale()
+        cr.translate(widget.get_allocated_width() / 2, 0)
+        cr.save()
+        cr.scale(ARC_RADIUS * scale, ARC_DEPTH * scale)
+        cr.arc(0, 0, 1, 0, math.pi)
+        cr.restore()
         cr.close_path()
-        cr.set_source_rgba(.14, .11, .08, .96)
+        cr.set_source_rgba(*self.colors["slate"], .96 * self.open_progress)
         cr.fill_preserve()
-        cr.set_source_rgb(.68, .5, .30)
+        cr.set_source_rgba(*self.colors["copper"], self.open_progress)
         cr.stroke()
 
-    def tick(self, drawing, clock):
-        frame = clock.get_frame_time() // 60000
-        if Gtk.Settings.get_default().get_property("gtk-enable-animations") and frame != getattr(self, "frame", None):
-            self.frame = frame
-            drawing.queue_draw()
-        return True
-
     def draw_medallion(self, _, cr):
-        cr.translate(36, 36)
-        cr.arc(0, 0, 35, 0, math.tau)
-        cr.set_source_rgb(.13, .105, .08)
-        cr.fill()
-        swing = math.sin(GLib.get_monotonic_time() * math.tau / 7000000) if Gtk.Settings.get_default().get_property("gtk-enable-animations") else 0
-        for radius, count, motion in [(32, 24, .26), (25, 36, -.21)]:
+        cr.translate(AVATAR_SIZE / 2, AVATAR_SIZE / 2)
+        progress = self.open_progress
+        cr.arc(0, 0, 34, 0, math.tau)
+        cr.set_source_rgb(*self.colors["obsidian"])
+        cr.fill_preserve()
+        cr.set_source_rgb(*self.colors["copper"])
+        cr.set_line_width(3 + progress)
+        cr.stroke()
+
+        cr.arc(0, 0, 25 + 3 * progress, 0, math.tau)
+        cr.set_source_rgba(*self.colors["jade"], .65 * progress)
+        cr.set_line_width(.8)
+        cr.stroke()
+
+        swing = math.sin(GLib.get_monotonic_time() * math.tau / 7000000) if self.frame is not None else 0
+        for radius, count, motion in [(27 + 3 * progress, 24, .26), (22 + 2 * progress, 36, -.21)]:
             cr.save()
             cr.rotate(swing * motion)
-            cr.set_source_rgb(.83, .66, .42)
-            cr.set_line_width(.8)
-            cr.arc(0, 0, radius + 2.5, 0, math.tau)
+            cr.set_source_rgb(*self.colors["gold"])
+            cr.arc(0, 0, radius, 0, math.tau)
             cr.stroke()
             for i in range(count):
-                if radius == 32:
-                    cr.move_to(-1.8, -radius + 1.4)
-                    cr.line_to(0, -radius - 1.6)
-                    cr.line_to(1.8, -radius + 1.4)
-                    cr.close_path()
-                    cr.stroke()
-                else:
-                    cr.arc(0, -radius, 1.1 if i % 9 == 0 else .65, 0, math.tau)
-                    cr.fill()
+                cr.arc(0, -radius - 1.35, .65 if i % 6 == 0 else .35, 0, math.tau)
+                cr.fill()
                 cr.rotate(math.tau / count)
             cr.restore()
-        if self.avatar not in ("av5", "av6"):
-            Gdk.cairo_set_source_pixbuf(cr, self.pix, -self.pix.get_width()/2, -self.pix.get_height()/2)
-            cr.paint()
-            return
+
+        cr.arc(0, 0, 21, 0, math.tau)
+        cr.clip()
         cr.push_group()
-        Gdk.cairo_set_source_pixbuf(cr, self.pix, -self.pix.get_width()/2, -self.pix.get_height()/2)
+        Gdk.cairo_set_source_pixbuf(cr, self.pix, -self.pix.get_width() / 2, -self.pix.get_height() / 2)
         cr.paint()
-        mask = cr.pop_group()
-        cr.set_source_rgb(.96, .84, .60)
-        cr.mask(mask)
+        cr.set_operator(cairo.OPERATOR_ATOP)
+        cr.set_source_rgba(*self.colors["jade"], 1 if self.avatar in ("av5", "av6") else .24)
+        cr.paint()
+        cr.pop_group_to_source()
+        cr.set_operator(cairo.OPERATOR_OVER)
+        cr.paint()
 
     def launch(self, name):
         if self.opened:
