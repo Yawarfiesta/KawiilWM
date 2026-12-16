@@ -69,7 +69,8 @@ class PowerActionsTests(unittest.TestCase):
                 spawn.assert_not_called()
 
     def test_this_host_keeps_its_commands(self):
-        self.assertEqual(COMMANDS, commands_for(detect_init(), os.environ.get("CHAACUX_SESSION")))
+        session = os.environ.get("KAWIILWM_SESSION") or os.environ.get("CHAACUX_SESSION")
+        self.assertEqual(COMMANDS, commands_for(detect_init(), session))
 
     def test_hyprland_logout_targets_hyprland(self):
         commands = commands_for("systemd", "hyprland")

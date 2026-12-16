@@ -1,5 +1,5 @@
 {
-  "include": ["${CHAACUX_ROOT:-$HOME/Projects/KawiilWM}/config/waybar/config.json"],
+  "include": ["${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/config/waybar/config.json"],
   "margin-top": 14,
   "margin-left": 32,
   "margin-right": 32,

@@ -1,4 +1,4 @@
-"""Native Hyprland layer surfaces for the ChaacUX dock and Ribbon."""
+"""Native Hyprland layer surfaces for the KawiilWM dock and Ribbon."""
 import json
 import math
 import os
@@ -17,7 +17,9 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, GtkLayerShell as Layer
 from council import Council, choice
 
 ROOT = Path(__file__).resolve().parents[2]
-PREFS = Path(GLib.get_user_config_dir()) / "chaacux" / "ribbon.json"
+CONFIG_HOME = Path(GLib.get_user_config_dir())
+PREFS = CONFIG_HOME / "kawiilwm" / "ribbon.json"
+LEGACY_PREFS = CONFIG_HOME / "chaacux" / "ribbon.json"
 DEFAULT = ["Terminal", "Files", "The Council", "Audio", "Diagnostics"]
 MARKS = dict(zip(DEFAULT, ["›_", "▱", "♜", "♫", "⌁"]))
 MARKS.update({"Launcher": "⠿", "Bluetooth": "ᛒ", "Calendar": "◈"})
@@ -47,7 +49,11 @@ def layer(name, edge):
 
 def load_prefs():
     try:
-        data = json.loads(PREFS.read_text())
+        try:
+            contents = PREFS.read_text()
+        except FileNotFoundError:
+            contents = LEGACY_PREFS.read_text()
+        data = json.loads(contents)
         avatar, slots = data["avatar"], data["slots"]
         if avatar in AVATARS and isinstance(slots, list) and len(slots) == 5 and all(x in ["", *MARKS] for x in slots):
             return avatar, slots

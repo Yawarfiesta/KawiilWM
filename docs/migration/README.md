@@ -13,7 +13,7 @@ and one Ribbon process owning both the medallion and bottom strip.
 | `~/.config/hypr/hyprland.lua` symlink | Loads from `~/Projects/chaacux/config/hyprland/hyprland.lua` | `config/hyprland/hyprland.lua` |
 | `config/waybar/hyprland.json` → `config.json` + `style.css` | Running Waybar, its three Python panel servers, and Tzolk’in | Same paths in KawiilWM |
 | `components/ribbon/{shell.py,council.py,ribbon.css}` and `assets/av[1-6].svg` | Running Ribbon, dock, settings, and local Council planner | Same paths, including the uncommitted artwork and source |
-| `~/.config/chaacux/ribbon.json` | Local avatar and dock choices | Same user path, excluded from Git |
+| `~/.config/chaacux/ribbon.json` | Local avatar and dock choices | Read as a fallback until the Ribbon saves a KawiilWM preferences file |
 | `~/.config/gtk-3.0/{gtk.css,settings.ini}` and `~/.config/gtk-4.0/gtk.css` symlinks | System-wide user GTK styling points into the old checkout | `config/gtk/` |
 | `~/.config/qt6ct/qt6ct.conf` symlink | Points into the old checkout and names an absolute palette path there | Generate a local config from `config/qt/qt6ct.conf.in` by filling in the absolute root |
 | `~/.config/ghostty/config.ghostty` | User theme points at the old Xibalba file | Project launchers pass the in-tree `config/ghostty/Xibalba` theme |
@@ -84,18 +84,47 @@ disposition. [Roadmap](../../ROADMAP.md) records the feature decisions.
 
 ## Cutover and rollback
 
-1. Trial from a TTY and verify the workspace, wallpaper, UI, lock, and
-   monitor behavior. The current live session serves as the comparison.
-2. Back up the existing Hyprland symlink and each user config that will change.
-   Replace the Hyprland link, then verify a fresh login. Update GTK, qt6ct,
-   Ghostty, and the Niri references individually if retiring
-   `~/Projects/chaacux`. Keep that checkout available until both sessions
-   work with the new paths.
-3. For rollback, restore the saved link and any theme or fallback configs
-   changed in step 2, and sign back into Hyprland or the known-good fallback.
-   The current migration did not change live dotfiles or reload Hyprland.
+The active Hyprland setup uses the KawiilWM checkout for Waybar, the Ribbon,
+GTK, the Qt palette, and Ghostty's Xibalba theme. The existing Niri fallback
+still uses the ChaacUX checkout. Keep that checkout available for Niri and
+for the saved Hyprland configuration.
 
-## Verification in the new checkout
+Before switching the user configuration, save the original Hyprland and GTK
+symlinks, qt6ct config, and Ghostty config under
+`${XDG_STATE_HOME:-$HOME/.local/state}/kawiilwm/before-hyprland-cutover-*`.
+Replace the theme references and the Hyprland link, then follow the
+[Hyprland login checks](../../config/hyprland/README.md#login-and-candidate-session)
+after signing in with **Hyprland (uwsm-managed)**.
+
+To roll back after signing out of Hyprland, set `backup` to the desired
+backup directory and restore the six entries. `cp -aT` preserves the original
+symlinks and replaces the destination entries.
+
+```sh
+user_config=${XDG_CONFIG_HOME:-$HOME/.config}
+for entry in gtk-3.0/gtk.css gtk-3.0/settings.ini gtk-4.0/gtk.css \
+    qt6ct/qt6ct.conf ghostty/config.ghostty hypr/hyprland.lua; do
+    cp -aT -- "$backup/$entry" "$user_config/$entry" || break
+done
+```
+
+Sign back in to the prior Hyprland entry or the existing GNOME or Niri fallback.
+
+### 16 December cutover
+
+- An isolated nested Hyprland session started from a symlink to KawiilWM
+  with an unavailable ChaacUX checkout path. Waybar, Ribbon, medallion, and
+  awww mapped. The four compartment wallpapers and DEV provider wallpaper
+  applied. Ghostty using the Xibalba theme and the Claude window class
+  opened in workspace 6. The candidate exited cleanly.
+- The appearance portal on the candidate's private bus reported Prefer Dark.
+  The Fedora UWSM trial command resolved to the KawiilWM configuration in
+  dry-run mode. A fresh UWSM login on the physical session still needs
+  verification, including app interiors, lock, and monitor mirroring.
+- After approval, all six configuration entries were backed up and switched.
+  Hyprland still reported the existing session on HDMI-A-2 afterward.
+
+## Initial consolidation verification
 
 - All 83 unit and integration tests passed, including the wallpaper socket
   test and the mocked Hyprland logout action. The Hyprland, fuzzel, and Niri

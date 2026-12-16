@@ -43,7 +43,9 @@ def commands_for(init, session=None):
     return commands
 
 
-COMMANDS = commands_for(detect_init(), os.environ.get("CHAACUX_SESSION"))
+COMMANDS = commands_for(
+    detect_init(), os.environ.get("KAWIILWM_SESSION") or os.environ.get("CHAACUX_SESSION")
+)
 
 
 def live_enabled(env):

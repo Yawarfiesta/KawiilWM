@@ -8,10 +8,9 @@ The [creative workspace candidate](config/hyprland/creative.md) introduces the
 twelve-workspace ChaacUX layout on Fedora. Its trial covers orientation,
 keyboard navigation, capture, return, and static workspace artwork.
 
-1. Trial the consolidated Hyprland session at login. Verify the four
-   compartments, wallpaper transitions, Ribbon and medallion, Waybar panels,
-   app routing, scratchpad, lock, and the monitor layout. Rehearse rollback
-   before changing the live symlink.
+1. Verify the KawiilWM cutover at a fresh Hyprland login. Check the appearance
+   portal, app colors, Waybar panels, app routing, scratchpad, lock, and
+   physical monitor layout.
 2. Reuse the existing GTK and Waybar components for the desktop. Evaluate a
    Hyprland backend for Three Realms and Overview. Use the archived Niri backend and reduced-motion profile as references.
 3. Review the SDDM candidate and conceptual login art together. Keep modern
@@ -28,10 +27,10 @@ keyboard navigation, capture, return, and static workspace artwork.
    [foundation options](docs/ideas.md#kawiilwm-compositor) before committing to
    a compositor, fork, or plugin.
 
-## ChaacUX acceptance history
+## Archived ChaacUX acceptance history
 
-ChaacUX owns the desktop components, themes, and preview and integration
-instructions. The sibling Chaac Assist workspace tracks workstation diagnosis,
+KawiilWM now owns the active Hyprland components and themes. The following
+Niri checks describe the earlier ChaacUX desktop. The sibling Chaac Assist workspace tracks workstation diagnosis,
 the observed setup, and recovery. Each development project owns its own
 toolchain and checks. A checked-in configuration is not proof that it is active.
 

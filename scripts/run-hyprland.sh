@@ -13,6 +13,10 @@ export KAWIILWM_ROOT
 export CHAACUX_POWER_PREVIEW=1
 config="$KAWIILWM_ROOT/config/hyprland/hyprland.lua"
 
+if [ -d /run/systemd/system ] && command -v uwsm >/dev/null 2>&1; then
+    exec uwsm start -e -D Hyprland hyprland.desktop -- --config "$config"
+fi
+
 if command -v start-hyprland >/dev/null 2>&1; then
     set -- start-hyprland -- --config "$config"
 elif command -v Hyprland >/dev/null 2>&1; then

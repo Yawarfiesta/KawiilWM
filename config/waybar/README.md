@@ -6,7 +6,7 @@ widgets in `config.json`. To launch it manually from the project root
 in a Hyprland session without a running bar:
 
 ```sh
-CHAACUX_ROOT="$PWD" CHAACUX_SESSION=hyprland CHAACUX_POWER_PREVIEW=1 \
+KAWIILWM_ROOT="$PWD" KAWIILWM_SESSION=hyprland CHAACUX_POWER_PREVIEW=1 \
   /usr/bin/python3 -B config/waybar/wallpaper_style.py config/waybar/hyprland.json
 ```
 
@@ -63,7 +63,7 @@ copper-tinted obsidian on the right to obsidian on the left. Waybar reserves
 The tooltip shows the civil date, name convention,
 GMT correlation, and glyph credit. If the glyph is unavailable, the text
 stays visible. If the command fails, Waybar hides the indicator.
-Set `CHAACUX_ROOT` to the absolute checkout path when launching Waybar
+Set `KAWIILWM_ROOT` to the absolute checkout path when launching Waybar
 elsewhere. The default checkout path is `$HOME/Projects/KawiilWM`.
 
 The indicator uses Waybar 0.16.0’s embedded image support and the existing

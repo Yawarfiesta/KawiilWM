@@ -1,7 +1,6 @@
 # KawiilWM
 
-KawiilWM brings the ChaacUX desktop components into one project. The current
-session runs on Hyprland 0.57 with scrolling columns, voxel wallpapers,
+KawiilWM is a Wayland desktop built around Hyprland 0.57 with scrolling columns, voxel wallpapers,
 a themed Waybar, and a GTK Ribbon and medallion. The main compartments are
 Media, DEV, System, and Private. DEV groups four workspaces for ChatGPT,
 Claude, Gemini, and Factory/Droid. The KeePassXC scratchpad remains separate.
@@ -37,7 +36,7 @@ packages and host settings.
 | `config/sddm/` | Greeter candidate |
 | `prototypes/`, `docs/design/` | Archived Niri and other experiments, plus design references |
 
-KawiilWM starts only Hyprland. The [Niri archive](prototypes/niri-reference/README.md) documents the older previews.
+The [Niri archive](prototypes/niri-reference/README.md) documents the older previews.
 
 See the [roadmap](ROADMAP.md) for open work and the [migration audit](docs/migration/README.md)
-for source decisions and the links that still point to the old checkout.
+for the cutover and rollback procedure.

@@ -4,8 +4,9 @@ The current session uses Hyprland 0.57 Lua configuration and the scrolling
 layout. The compositor starts Waybar, the Ribbon and medallion, mako, the KDE
 polkit agent, and the awww wallpaper daemon. The bar brings up the shared
 Power, Bluetooth, and Diagnostics panels and displays Tzolk’in. The Ribbon
-opens a local Council planner. It uses existing preferences in
-`$XDG_CONFIG_HOME/chaacux/ribbon.json` (default `~/.config/chaacux/ribbon.json`).
+opens a local Council planner. It saves avatar and dock preferences to
+`$XDG_CONFIG_HOME/kawiilwm/ribbon.json` (default `~/.config/kawiilwm/ribbon.json`).
+If that file is absent, it reads the previous ChaacUX preferences.
 
 For the twelve-workspace layout, see the [creative workspace candidate](creative.md).
 
@@ -45,7 +46,7 @@ to a provider workspace.
 Edit the `compartments` and `provider_workspaces` tables in `hyprland.lua`
 to adjust labels and routing. Window classes come from `hyprctl clients`.
 
-## Keys (same as Niri where possible)
+## Keys
 
 | Keys | Action |
 |---|---|
@@ -65,11 +66,26 @@ to adjust labels and routing. Window classes come from `hyprctl clients`.
 | Super+Shift+E | Leave Hyprland |
 | Print | Screenshot of the whole screen to the clipboard |
 
-## Candidate session
+## Login and candidate session
+
+On Fedora, select **Hyprland (uwsm-managed)** at the login screen. UWSM manages
+the graphical session that the appearance portal needs. From within the new
+session, check that `systemctl --user is-active graphical-session.target`
+reports `active`. The appearance portal should report `uint32 1` when the
+system preference is dark.
+
+```sh
+gdbus call --session --dest org.freedesktop.portal.Desktop \
+  --object-path /org/freedesktop/portal/desktop \
+  --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme
+```
+
+[Hyprland's session and portal documentation](https://wiki.hypr.land/0.57.0/configuring/extra/systemd/)
 
 From the project root run `./scripts/check.sh`. After signing out of the
 graphical session, run `./scripts/run-hyprland.sh` from a TTY. Power actions
-are inert in this trial. The launcher and terminal use the in-tree fuzzel
+are inert in this trial. The trial uses UWSM when installed on systemd and
+starts Hyprland directly on other systems. The launcher and terminal use the in-tree fuzzel
 and Xibalba profiles. The current mirror rule is specific to CHAAC: it
 mirrors HDMI-A-2 on HDMI-A-1 when both are available. Adapt that rule for
 other machines.

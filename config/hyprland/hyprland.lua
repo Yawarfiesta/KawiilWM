@@ -1,9 +1,6 @@
 -- KawiilWM's current desktop session (Hyprland 0.57 Lua config).
 --
--- Goal: compare Hyprland's scrolling layout with the Niri session using the
--- same ChaacUX parts (Waybar, mako, polkit agent, Ghostty, fuzzel). No
--- plugins and no greeter. Workspaces are compartments, each with its own voxel
--- wallpaper. Key bindings follow the Niri config where an equivalent exists.
+-- The scrolling layout uses named compartments, each with its own wallpaper.
 -- See config/hyprland/README.md.
 --
 -- Check syntax with:  Hyprland --verify-config -c config/hyprland/hyprland.lua
@@ -11,12 +8,10 @@
 local home = os.getenv("HOME")
 local root = os.getenv("KAWIILWM_ROOT") or (home .. "/Projects/KawiilWM")
 hl.env("KAWIILWM_ROOT", root)
--- Shared panel and bar configuration uses this variable.
-hl.env("CHAACUX_ROOT", root)
-hl.env("CHAACUX_SESSION", "hyprland")
+hl.env("KAWIILWM_SESSION", "hyprland")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
--- Qt apps take the ChaacUX palette from config/qt/ via qt6ct.
+-- Qt apps take the KawiilWM palette from config/qt/ via qt6ct.
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -- Palette (themes/palette.toml): jade focus, copper elsewhere.
@@ -117,10 +112,10 @@ hl.on("hyprland.start", function()
     -- On non-systemd hosts (e.g. Void/runit), start user audio and Secret Service daemons.
     hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v pipewire >/dev/null || pgrep -x pipewire >/dev/null || exec pipewire'")
     hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v gnome-keyring-daemon >/dev/null || pgrep -x gnome-keyring-daemon >/dev/null || gnome-keyring-daemon --start --components=secrets'")
-    hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/config/waybar/wallpaper_style.py" "$CHAACUX_ROOT/config/waybar/'
+    hl.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/config/waybar/wallpaper_style.py" "$KAWIILWM_ROOT/config/waybar/'
         .. bar_config .. '"')
-    hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/components/ribbon/shell.py"')
-    hl.exec_cmd("/usr/bin/mako -c \"$CHAACUX_ROOT/config/mako/config\"")
+    hl.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/components/ribbon/shell.py"')
+    hl.exec_cmd("/usr/bin/mako -c \"$KAWIILWM_ROOT/config/mako/config\"")
     local polkit_agent = find_executable({
         "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
         "/usr/libexec/polkit-kde-authentication-agent-1",
