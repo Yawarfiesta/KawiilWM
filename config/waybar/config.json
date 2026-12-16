@@ -5,6 +5,7 @@
   "exclusive": true,
   "height": 52,
   "fixed-center": true,
+  "reload_style_on_change": true,
   "modules-right": [
     "idle_inhibitor", "pulseaudio", "network", "tray",
     "custom/bluetooth", "custom/diagnostics", "clock", "custom/tzolkin"

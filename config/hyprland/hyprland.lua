@@ -117,8 +117,8 @@ hl.on("hyprland.start", function()
     -- On non-systemd hosts (e.g. Void/runit), start user audio and Secret Service daemons.
     hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v pipewire >/dev/null || pgrep -x pipewire >/dev/null || exec pipewire'")
     hl.exec_cmd("sh -c 'test -d /run/systemd/system || ! command -v gnome-keyring-daemon >/dev/null || pgrep -x gnome-keyring-daemon >/dev/null || gnome-keyring-daemon --start --components=secrets'")
-    hl.exec_cmd('/usr/bin/waybar -c "$CHAACUX_ROOT/config/waybar/' .. bar_config
-        .. '" -s "$CHAACUX_ROOT/config/waybar/style.css"')
+    hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/config/waybar/wallpaper_style.py" "$CHAACUX_ROOT/config/waybar/'
+        .. bar_config .. '"')
     hl.exec_cmd('/usr/bin/python3 -B "$CHAACUX_ROOT/components/ribbon/shell.py"')
     hl.exec_cmd("/usr/bin/mako -c \"$CHAACUX_ROOT/config/mako/config\"")
     local polkit_agent = find_executable({

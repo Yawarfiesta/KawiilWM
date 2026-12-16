@@ -1,12 +1,17 @@
 @import url("palette.css");
 
+@define-color island-dominant @copper;
+@define-color island-accent @gold;
+@define-color island-edge @bronze;
+@define-color island-shade @dark-brass;
+
 window#waybar {
   background-color: transparent;
   /* The lower outside corners sit on the bar's 10 px insets. Paint the
      spill on the bar window so the island boxes don't clip it. */
   background-image:
-    radial-gradient(circle 8px at center, alpha(@copper, .52), alpha(@gold, .16) 50%, transparent),
-    radial-gradient(circle 8px at center, alpha(@copper, .52), alpha(@gold, .16) 50%, transparent);
+    radial-gradient(circle 8px at center, alpha(@island-dominant, .52), alpha(@island-accent, .16) 50%, transparent),
+    radial-gradient(circle 8px at center, alpha(@island-dominant, .52), alpha(@island-accent, .16) 50%, transparent);
   background-repeat: no-repeat;
   background-size: 16px 16px, 16px 16px;
   background-position: left 33px, right 33px;
@@ -60,20 +65,20 @@ window#waybar.chaacux-creative .modules-center {
 .modules-left {
   background-position: 0 0, 0 1px, 1px 1px, 1px 1px, 1px 1px;
   background-image:
-    linear-gradient(to right, @gold, @bronze 60%, transparent),
-    linear-gradient(to bottom, @gold, @bronze 55%, transparent),
-    radial-gradient(ellipse farthest-side at left top, alpha(@gold, .56), alpha(@copper, .26) 35%, transparent 80%),
-    radial-gradient(ellipse farthest-side at left bottom, alpha(@copper, .50), alpha(@dark-brass, .26) 35%, transparent 76%),
+    linear-gradient(to right, @island-accent, @island-edge 60%, transparent),
+    linear-gradient(to bottom, @island-accent, @island-edge 55%, transparent),
+    radial-gradient(ellipse farthest-side at left top, alpha(@island-accent, .56), alpha(@island-dominant, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at left bottom, alpha(@island-dominant, .50), alpha(@island-shade, .26) 35%, transparent 76%),
     linear-gradient(to right, alpha(@obsidian, .96) calc(100% - 12px), transparent);
 }
 
 .modules-right {
   background-position: 0 0, calc(100% - 2px) 1px, 0 1px, 0 1px, 0 1px;
   background-image:
-    linear-gradient(to left, @gold, @bronze 60%, transparent),
-    linear-gradient(to bottom, @gold, @bronze 55%, transparent),
-    radial-gradient(ellipse farthest-side at right top, alpha(@gold, .56), alpha(@copper, .26) 35%, transparent 80%),
-    radial-gradient(ellipse farthest-side at right bottom, alpha(@copper, .50), alpha(@dark-brass, .26) 35%, transparent 76%),
+    linear-gradient(to left, @island-accent, @island-edge 60%, transparent),
+    linear-gradient(to bottom, @island-accent, @island-edge 55%, transparent),
+    radial-gradient(ellipse farthest-side at right top, alpha(@island-accent, .56), alpha(@island-dominant, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at right bottom, alpha(@island-dominant, .50), alpha(@island-shade, .26) 35%, transparent 76%),
     linear-gradient(to left, alpha(@obsidian, .96) calc(100% - 12px), transparent);
 }
 

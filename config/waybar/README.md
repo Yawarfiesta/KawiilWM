@@ -7,7 +7,7 @@ in a Hyprland session without a running bar:
 
 ```sh
 CHAACUX_ROOT="$PWD" CHAACUX_SESSION=hyprland CHAACUX_POWER_PREVIEW=1 \
-  waybar -c "$PWD/config/waybar/hyprland.json" -s "$PWD/config/waybar/style.css"
+  /usr/bin/python3 -B config/waybar/wallpaper_style.py config/waybar/hyprland.json
 ```
 
 The manually launched bar keeps power actions inert. Close it with
@@ -26,6 +26,15 @@ levels to open the installed `pavucontrol` mixer.
 Both Hyprland profiles place the islands' visible borders 42 px in from the
 screen edges, aligned with the lower Ribbon. Waybar's surface has a 32 px
 margin and the islands add a 10 px inset.
+
+The Hyprland launcher samples the primary screen's wallpaper and updates the
+two islands' accents and corner glows. It checks the wallpaper reported by
+`awww` or `swww` every two seconds. With multiple outputs, set
+`KAWIILWM_PRIMARY_OUTPUT` to select which wallpaper drives the shared colors.
+The bundled System wallpaper uses a dark rose palette, and the Media
+wallpaper uses an ember-orange palette.
+The base theme and medallions keep their own colors. The standard copper and
+gold appear when Pillow is unavailable or there is no readable wallpaper.
 
 The Power and Tzolk’in medallions cast a small diagonal shadow.
 
