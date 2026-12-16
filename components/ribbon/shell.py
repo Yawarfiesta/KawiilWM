@@ -26,6 +26,7 @@ ARC_RADIUS = 156
 ARC_DEPTH = ARC_RADIUS // 2
 AVATAR_SIZE = 72
 AVATAR_TOP = 7
+AVATAR_CENTER_Y = AVATAR_TOP + AVATAR_SIZE / 2
 OPEN_DURATION = 300_000  # microseconds
 EDGE = Layer.Edge
 
@@ -66,6 +67,11 @@ def button(label, action, tip=None):
 
 def dispatch(expression):
     subprocess.Popen(["hyprctl", "dispatch", expression])
+
+
+def arc_geometry(scale):
+    # Scale both axes around the avatar's center in dock coordinates.
+    return AVATAR_CENTER_Y * (1 - scale), ARC_RADIUS * scale, ARC_DEPTH * scale
 
 
 def focus_zone(zone):
@@ -202,10 +208,9 @@ class Desktop:
                     dx = round(math.sqrt(radius**2 - (offset - radius)**2))
                     region.union(cairo.RectangleInt(center - dx, AVATAR_TOP + offset, 2 * dx, 1))
                 if shortcuts is not None and self.open_progress > 0:
-                    scale = self.arc_scale()
-                    depth = ARC_DEPTH * scale
-                    for y in range(math.ceil(depth)):
-                        dx = round(ARC_RADIUS * scale * math.sqrt(1 - (y / depth)**2))
+                    top, half_width, depth = arc_geometry(self.open_progress)
+                    for y in range(math.ceil(top), math.ceil(top + depth)):
+                        dx = round(half_width * math.sqrt(1 - ((y - top) / depth)**2))
                         region.union(cairo.RectangleInt(center - dx, y, 2 * dx, 1))
                     if shortcuts.get_opacity() > 0:
                         for child in shortcuts.get_children():
@@ -219,7 +224,7 @@ class Desktop:
             animate = settings.get_property("gtk-enable-animations")
             if bg is not None and self.open_progress < 1:
                 elapsed = min(1, max(0, (now - started) / OPEN_DURATION)) if animate else 1
-                self.open_progress = 1 - (1 - elapsed)**3
+                self.open_progress = elapsed**2 * (3 - 2 * elapsed)
                 shortcuts.set_opacity(max(0, (self.open_progress - .45) / .55))
                 bg.queue_draw()
                 input_region()
@@ -233,21 +238,28 @@ class Desktop:
         drawing.add_tick_callback(tick)
         GLib.idle_add(input_region)
 
-    def arc_scale(self):
-        return .25 + .75 * self.open_progress
-
     def draw_arc(self, widget, cr):
-        scale = self.arc_scale()
+        progress = self.open_progress
+        if progress == 0:
+            return
         cr.translate(widget.get_allocated_width() / 2, 0)
-        cr.save()
-        cr.scale(ARC_RADIUS * scale, ARC_DEPTH * scale)
-        cr.arc(0, 0, 1, 0, math.pi)
-        cr.restore()
-        cr.close_path()
-        cr.set_source_rgba(*self.colors["slate"], .96 * self.open_progress)
-        cr.fill_preserve()
-        cr.set_source_rgba(*self.colors["copper"], self.open_progress)
-        cr.stroke()
+        for scale, color, opacity, line_width in (
+            (1, "copper", 1, 2),
+            (.88, "jade", .55, 1),
+            (.75, "gold", .45, 1),
+        ):
+            top, half_width, depth = arc_geometry(progress * scale)
+            cr.save()
+            cr.translate(0, top)
+            cr.scale(half_width, depth)
+            cr.arc(0, 0, 1, 0, math.pi)
+            cr.restore()
+            if scale == 1:
+                cr.set_source_rgba(*self.colors["slate"], .96 * progress)
+                cr.fill_preserve()
+            cr.set_source_rgba(*self.colors[color], opacity * progress)
+            cr.set_line_width(line_width)
+            cr.stroke()
 
     def draw_medallion(self, _, cr):
         cr.translate(AVATAR_SIZE / 2, AVATAR_SIZE / 2)
