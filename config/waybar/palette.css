@@ -9,3 +9,9 @@
 
 /* Waybar compartment divider. */
 @define-color bronze #8D6948;
+
+/* Defaults for the wallpaper-driven accents on both bars. */
+@define-color island-dominant @copper;
+@define-color island-accent @gold;
+@define-color island-edge @bronze;
+@define-color island-shade @dark-brass;

@@ -1,10 +1,5 @@
 @import url("palette.css");
 
-@define-color island-dominant @copper;
-@define-color island-accent @gold;
-@define-color island-edge @bronze;
-@define-color island-shade @dark-brass;
-
 window#waybar {
   background-color: transparent;
   /* The lower outside corners sit on the bar's 10 px insets. Paint the

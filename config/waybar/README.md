@@ -28,8 +28,8 @@ screen edges, aligned with the lower Ribbon. Waybar's surface has a 32 px
 margin and the islands add a 10 px inset.
 
 The Hyprland launcher samples the primary screen's wallpaper and updates the
-two islands' accents and corner glows. It checks the wallpaper reported by
-`awww` or `swww` every two seconds. With multiple outputs, set
+two islands and lower Ribbon with the same accent colors. It checks the
+wallpaper reported by `awww` or `swww` every two seconds. With multiple outputs, set
 `KAWIILWM_PRIMARY_OUTPUT` to select which wallpaper drives the shared colors.
 The bundled System wallpaper uses a dark rose palette, and the Media
 wallpaper uses an ember-orange palette.

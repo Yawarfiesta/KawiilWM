@@ -1,9 +1,28 @@
+@import url("../../config/waybar/palette.css");
+
 #chaacux-medallion { background-color: transparent; }
-#chaacux-ribbon, #council { background: #211e1a; color: #f4e9d5; }
-#chaacux-ribbon { border: 1px solid #96724c; padding: 2px 8px; border-radius: 4px; }
+#council { background: #211e1a; color: #f4e9d5; }
+#chaacux-ribbon {
+ background-color: transparent;
+ background-image:
+  linear-gradient(to right, @island-accent, @island-edge 22%, @island-edge 78%, @island-accent),
+  linear-gradient(to bottom, @island-accent, @island-edge 45%, transparent),
+  linear-gradient(to bottom, @island-accent, @island-edge 45%, transparent),
+  radial-gradient(ellipse farthest-side at left top, alpha(@island-accent, .48), alpha(@island-dominant, .27) 32%, transparent 82%),
+  radial-gradient(ellipse farthest-side at right top, alpha(@island-accent, .48), alpha(@island-dominant, .27) 32%, transparent 82%),
+  linear-gradient(to bottom, alpha(@obsidian, .98) 70%, transparent);
+ background-origin: border-box;
+ background-repeat: no-repeat;
+ background-size: 100% 1px, 1px 100%, 1px 100%, 42% 100%, 42% 100%, 100% 100%;
+ background-position: top, left top, right top, left top, right top, top;
+ border: 1px solid transparent;
+ padding: 2px 8px;
+ color: @limestone;
+}
 #chaacux-ribbon button, #chaacux-medallion button {
  background: #28221b; color: #e9d3b0; border: 1px solid #987348; padding: 2px 8px; min-height: 22px;
 }
+#chaacux-ribbon button { background: @obsidian; color: @limestone; border-color: @island-edge; }
 #chaacux-medallion #avatar { border: 0; border-radius: 50%; padding: 0; background: transparent; box-shadow: none; }
 #chaacux-medallion #satellite { border-radius: 50%; padding: 0; font-weight: bold; }
 #chaacux-medallion #caption { color: #f3dfbf; background: #201c18; font-size: 10px; }

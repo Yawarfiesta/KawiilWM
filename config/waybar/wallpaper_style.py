@@ -96,19 +96,41 @@ def wallpaper_css(wallpaper):
     )
 
 
+def publish_palette(path, css):
+    if path is None:
+        return
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temporary:
+            pending = Path(temporary.name)
+            try:
+                temporary.write(css)
+                temporary.flush()
+                pending.replace(path)
+            finally:
+                pending.unlink(missing_ok=True)
+    except OSError as exc:
+        print(f"Waybar palette: {exc}", file=sys.stderr)
+
+
 def run_waybar(config):
     tool = shutil.which("awww") or shutil.which("swww")
     command = ["/usr/bin/waybar", "-c", config]
     base = HERE / "style.css"
+    runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
+    display = Path(os.environ.get("WAYLAND_DISPLAY", "wayland-0")).name
+    # Ribbon watches this per-display stylesheet for the shared colors.
+    shared = Path(runtime_dir) / f"kawiilwm-wallpaper-{display}.css" if runtime_dir else None
     if not tool or Image is None:
+        publish_palette(shared, wallpaper_css(None))
         os.execv(command[0], [*command, "-s", str(base)])
 
     primary = os.environ.get("KAWIILWM_PRIMARY_OUTPUT", "HDMI-A-2")
-    with tempfile.TemporaryDirectory(prefix="kawiilwm-waybar-", dir=os.environ.get("XDG_RUNTIME_DIR")) as runtime:
+    with tempfile.TemporaryDirectory(prefix="kawiilwm-waybar-", dir=runtime_dir) as runtime:
         style = Path(runtime) / "style.css"
         base_import = f'@import url("{base.as_uri()}");\n'
         css = wallpaper_css(current_wallpaper(tool, primary))
         style.write_text(base_import + css, encoding="utf-8")
+        publish_palette(shared, css)
         bar = subprocess.Popen([*command, "-s", str(style)])
 
         def forward(signum, _frame):
@@ -126,6 +148,7 @@ def run_waybar(config):
                     if updated != css:
                         # Write in place so Waybar's file monitor sees the completed write.
                         style.write_text(base_import + updated, encoding="utf-8")
+                        publish_palette(shared, updated)
                         css = updated
         finally:
             if bar.poll() is None:

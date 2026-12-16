@@ -395,7 +395,28 @@ def activate(app):
     if hasattr(app, "desktop"):
         return
     css = Gtk.CssProvider()
-    css.load_from_path(str(Path(__file__).with_name("ribbon.css")))
+    style = Path(__file__).with_name("ribbon.css").resolve()
+    runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
+    if runtime_dir:
+        display = Path(os.environ.get("WAYLAND_DISPLAY", "wayland-0")).name
+        palette = Path(runtime_dir) / f"kawiilwm-wallpaper-{display}.css"
+        style_import = f'@import url("{style.as_uri()}");\n'.encode()
+
+        def apply_wallpaper_palette(*_):
+            try:
+                colors = palette.read_bytes()
+                css.load_from_data(style_import + colors)
+            except (OSError, GLib.Error):
+                css.load_from_path(str(style))
+
+        try:
+            app.palette_monitor = Gio.File.new_for_path(str(palette)).monitor_file(Gio.FileMonitorFlags.WATCH_MOVES)
+            app.palette_monitor.connect("changed", apply_wallpaper_palette)
+        except GLib.Error as exc:
+            print(f"Ribbon palette monitor: {exc}", flush=True)
+        apply_wallpaper_palette()
+    else:
+        css.load_from_path(str(style))
     Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
     app.desktop = Desktop(app)
 
