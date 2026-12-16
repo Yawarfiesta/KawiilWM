@@ -102,6 +102,7 @@ mode (`CHAACUX_POWER_PREVIEW=1`).
 
 - `Super+T`: Ghostty (`Xibalba` theme)
 - `Super+D`: Fuzzel
+- `Super+F1` opens the [terminal cheat sheet](../components/cheatsheet/README.md), including XBPS and runit commands.
 - `Super+Shift+E`: Exit Hyprland
 - Top medallion → **The Council**: launches `components/ribbon/council.py`
 

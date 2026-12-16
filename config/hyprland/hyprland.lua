@@ -19,6 +19,8 @@ local jade   = "rgba(4fae91ff)"
 local copper = "rgba(c48b59aa)"
 
 local terminal = 'ghostty --theme="$KAWIILWM_ROOT/config/ghostty/Xibalba"'
+local cheatsheet_class = "org.kawiilwm.Cheatsheet"
+local cheatsheet_match = "^org\\.kawiilwm\\.Cheatsheet$"
 local launcher = 'fuzzel --config "$KAWIILWM_ROOT/config/fuzzel/fuzzel.ini"'
 local creative = os.getenv("KAWIILWM_PROFILE") == "creative"
 
@@ -202,6 +204,17 @@ local function bind(keys, dsp, opts) hl.bind(mod .. " + " .. keys, dsp, opts) en
 
 bind("T", hl.dsp.exec_cmd(terminal))
 bind("D", hl.dsp.exec_cmd(launcher))
+bind("F1", function()
+    local window = hl.get_windows({ class = cheatsheet_class, mapped = true })[1]
+    if window then
+        hl.dispatch(hl.dsp.focus({ window = window }))
+    else
+        hl.exec_cmd(terminal .. ' --gtk-single-instance=false --background-opacity=1'
+            .. ' --font-size=10 --palette="0=#111619"'
+            .. ' --class=' .. cheatsheet_class .. ' --title="KawiilWM cheat sheet"'
+            .. ' -e /usr/bin/python3 -B "$KAWIILWM_ROOT/components/cheatsheet/cheatsheet.py"')
+    end
+end)
 bind("Q", hl.dsp.window.close())
 bind("ALT + L", hl.dsp.exec_cmd("swaylock"))
 bind("SHIFT + E", hl.dsp.exit())
@@ -271,6 +284,14 @@ hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"), { locked = tr
 -- WINDOW RULES
 ---------------
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({
+    name = "cheatsheet",
+    match = { class = cheatsheet_match },
+    float = true,
+    size = { "min(900, monitor_w*0.90)", "min(600, monitor_h-min(132, monitor_h*0.28)-48)" },
+    move = { "(monitor_w-window_w)*0.5", "max((monitor_h-window_h)*0.5, min(132, monitor_h*0.28))" },
+    opaque = true,
+})
 
 -- Apps open in their compartment, and focus follows them there.
 local function place(name, class, workspace)
