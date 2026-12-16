@@ -7,7 +7,7 @@
   "margin-right": 22,
   "modules-left": ["custom/power-menu", "hyprland/workspaces"],
   "modules-center": [],
-  "modules-right": ["custom/bluetooth", "custom/diagnostics", "custom/tzolkin", "clock"],
+  "modules-right": ["custom/bluetooth", "custom/diagnostics", "clock", "custom/tzolkin"],
   "hyprland/workspaces": {
     "format": "{id}",
     "sort-by": "id",

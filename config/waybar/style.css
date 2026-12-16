@@ -228,7 +228,7 @@ window#waybar.chaacux-creative #workspaces button.visible {
 }
 
 #custom-tzolkin label {
-  min-width: 76px;
+  min-width: 70px;
   padding: 0 2px;
 }
 
@@ -238,7 +238,7 @@ window#waybar.chaacux-creative #workspaces button.visible {
   border: 2px solid @copper;
   border-radius: 50%;
   padding: 2px;
-  margin-right: 4px;
+  margin-right: 10px;
 }
 
 #custom-tzolkin:hover image,

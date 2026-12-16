@@ -19,7 +19,8 @@ titles. Both side blocks have matching solid gold ends that follow the rounded
 corners, then fade through copper and dark brass to obsidian toward the
 center. The right group
 shows idle inhibition, audio and microphone levels, network status, the tray,
-Bluetooth, Diagnostics, the Tzolk’in date, and the clock. Click the audio
+Bluetooth, Diagnostics, the clock, and the Tzolk’in date. The Tzolk’in
+medallion sits at the far right, opposite the Power menu. Click the audio
 levels to open the installed `pavucontrol` mixer.
 
 The three bar sections and both medallions cast the same hard black shadow

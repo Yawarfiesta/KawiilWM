@@ -7,7 +7,7 @@
   "fixed-center": true,
   "modules-right": [
     "idle_inhibitor", "pulseaudio", "network", "tray",
-    "custom/bluetooth", "custom/diagnostics", "custom/tzolkin", "clock"
+    "custom/bluetooth", "custom/diagnostics", "clock", "custom/tzolkin"
   ],
   "custom/power-menu": {
     "format": "⏻",
