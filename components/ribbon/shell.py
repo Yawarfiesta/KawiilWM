@@ -23,10 +23,12 @@ MARKS = dict(zip(DEFAULT, ["›_", "▱", "♜", "♫", "⌁"]))
 MARKS.update({"Launcher": "⠿", "Bluetooth": "ᛒ", "Calendar": "◈"})
 ANGLES = (157, 124, 90, 56, 23)
 ARC_RADIUS = 156
-ARC_DEPTH = ARC_RADIUS // 2
-AVATAR_SIZE = 72
+AVATAR_SIZE = 120
+AVATAR_RADIUS = AVATAR_SIZE // 2
+MEDALLION_SCALE = AVATAR_SIZE / 72
+PORTRAIT_SIZE = 44
 AVATAR_TOP = 7
-AVATAR_CENTER_Y = AVATAR_TOP + AVATAR_SIZE / 2
+ARC_DEPTH = 126
 OPEN_DURATION = 300_000  # microseconds
 EDGE = Layer.Edge
 
@@ -71,7 +73,8 @@ def dispatch(expression):
 
 def arc_geometry(scale):
     # Scale both axes around the avatar's center in dock coordinates.
-    return AVATAR_CENTER_Y * (1 - scale), ARC_RADIUS * scale, ARC_DEPTH * scale
+    center_y = AVATAR_TOP + AVATAR_RADIUS
+    return center_y * (1 - scale), ARC_RADIUS * scale, ARC_DEPTH * scale
 
 
 def focus_zone(zone):
@@ -151,7 +154,7 @@ class Desktop:
     def redraw_dock(self):
         for widget in self.canvas.get_children():
             widget.destroy()
-        width, height = (382, 142) if self.opened else (80, 85)
+        width, height = (382, ARC_DEPTH + 64) if self.opened else (AVATAR_SIZE + 8, AVATAR_SIZE + 13)
         center = width // 2
         self.canvas.set_size_request(width, height)
         self.dock.resize(width, height)
@@ -172,7 +175,7 @@ class Desktop:
             shortcuts.set_size_request(width, height)
             shortcuts.set_opacity(self.open_progress)
             self.canvas.put(shortcuts, 0, 0)
-            shortcuts.put(button("Customize", self.customize), center + 44, 11)
+            shortcuts.put(button("Customize", self.customize), center + AVATAR_RADIUS + 4, 11)
             for angle, name in zip(ANGLES, self.slots):
                 if not name:
                     continue
@@ -182,12 +185,16 @@ class Desktop:
                 action.get_accessible().set_name(name)
                 action.set_size_request(38, 38)
                 x = center + round(ARC_RADIUS * math.cos(rad))
-                y = 20 + round(ARC_DEPTH * math.sin(rad))
+                y = 24 + round(ARC_DEPTH * math.sin(rad))
                 shortcuts.put(action, x - 19, y - 19)
                 caption = Gtk.Label(label=name)
                 caption.set_name("caption")
                 shortcuts.put(caption, x - caption.get_layout().get_pixel_size()[0] // 2, y + 19)
-        self.pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(ROOT / "assets" / (self.avatar + ".svg")), 44, 44, True)
+        self.portrait_resolution = round(PORTRAIT_SIZE * MEDALLION_SCALE)
+        self.pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            str(ROOT / "assets" / (self.avatar + ".svg")),
+            self.portrait_resolution, self.portrait_resolution, True,
+        )
         avatar = Gtk.Button()
         avatar.set_tooltip_text("Quick dock")
         avatar.connect("clicked", lambda *_: self.toggle())
@@ -197,15 +204,14 @@ class Desktop:
         drawing.set_size_request(AVATAR_SIZE, AVATAR_SIZE)
         avatar.add(drawing)
         drawing.connect("draw", self.draw_medallion)
-        radius = AVATAR_SIZE // 2
-        self.canvas.put(avatar, center - radius, AVATAR_TOP)
+        self.canvas.put(avatar, center - AVATAR_RADIUS, AVATAR_TOP)
         self.canvas.show_all()
 
         def input_region(*_):
             if self.dock.get_window() and avatar.get_parent() is self.canvas:
                 region = cairo.Region()
                 for offset in range(AVATAR_SIZE):
-                    dx = round(math.sqrt(radius**2 - (offset - radius)**2))
+                    dx = round(math.sqrt(AVATAR_RADIUS**2 - (offset - AVATAR_RADIUS)**2))
                     region.union(cairo.RectangleInt(center - dx, AVATAR_TOP + offset, 2 * dx, 1))
                 if shortcuts is not None and self.open_progress > 0:
                     top, half_width, depth = arc_geometry(self.open_progress)
@@ -262,38 +268,58 @@ class Desktop:
             cr.stroke()
 
     def draw_medallion(self, _, cr):
-        cr.translate(AVATAR_SIZE / 2, AVATAR_SIZE / 2)
         progress = self.open_progress
-        cr.arc(0, 0, 34, 0, math.tau)
+        cr.translate(AVATAR_RADIUS, AVATAR_RADIUS)
+        cr.scale(MEDALLION_SCALE, MEDALLION_SCALE)
+        rim_width = .75 / MEDALLION_SCALE
+        cr.arc(0, 0, (AVATAR_RADIUS - .75 / 2) / MEDALLION_SCALE, 0, math.tau)
         cr.set_source_rgb(*self.colors["obsidian"])
         cr.fill_preserve()
         cr.set_source_rgb(*self.colors["copper"])
-        cr.set_line_width(3 + progress)
+        cr.set_line_width(rim_width)
         cr.stroke()
 
-        cr.arc(0, 0, 25 + 3 * progress, 0, math.tau)
+        cr.arc(0, 0, 27.5 + 1.15 * progress, 0, math.tau)
         cr.set_source_rgba(*self.colors["jade"], .65 * progress)
         cr.set_line_width(.8)
         cr.stroke()
 
         swing = math.sin(GLib.get_monotonic_time() * math.tau / 7000000) if self.frame is not None else 0
-        for radius, count, motion in [(27 + 3 * progress, 24, .26), (22 + 2 * progress, 36, -.21)]:
-            cr.save()
-            cr.rotate(swing * motion)
-            cr.set_source_rgb(*self.colors["gold"])
-            cr.arc(0, 0, radius, 0, math.tau)
-            cr.stroke()
-            for i in range(count):
-                cr.arc(0, -radius - 1.35, .65 if i % 6 == 0 else .35, 0, math.tau)
-                cr.fill()
-                cr.rotate(math.tau / count)
-            cr.restore()
+        cr.set_source_rgb(*self.colors["gold"])
+        cr.arc(0, 0, 30 + progress, 0, math.tau)
+        cr.stroke()
+        cr.arc(0, 0, 25 + 1.2 * progress, 0, math.tau)
+        cr.stroke()
+
+        cr.save()
+        cr.rotate(swing * .26)
+        for _ in range(24):
+            cr.move_to(-1.8, -31.8)
+            cr.line_to(0, -34.8)
+            cr.line_to(1.8, -31.8)
+            cr.close_path()
+            cr.rotate(math.tau / 24)
+        cr.stroke()
+        cr.restore()
+
+        cr.save()
+        cr.rotate(-swing * .21)
+        for i in range(36):
+            cr.new_sub_path()
+            cr.arc(0, -23 - progress, 1.1 if i % 9 == 0 else .65, 0, math.tau)
+            cr.rotate(math.tau / 36)
+        cr.fill()
+        cr.restore()
 
         cr.arc(0, 0, 21, 0, math.tau)
         cr.clip()
         cr.push_group()
+        cr.save()
+        portrait_scale = PORTRAIT_SIZE / self.portrait_resolution
+        cr.scale(portrait_scale, portrait_scale)
         Gdk.cairo_set_source_pixbuf(cr, self.pix, -self.pix.get_width() / 2, -self.pix.get_height() / 2)
         cr.paint()
+        cr.restore()
         cr.set_operator(cairo.OPERATOR_ATOP)
         cr.set_source_rgba(*self.colors["jade"], 1 if self.avatar in ("av5", "av6") else .24)
         cr.paint()
