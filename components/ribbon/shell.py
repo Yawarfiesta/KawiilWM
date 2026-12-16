@@ -66,7 +66,11 @@ def load_prefs():
     return ("av5" if "av5" in AVATARS else AVATARS[0]), DEFAULT.copy()
 
 
-AVATARS = sorted(p.stem for p in (ROOT / "assets").glob("av[0-9].svg"))
+AVATARS = sorted(
+    (path.stem for path in (ROOT / "assets").glob("av*.svg") if re.fullmatch(r"av[0-9]+", path.stem)),
+    key=lambda name: int(name[2:]),
+)
+TINTED_AVATARS = {"av5", "av6", "av7", "av8", "av9", "av10", "av11"}
 
 
 def button(label, action, tip=None):
@@ -331,7 +335,7 @@ class Desktop:
         cr.paint()
         cr.restore()
         cr.set_operator(cairo.OPERATOR_ATOP)
-        cr.set_source_rgba(*self.colors["jade"], 1 if self.avatar in ("av5", "av6") else .24)
+        cr.set_source_rgba(*self.colors["jade"], 1 if self.avatar in TINTED_AVATARS else .24)
         cr.paint()
         cr.pop_group_to_source()
         cr.set_operator(cairo.OPERATOR_OVER)

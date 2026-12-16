@@ -16,3 +16,9 @@ These are not historical artwork. The borders, cartouches and glyph-like
 motifs are invented decoration, not authentic Maya writing, and must not be
 presented or labelled as real glyphs. Each SVG wraps an embedded raster
 image, so it does not scale like true vector art.
+
+## Vector avatar variants (`av7.svg` – `av11.svg`)
+
+These Maya-inspired decorative designs are available in the dock's avatar
+picker. Their vector paths are preserved and framed for the medallion.
+Glyph-like details are invented decoration.
