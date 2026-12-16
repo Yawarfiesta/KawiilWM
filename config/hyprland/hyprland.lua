@@ -147,9 +147,11 @@ end
 ---------------
 hl.config({
     general = {
-        -- Generous gaps so the compartment wallpaper stays visible.
+        -- Keep the compartment wallpaper visible between and beside windows.
         gaps_in = 28,
-        gaps_out = { top = 36, right = 56, bottom = 56, left = 56 },  -- Waybar sits above
+        -- With Waybar's 66 px reservation, windows start 3 px below the 120 px medallion.
+        -- The lower Ribbon reserves its own height, leaving only the clearance here.
+        gaps_out = { top = 64, right = 56, bottom = 15, left = 56 },
         border_size = 3,
         col = { active_border = jade, inactive_border = copper },
         layout = "scrolling",
