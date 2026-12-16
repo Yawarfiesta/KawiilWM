@@ -1,12 +1,13 @@
-# The Council — Design spec & milestone plan
+# Popol Nah (The Council) — Design spec & milestone plan
 
-**Proposed:** 14 December 2026 · **Status:** Proposed
+**Proposed:** 14 December 2026 · **Updated:** 16 December 2026 · **Status:** Implemented (Popol Nah + Aj Pop blind judge)
 
 Extend the local GTK3 prototype in [council.py](../../components/ribbon/council.py)
-(launched from [shell.py](../../components/ribbon/shell.py)) in **KawiilWM**
+(launched from [shell.py](../../components/ribbon/shell.py) as **Popol Nah**) in **KawiilWM**
 (`~/Projects/KawiilWM`, Hyprland session) into a configurable, hybrid
 multi-model/agent orchestrator with per-seat skill assignment, step-gated
-execution, and **blind peer review & judging**.
+execution, **blind peer review**, and an optional **Aj Pop** blind judge seat
+whose advisory ruling the user confirms or overrides before identity reveal.
 
 > [!NOTE]
 > Earlier council experiments in [prototypes/hyprland-v0.0.2/council/](../../prototypes/hyprland-v0.0.2/council/)
@@ -35,11 +36,14 @@ execution, and **blind peer review & judging**.
    files and back up claims without mutating the repository. Applying edits with
    a winning CLI agent requires an explicit opt-in action *after* the user
    casts their verdict.
-5. **Signature differentiator — Blind peer review & judging.** During critique,
-   rebuttal, and judging rounds, all proposals are anonymized (`Seat 1`,
-   `Seat 2`, …) so peer models and the user judge arguments on merit rather than
-   brand reputation. Seat identities, models, and attached skills are revealed
-   only after the user records a verdict.
+5. **Signature differentiator — Blind peer review & Aj Pop judging.** During
+   critique, rebuttal, and judging rounds, all proposals are anonymized (`Seat 1`,
+   `Seat 2`, …) so peer models, **Aj Pop** (the optional dedicated blind judge
+   seat configured via `general.default_judge_seat_id` or chosen per session),
+   and the user judge arguments on merit rather than brand reputation. Aj Pop
+   scores the anonymized transcripts and recommends a verdict, which the user
+   confirms or overrides before seat identities, models, and attached skills are
+   revealed.
 6. **Step-gated round cards.** Each round runs automated seats in parallel while
    rendering one-click **Copy prompt** + **Paste response** cards for manual web
    seats. Once all seats respond (or the user advances with surviving seats),

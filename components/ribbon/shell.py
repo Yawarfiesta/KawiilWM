@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG_HOME = Path(GLib.get_user_config_dir())
 PREFS = CONFIG_HOME / "kawiilwm" / "ribbon.json"
 LEGACY_PREFS = CONFIG_HOME / "chaacux" / "ribbon.json"
-DEFAULT = ["Terminal", "Files", "The Council", "Audio", "Diagnostics"]
+DEFAULT = ["Terminal", "Files", "Popol Nah", "Audio", "Diagnostics"]
 MARKS = dict(zip(DEFAULT, ["›_", "▱", "♜", "♫", "⌁"]))
 MARKS.update({"Launcher": "⠿", "Bluetooth": "ᛒ", "Calendar": "◈"})
 ANGLES = (157, 124, 90, 56, 23)
@@ -54,7 +54,11 @@ def load_prefs():
         except FileNotFoundError:
             contents = LEGACY_PREFS.read_text()
         data = json.loads(contents)
-        avatar, slots = data["avatar"], data["slots"]
+        avatar, raw_slots = data["avatar"], data["slots"]
+        if isinstance(raw_slots, list):
+            slots = ["Popol Nah" if x == "The Council" else x for x in raw_slots]
+        else:
+            slots = raw_slots
         if avatar in AVATARS and isinstance(slots, list) and len(slots) == 5 and all(x in ["", *MARKS] for x in slots):
             return avatar, slots
     except (OSError, ValueError, KeyError, TypeError):
@@ -336,7 +340,7 @@ class Desktop:
     def launch(self, name):
         if self.opened:
             self.toggle()
-        if name == "The Council":
+        if name in ("Popol Nah", "The Council"):
             if self.council is None:
                 self.council = Council()
                 self.app.add_window(self.council)

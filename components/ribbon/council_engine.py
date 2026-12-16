@@ -174,6 +174,55 @@ class VerdictRecord:
 
 
 @dataclass
+class JudgeRecommendation:
+    kind: str | None = None
+    winner_aliases: list[str] = field(default_factory=list)
+    winner_team: str | None = None
+    summary: str = ""
+
+    @property
+    def has_recommendation(self) -> bool:
+        return self.kind is not None
+
+    def to_archive_dict(self) -> dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "winner_aliases": list(self.winner_aliases),
+            "winner_team": self.winner_team,
+            "summary": self.summary,
+        }
+
+
+@dataclass
+class JudgeState:
+    seat: SeatConfig
+    active_skills: list[str] = field(default_factory=list)
+    status: str = "pending"  # pending | running | awaiting_manual | done | error | skipped
+    prompt: str = ""
+    prompt_sha256: str = ""
+    response: str = ""
+    error: str | None = None
+    duration_ms: int = 0
+    recommendation: JudgeRecommendation = field(default_factory=JudgeRecommendation)
+
+    def to_archive_dict(self) -> dict[str, Any]:
+        return {
+            "seat_id": self.seat.id,
+            "seat_name": self.seat.name,
+            "kind": self.seat.kind,
+            "model": self.seat.model or None,
+            "provider": self.seat.provider or None,
+            "active_skills": list(self.active_skills),
+            "status": self.status,
+            "prompt_sha256": self.prompt_sha256,
+            "response": self.response,
+            "error": self.error,
+            "duration_ms": self.duration_ms,
+            "recommendation": self.recommendation.to_archive_dict(),
+        }
+
+
+@dataclass
 class PostVerdictApplyRecord:
     triggered: bool = False
     seat_id: str | None = None
@@ -202,6 +251,7 @@ class Session:
     general: GeneralConfig
     skill_catalog: SkillCatalog
     rounds: list[RoundState] = field(default_factory=list)
+    judge: JudgeState | None = None
     verdict: VerdictRecord | None = None
     post_verdict_apply: PostVerdictApplyRecord = field(
         default_factory=PostVerdictApplyRecord
@@ -245,7 +295,7 @@ class Session:
                 "revealed_at": self.completed_at or now_iso(),
             }
         )
-        return {
+        archive: dict[str, Any] = {
             "schema_version": ARCHIVE_SCHEMA_VERSION,
             "session_id": self.session_id,
             "created_at": self.created_at,
@@ -259,6 +309,9 @@ class Session:
             "verdict": verdict_dict,
             "post_verdict_apply": self.post_verdict_apply.to_archive_dict(),
         }
+        if self.judge is not None:
+            archive["aj_pop"] = self.judge.to_archive_dict()
+        return archive
 
 
 def now_iso() -> str:
@@ -291,6 +344,7 @@ def validate_session_start(
     selected_seats: list[tuple[SeatConfig, str | None]],
     workspace_path: str,
     *,
+    judge_seat: SeatConfig | None = None,
     env: Mapping[str, str] | None = None,
     secret_resolver: Callable[..., SecretResolution] = resolve_api_key,
 ) -> ValidationResult:
@@ -316,9 +370,13 @@ def validate_session_start(
         if len(selected_seats) != 2:
             result.errors.append("Death match requires exactly 2 selected seats.")
 
+    all_seats = [seat for seat, _ in selected_seats]
+    if judge_seat is not None and all(s.id != judge_seat.id for s in all_seats):
+        all_seats.append(judge_seat)
+
     needs_workspace = any(
         seat.kind == "cli" and seat.workspace_mode == "readonly"
-        for seat, _ in selected_seats
+        for seat in all_seats
     )
     if needs_workspace:
         ws = Path(workspace_path).expanduser() if workspace_path.strip() else None
@@ -327,7 +385,7 @@ def validate_session_start(
                 f"Workspace path must be an existing readable directory: {workspace_path!r}"
             )
 
-    for seat, _ in selected_seats:
+    for seat in all_seats:
         if seat.kind == "api":
             res = secret_resolver(seat, env=env)
             if not res.ok:
@@ -411,6 +469,8 @@ def create_session(
     general: GeneralConfig,
     skill_catalog: SkillCatalog,
     skill_overrides: Mapping[str, list[str]] | None = None,
+    judge_seat: SeatConfig | None = None,
+    judge_skills: list[str] | None = None,
     workspace_path: str = "",
     blind_review: bool | None = None,
     rng: Any | None = None,
@@ -429,6 +489,20 @@ def create_session(
         if workspace_path.strip()
         else str(Path.cwd())
     )
+    judge_state: JudgeState | None = None
+    if judge_seat is not None:
+        overrides = skill_overrides or {}
+        if judge_skills is not None:
+            resolved_judge_skills = list(judge_skills)
+        elif judge_seat.id in overrides:
+            resolved_judge_skills = list(overrides[judge_seat.id])
+        else:
+            resolved_judge_skills = list(judge_seat.default_skills)
+        judge_state = JudgeState(
+            seat=judge_seat,
+            active_skills=resolved_judge_skills,
+            status="awaiting_manual" if judge_seat.kind == "manual" else "pending",
+        )
     return Session(
         session_id=make_session_id(brief, now),
         created_at=now.isoformat(timespec="seconds"),
@@ -439,6 +513,7 @@ def create_session(
         participants=participants,
         general=general,
         skill_catalog=skill_catalog,
+        judge=judge_state,
     )
 
 
@@ -707,6 +782,161 @@ def build_round_prompt(
             return _join_blocks(sys_block, skills_block, ws_block, blind_block, body)
 
     raise ValueError(f"Unsupported round {round_index} for format {fmt!r}")
+
+
+def build_judge_prompt(session: Session) -> str:
+    """Assemble the anonymized Aj Pop (blind judge) evaluation prompt."""
+    if session.judge is None:
+        raise ValueError("Session has no Aj Pop judge seat configured.")
+    judge = session.judge
+    skills = session.skill_catalog.resolve_ids(judge.active_skills)
+    sys_block = _system_prompt_block(judge.seat)
+    skills_block = _skills_block(judge.seat, skills)
+    ws_block = _workspace_note_block(judge.seat, session.workspace_path)
+    blind_block = _blind_rules_block(session.blind_review)
+
+    transcript_sections: list[str] = []
+    for rnd in session.rounds:
+        done_items = [
+            (alias, entry.response)
+            for alias, entry in rnd.entries.items()
+            if entry.status == "done" and entry.response.strip()
+        ]
+        if done_items:
+            transcript_sections.append(
+                f"### Round {rnd.round_index} — {rnd.stage_name}\n"
+                + _format_alias_blocks(done_items)
+            )
+    transcript_text = "\n\n".join(transcript_sections) or "(no completed responses)"
+
+    ordered_aliases = sorted(p.alias for p in session.participants)
+    alias_list = ", ".join(ordered_aliases)
+    if session.format_name == "Team competition":
+        valid_kinds = "winner_team | winner_seat | tie | consensus"
+        winner_hint = (
+            f"Team A or Team B (for winner_team), exact blind alias(es) from [{alias_list}] "
+            "(comma-separated for tie), or none (for consensus)"
+        )
+    else:
+        valid_kinds = "winner_seat | tie | consensus"
+        winner_hint = (
+            f"exact blind alias(es) from [{alias_list}] "
+            "(comma-separated for tie), or none (for consensus)"
+        )
+
+    body = (
+        f"[Popol Nah · Aj Pop Blind Judging · {session.format_name}]\n"
+        "You are Aj Pop, the presiding blind judge of Popol Nah. "
+        "Evaluate the anonymized candidates strictly on merit, factual grounding, "
+        "risk awareness, and usefulness for the brief. Your ruling is advisory: "
+        "the user will confirm or override your verdict before identities are revealed.\n\n"
+        f"[Shared Brief]\n{session.brief}\n\n"
+        f"[Candidate Labels]\n{alias_list}\n\n"
+        f"[Completed Round Transcripts]\n{transcript_text}\n\n"
+        "[Required Response Structure]\n"
+        "## Blind Scorecard\n"
+        "Score and compare each candidate (or team) by blind label on correctness, "
+        "evidence/grounding, risk handling, and clarity.\n\n"
+        "## Decisive Differences\n"
+        "Call out the key trade-offs, catches from peer review/rebuttals, or unresolved gaps.\n\n"
+        "## Recommended Verdict\n"
+        "Explain your recommendation concisely, then end your response with these exact three lines:\n"
+        f"VERDICT_KIND: <one of: {valid_kinds}>\n"
+        f"WINNER: <{winner_hint}>\n"
+        "SUMMARY: <one-line justification for the user>"
+    )
+    return _join_blocks(sys_block, skills_block, ws_block, blind_block, body)
+
+
+def parse_judge_recommendation(text: str, session: Session) -> JudgeRecommendation:
+    """Parse Aj Pop's structured VERDICT_KIND / WINNER / SUMMARY footer forgivingly."""
+    valid_aliases = sorted((p.alias for p in session.participants), key=len, reverse=True)
+    alias_lookup = {alias.lower(): alias for alias in valid_aliases}
+    allow_team = session.format_name == "Team competition"
+
+    def _clean_line(raw: str) -> str:
+        cleaned = raw.strip().strip("*`_").strip()
+        if cleaned.startswith("<") and cleaned.endswith(">"):
+            cleaned = cleaned[1:-1].strip()
+        return cleaned
+
+    kind: str | None = None
+    kind_matches = re.findall(r"(?im)^\s*\*?\*?VERDICT_KIND\*?\*?\s*:\s*(.+)$", text)
+    if kind_matches:
+        raw_kind = _clean_line(kind_matches[-1]).lower().replace(" ", "_").replace("-", "_")
+        if raw_kind in ("winner_seat", "winner_team", "consensus", "tie"):
+            if raw_kind != "winner_team" or allow_team:
+                kind = raw_kind
+
+    winner_aliases: list[str] = []
+    winner_team: str | None = None
+    winner_matches = re.findall(r"(?im)^\s*\*?\*?WINNER\*?\*?\s*:\s*(.+)$", text)
+    if winner_matches:
+        raw_winner = _clean_line(winner_matches[-1])
+        if raw_winner.lower() not in ("", "none", "n/a", "consensus", "—", "-"):
+            if allow_team and kind in (None, "winner_team"):
+                team_match = re.search(r"\b(Team\s+[AB])\b", raw_winner, re.IGNORECASE)
+                if team_match and not any(a.lower() in raw_winner.lower() for a in valid_aliases):
+                    winner_team = "Team A" if team_match.group(1).lower().endswith("a") else "Team B"
+
+            if winner_team is None:
+                # Match exact known participant aliases (longest first so "Team A · Seat 1" matches cleanly).
+                remaining = raw_winner
+                for alias in valid_aliases:
+                    pattern = re.compile(re.escape(alias), re.IGNORECASE)
+                    if pattern.search(remaining):
+                        if alias not in winner_aliases:
+                            winner_aliases.append(alias)
+                        remaining = pattern.sub(" ", remaining)
+                if not winner_aliases:
+                    for piece in re.split(r"[,;/]+", raw_winner):
+                        canonical = alias_lookup.get(_clean_line(piece).lower())
+                        if canonical and canonical not in winner_aliases:
+                            winner_aliases.append(canonical)
+                if not winner_aliases and allow_team:
+                    team_match = re.search(r"\b(Team\s+[AB])\b", raw_winner, re.IGNORECASE)
+                    if team_match:
+                        winner_team = "Team A" if team_match.group(1).lower().endswith("a") else "Team B"
+
+    summary = ""
+    summary_matches = re.findall(r"(?im)^\s*\*?\*?SUMMARY\*?\*?\s*:\s*(.+)$", text)
+    if summary_matches:
+        summary = _clean_line(summary_matches[-1])
+
+    # Infer or reconcile kind with parsed winners.
+    if kind is None:
+        if winner_team is not None:
+            kind = "winner_team"
+        elif len(winner_aliases) >= 2:
+            kind = "tie"
+        elif len(winner_aliases) == 1:
+            kind = "winner_seat"
+
+    if kind == "winner_team":
+        if winner_team is None:
+            kind = None
+        else:
+            winner_aliases = []
+    elif kind == "winner_seat":
+        winner_team = None
+        if not winner_aliases:
+            kind = None
+        else:
+            winner_aliases = winner_aliases[:1]
+    elif kind == "tie":
+        winner_team = None
+        if len(winner_aliases) < 2:
+            kind = None
+    elif kind == "consensus":
+        winner_aliases = []
+        winner_team = None
+
+    return JudgeRecommendation(
+        kind=kind,
+        winner_aliases=winner_aliases,
+        winner_team=winner_team,
+        summary=summary,
+    )
 
 
 def build_post_verdict_apply_prompt(
@@ -1098,6 +1328,55 @@ def reset_seat_for_retry(session: Session, alias: str) -> RoundEntry:
     entry.duration_ms = 0
     entry.status = "awaiting_manual" if participant.seat.kind == "manual" else "pending"
     return entry
+
+
+def prepare_judge(session: Session) -> JudgeState:
+    """Build Aj Pop's blind prompt from completed rounds and ready the judge seat."""
+    if session.judge is None:
+        raise ValueError("Session has no Aj Pop judge seat configured.")
+    judge = session.judge
+    prompt = build_judge_prompt(session)
+    judge.prompt = prompt
+    judge.prompt_sha256 = prompt_sha256(prompt)
+    judge.response = ""
+    judge.error = None
+    judge.duration_ms = 0
+    judge.recommendation = JudgeRecommendation()
+    judge.status = "awaiting_manual" if judge.seat.kind == "manual" else "pending"
+    return judge
+
+
+def submit_manual_judge_response(session: Session, response_text: str) -> JudgeState:
+    if session.judge is None:
+        raise ValueError("Session has no Aj Pop judge seat configured.")
+    if session.revealed:
+        raise RuntimeError("Cannot submit Aj Pop ruling after verdict reveal.")
+    cleaned = response_text.strip()
+    if not cleaned:
+        raise ValueError("Aj Pop response cannot be empty.")
+    judge = session.judge
+    judge.response = cleaned
+    judge.error = None
+    judge.status = "done"
+    judge.recommendation = parse_judge_recommendation(cleaned, session)
+    return judge
+
+
+def skip_judge(session: Session) -> JudgeState:
+    if session.judge is None:
+        raise ValueError("Session has no Aj Pop judge seat configured.")
+    judge = session.judge
+    judge.status = "skipped"
+    judge.error = None
+    return judge
+
+
+def reset_judge_for_retry(session: Session) -> JudgeState:
+    if session.judge is None:
+        raise ValueError("Session has no Aj Pop judge seat configured.")
+    if session.revealed:
+        raise RuntimeError("Cannot retry Aj Pop after verdict reveal.")
+    return prepare_judge(session)
 
 
 def cast_verdict(
@@ -1596,6 +1875,79 @@ class RoundRunner:
             entry.status = "done"
             on_update(rnd.round_index, entry.alias)
 
+    def start_judge_worker(
+        self,
+        session: Session,
+        on_update: Callable[[], None],
+    ) -> Any | None:
+        """Launch a background worker for an automated Aj Pop blind judge seat."""
+        judge = session.judge
+        if judge is None or session.revealed:
+            return None
+        if judge.seat.kind == "manual" or judge.status != "pending":
+            return None
+        if not judge.prompt:
+            prepare_judge(session)
+        self.reset_cancel()
+        judge.status = "running"
+        on_update()
+        return self._executor.submit(self._run_judge_worker, session, judge, on_update)
+
+    def _run_judge_worker(
+        self,
+        session: Session,
+        judge: JudgeState,
+        on_update: Callable[[], None],
+    ) -> None:
+        start = time.monotonic()
+        seat = judge.seat
+        timeout = float(seat.effective_timeout(session.general))
+        skills = session.skill_catalog.resolve_ids(judge.active_skills)
+        try:
+            if seat.kind == "ollama":
+                text = call_ollama(seat, judge.prompt, timeout, opener=self._opener)
+            elif seat.kind == "api":
+                text = call_api(
+                    seat,
+                    judge.prompt,
+                    timeout,
+                    env=self._env,
+                    secret_resolver=self._secret_resolver,
+                    opener=self._opener,
+                )
+            elif seat.kind == "cli":
+                text, _argv, _code = call_cli(
+                    seat,
+                    judge.prompt,
+                    timeout,
+                    workspace_path=session.workspace_path,
+                    skills=skills,
+                    write_enabled=False,
+                    cancel_event=self._cancel_event,
+                    register_proc=self._register_proc,
+                    unregister_proc=self._unregister_proc,
+                    popen_factory=self._popen_factory,
+                )
+            else:
+                raise TransportError(f"Unsupported automated seat kind: {seat.kind!r}")
+        except Exception as exc:
+            elapsed_ms = int((time.monotonic() - start) * 1000)
+            if not session.revealed:
+                judge.duration_ms = elapsed_ms
+                judge.error = str(exc)
+                judge.status = "error"
+                on_update()
+            return
+
+        elapsed_ms = int((time.monotonic() - start) * 1000)
+        if not session.revealed:
+            judge.duration_ms = elapsed_ms
+            judge.response = text
+            judge.error = None
+            judge.recommendation = parse_judge_recommendation(text, session)
+            judge.status = "done"
+            on_update()
+
     def run_post_verdict_apply(
         self,
         session: Session,
@@ -1699,7 +2051,7 @@ def render_session_markdown(data: Mapping[str, Any]) -> str:
     by_alias = {p["alias"]: p for p in participants if isinstance(p, Mapping)}
 
     lines: list[str] = [
-        f"# Council Session — {data.get('session_id', '')}",
+        f"# Popol Nah Session — {data.get('session_id', '')}",
         "",
         f"- **Format:** {data.get('format', '')}",
         f"- **Date:** {data.get('created_at', '')}",
@@ -1745,6 +2097,41 @@ def render_session_markdown(data: Mapping[str, Any]) -> str:
                 lines.append(f"*(Error: {entry.get('error') or 'unknown error'})*")
             else:
                 lines.append(f"*(Status: {status})*")
+
+    aj_pop = data.get("aj_pop")
+    if isinstance(aj_pop, Mapping):
+        j_name = aj_pop.get("seat_name", "")
+        j_model = aj_pop.get("model") or aj_pop.get("kind", "")
+        j_skills = ", ".join(aj_pop.get("active_skills") or []) or "no skills"
+        j_status = aj_pop.get("status", "")
+        lines.extend(
+            [
+                "",
+                "## Aj Pop (Blind Judge)",
+                "",
+                f"- **Judge seat:** {j_name} (`{j_model}` · {j_skills})",
+                f"- **Status:** `{j_status}`",
+            ]
+        )
+        rec = aj_pop.get("recommendation") or {}
+        if isinstance(rec, Mapping) and rec.get("kind"):
+            rec_parts = [f"`{rec.get('kind')}`"]
+            if rec.get("winner_aliases"):
+                rec_parts.append(", ".join(rec["winner_aliases"]))
+            if rec.get("winner_team"):
+                rec_parts.append(str(rec["winner_team"]))
+            lines.append(f"- **Recommended verdict:** {' · '.join(rec_parts)}")
+            if rec.get("summary"):
+                lines.append(f"- **Summary:** {rec['summary']}")
+        lines.append("")
+        if j_status == "done":
+            lines.append(str(aj_pop.get("response", "")))
+        elif j_status == "skipped":
+            lines.append("*(Skipped)*")
+        elif j_status == "error":
+            lines.append(f"*(Error: {aj_pop.get('error') or 'unknown error'})*")
+        else:
+            lines.append(f"*(Status: {j_status})*")
 
     verdict = data.get("verdict") or {}
     lines.extend(["", "## Verdict & Notes", ""])

@@ -59,6 +59,7 @@ class GeneralConfig:
     archive_dir: str = DEFAULT_ARCHIVE_DIR
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS
     skill_roots: list[str] = field(default_factory=lambda: list(DEFAULT_SKILL_ROOTS))
+    default_judge_seat_id: str = ""
 
 
 @dataclass
@@ -351,6 +352,7 @@ def validate_config(cfg: CouncilConfig) -> CouncilConfig:
     _expect_str(general.archive_dir, "general.archive_dir", allow_empty=False)
     _expect_timeout(general.timeout_seconds, "general.timeout_seconds")
     _expect_str_list(general.skill_roots, "general.skill_roots", non_empty_items=True)
+    _expect_str(general.default_judge_seat_id, "general.default_judge_seat_id")
 
     seen_ids: set[str] = set()
     for idx, seat in enumerate(cfg.seats):
@@ -401,6 +403,10 @@ def validate_config(cfg: CouncilConfig) -> CouncilConfig:
                 raise ConfigError(
                     f"{label}.skill_delivery must be one of {', '.join(SKILL_DELIVERIES)}"
                 )
+    if general.default_judge_seat_id and general.default_judge_seat_id not in seen_ids:
+        raise ConfigError(
+            f"general.default_judge_seat_id {general.default_judge_seat_id!r} does not match any seat id"
+        )
     return cfg
 
 
@@ -440,6 +446,10 @@ def parse_config_dict(data: Mapping[str, Any], *, path: Path | None = None) -> C
             raw_general.get("skill_roots", list(DEFAULT_SKILL_ROOTS)),
             "general.skill_roots",
             non_empty_items=True,
+        ),
+        default_judge_seat_id=_expect_str(
+            raw_general.get("default_judge_seat_id", ""),
+            "general.default_judge_seat_id",
         ),
     )
 
@@ -585,6 +595,7 @@ def serialize_config(cfg: CouncilConfig) -> str:
         f"archive_dir = {_toml_str(cfg.general.archive_dir)}",
         f"timeout_seconds = {cfg.general.timeout_seconds}",
         f"skill_roots = {_toml_str_list(cfg.general.skill_roots, multiline=True)}",
+        f"default_judge_seat_id = {_toml_str(cfg.general.default_judge_seat_id)}",
     ]
 
     for seat in cfg.seats:

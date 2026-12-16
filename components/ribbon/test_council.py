@@ -1167,5 +1167,214 @@ class PromptTemplateAndIntegrationTests(unittest.TestCase):
         self.assertEqual(len(council.SEATS), 9)
 
 
+class AjPopJudgeTests(unittest.TestCase):
+    def _make_two_seat_session(
+        self,
+        *,
+        format_name: str = "Cooperation",
+        judge_seat: cfg_mod.SeatConfig | None = None,
+        blind_review: bool = True,
+    ) -> eng_mod.Session:
+        seat_a = cfg_mod.SeatConfig(
+            id="claude-web",
+            name="Claude SecretName",
+            kind="manual",
+            model="claude-opus-secret",
+        )
+        seat_b = cfg_mod.SeatConfig(
+            id="gemini-free",
+            name="Gemini SecretName",
+            kind="manual",
+            model="gemini-secret-model",
+        )
+        if format_name == "Team competition":
+            lineup = [(seat_a, "Team A"), (seat_b, "Team B")]
+        else:
+            lineup = [(seat_a, None), (seat_b, None)]
+        session = eng_mod.create_session(
+            format_name=format_name,
+            brief="Design a Maya glyph spelling critique workflow.",
+            selected_seats=lineup,
+            general=cfg_mod.GeneralConfig(blind_review=blind_review),
+            skill_catalog=cfg_mod.SkillCatalog(),
+            judge_seat=judge_seat,
+            blind_review=blind_review,
+            rng=random.Random(7),
+        )
+        r1 = eng_mod.prepare_round(session, 1)
+        for alias in list(r1.entries):
+            eng_mod.submit_manual_response(
+                session, alias, f"Proposal from {alias} with concrete citations."
+            )
+        r1.frozen = True
+        return session
+
+    def test_default_judge_seat_config_round_trip_and_validation(self) -> None:
+        cfg = cfg_mod.default_config()
+        self.assertEqual(cfg.general.default_judge_seat_id, "")
+        cfg.general.default_judge_seat_id = "gemini-free"
+        rendered = cfg_mod.serialize_config(cfg)
+        reparsed = cfg_mod.parse_toml_text(rendered)
+        self.assertEqual(reparsed.general.default_judge_seat_id, "gemini-free")
+
+        # Unknown default_judge_seat_id must fail validation.
+        cfg.general.default_judge_seat_id = "does-not-exist"
+        with self.assertRaises(cfg_mod.ConfigError):
+            cfg_mod.validate_config(cfg)
+
+    def test_validate_session_start_checks_aj_pop_api_key_and_workspace(self) -> None:
+        manual_a = cfg_mod.SeatConfig(id="a", name="A", kind="manual")
+        manual_b = cfg_mod.SeatConfig(id="b", name="B", kind="manual")
+        api_judge = cfg_mod.SeatConfig(
+            id="judge-api",
+            name="Aj Pop API",
+            kind="api",
+            provider="gemini",
+            model="gemini-2.5-flash",
+            api_key_env="MISSING_JUDGE_KEY",
+        )
+        res = eng_mod.validate_session_start(
+            "Cooperation",
+            "Brief",
+            [(manual_a, None), (manual_b, None)],
+            "/tmp",
+            judge_seat=api_judge,
+            env={},
+            secret_resolver=lambda seat, env=None: cfg_mod.SecretResolution(
+                ok=False, error=f"Missing key for {seat.name}"
+            ),
+        )
+        self.assertFalse(res.ok)
+        self.assertIn("judge-api", res.missing_keys)
+
+    def test_blind_judge_prompt_hides_identities_and_parses_recommendations(self) -> None:
+        judge = cfg_mod.SeatConfig(
+            id="judge-manual",
+            name="Aj Pop Chair",
+            kind="manual",
+            system_prompt="Be critical of unsupported claims.",
+        )
+        session = self._make_two_seat_session(judge_seat=judge, blind_review=True)
+        state = eng_mod.prepare_judge(session)
+        self.assertEqual(state.status, "awaiting_manual")
+        self.assertIn("[Popol Nah · Aj Pop Blind Judging · Cooperation]", state.prompt)
+        self.assertIn("[Blind Review Rules]", state.prompt)
+        self.assertIn("Seat 1", state.prompt)
+        self.assertIn("Seat 2", state.prompt)
+        # Strict blindness: participant real names and models must never leak.
+        self.assertNotIn("Claude SecretName", state.prompt)
+        self.assertNotIn("Gemini SecretName", state.prompt)
+        self.assertNotIn("claude-opus-secret", state.prompt)
+        self.assertNotIn("gemini-secret-model", state.prompt)
+
+        # Parse winner_seat with markdown bold formatting.
+        ruling = (
+            "## Blind Scorecard\nSeat 2 is stronger.\n\n"
+            "**VERDICT_KIND:** winner_seat\n"
+            "**WINNER:** Seat 2\n"
+            "**SUMMARY:** Better grounded trade-offs.\n"
+        )
+        eng_mod.submit_manual_judge_response(session, ruling)
+        self.assertEqual(state.status, "done")
+        self.assertEqual(state.recommendation.kind, "winner_seat")
+        self.assertEqual(state.recommendation.winner_aliases, ["Seat 2"])
+        self.assertEqual(state.recommendation.summary, "Better grounded trade-offs.")
+
+        # Parse tie & ignore unknown aliases.
+        tie_rec = eng_mod.parse_judge_recommendation(
+            "VERDICT_KIND: tie\nWINNER: Seat 1, Seat 2, Seat 99\nSUMMARY: Equal merit.",
+            session,
+        )
+        self.assertEqual(tie_rec.kind, "tie")
+        self.assertEqual(set(tie_rec.winner_aliases), {"Seat 1", "Seat 2"})
+
+        # winner_team is rejected outside Team competition.
+        bad_team = eng_mod.parse_judge_recommendation(
+            "VERDICT_KIND: winner_team\nWINNER: Team A\nSUMMARY: Invalid here.",
+            session,
+        )
+        self.assertIsNone(bad_team.kind)
+
+        # Team competition parses winner_team cleanly.
+        team_session = self._make_two_seat_session(
+            format_name="Team competition", judge_seat=judge, blind_review=True
+        )
+        team_rec = eng_mod.parse_judge_recommendation(
+            "VERDICT_KIND: winner_team\nWINNER: Team B\nSUMMARY: Stronger defense.",
+            team_session,
+        )
+        self.assertEqual(team_rec.kind, "winner_team")
+        self.assertEqual(team_rec.winner_team, "Team B")
+        self.assertEqual(team_rec.winner_aliases, [])
+
+    def test_automated_aj_pop_worker_and_archive_folio(self) -> None:
+        judge = cfg_mod.SeatConfig(
+            id="judge-ollama",
+            name="DeepSeek Judge",
+            kind="ollama",
+            endpoint="http://127.0.0.1:11434",
+            model="deepseek-r1:latest",
+        )
+        session = self._make_two_seat_session(judge_seat=judge, blind_review=True)
+        eng_mod.prepare_judge(session)
+
+        def fake_opener(req, timeout=0):
+            return _FakeHTTPResponse(
+                {
+                    "message": {
+                        "content": (
+                            "## Blind Scorecard\nSeat 1 covers edge cases.\n"
+                            "VERDICT_KIND: winner_seat\n"
+                            "WINNER: Seat 1\n"
+                            "SUMMARY: Clearer verification plan."
+                        )
+                    }
+                }
+            )
+
+        updates: list[str] = []
+        runner = eng_mod.RoundRunner(opener=fake_opener)
+        try:
+            fut = runner.start_judge_worker(
+                session, lambda: updates.append(session.judge.status if session.judge else "")
+            )
+            self.assertIsNotNone(fut)
+            fut.result(timeout=5)
+        finally:
+            runner.shutdown()
+
+        assert session.judge is not None
+        self.assertEqual(session.judge.status, "done")
+        self.assertEqual(session.judge.recommendation.kind, "winner_seat")
+        self.assertEqual(session.judge.recommendation.winner_aliases, ["Seat 1"])
+        self.assertIn("running", updates)
+        self.assertIn("done", updates)
+
+        # User overrides Aj Pop and casts verdict for Seat 2.
+        eng_mod.cast_verdict(
+            session,
+            kind="winner_seat",
+            winner_aliases=["Seat 2"],
+            notes="Overrode Aj Pop due to simpler migration path.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            json_path, md_path = eng_mod.save_session_archive(
+                session, archive_dir=Path(tmp)
+            )
+            saved = json.loads(json_path.read_text(encoding="utf-8"))
+            self.assertIn("aj_pop", saved)
+            self.assertEqual(saved["aj_pop"]["seat_id"], "judge-ollama")
+            self.assertEqual(saved["aj_pop"]["recommendation"]["winner_aliases"], ["Seat 1"])
+            md_text = md_path.read_text(encoding="utf-8")
+            self.assertIn("# Popol Nah Session —", md_text)
+            self.assertIn("## Aj Pop (Blind Judge)", md_text)
+            self.assertIn("DeepSeek Judge", md_text)
+
+            # Leaderboard still aggregates cleanly with Aj Pop in the archive.
+            report = eng_mod.aggregate_leaderboard(Path(tmp))
+            self.assertEqual(report.total_sessions, 1)
+            self.assertEqual(report.eligible_blind_sessions, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

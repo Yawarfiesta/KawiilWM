@@ -1,4 +1,4 @@
-"""The Council — hybrid multi-model/agent orchestrator with blind peer review."""
+"""Popol Nah (The Council) — hybrid multi-model/agent orchestrator with blind peer review and Aj Pop judging."""
 
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ from council_config import (
     validate_config,
 )
 from council_engine import (
+    JudgeState,
     PostVerdictApplyRecord,
     ROUNDS,
     RoundEntry,
@@ -55,10 +56,14 @@ from council_engine import (
     create_session,
     default_chair_alias,
     evaluate_round_gate,
+    prepare_judge,
     prepare_round,
+    reset_judge_for_retry,
     reset_seat_for_retry,
     save_session_archive,
+    skip_judge,
     skip_seat_in_round,
+    submit_manual_judge_response,
     submit_manual_response,
     validate_session_start,
 )
@@ -182,7 +187,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
         on_saved: Callable[[CouncilConfig, SkillCatalog], None] | None = None,
     ) -> None:
         super().__init__(
-            title="The Council — Seats & Skills",
+            title="Popol Nah — Seats & Skills",
             transient_for=parent,
             modal=True,
         )
@@ -463,10 +468,14 @@ class SeatsSkillsDialog(Gtk.Dialog):
             MIN_TIMEOUT_SECONDS, MAX_TIMEOUT_SECONDS, 10
         )
         self._g_timeout.set_value(self._draft.general.timeout_seconds)
+        self._g_judge = Gtk.ComboBoxText()
+        self._g_judge.get_accessible().set_name("Default Aj Pop judge seat")
+        self._refresh_judge_combo(self._draft.general.default_judge_seat_id)
 
         rows = [
             ("Default format", self._g_format),
             ("Blind review", self._g_blind),
+            ("Default Aj Pop (judge)", self._g_judge),
             ("Archive directory", self._g_archive),
             ("Default timeout (s)", self._g_timeout),
         ]
@@ -482,6 +491,21 @@ class SeatsSkillsDialog(Gtk.Dialog):
         grid.attach(path_lbl, 0, len(rows), 2, 1)
         return grid
 
+    def _refresh_judge_combo(self, selected_id: str | None = None) -> None:
+        if not hasattr(self, "_g_judge"):
+            return
+        current = selected_id if selected_id is not None else (self._g_judge.get_active_id() or "")
+        self._g_judge.remove_all()
+        self._g_judge.append("", "None (judge directly)")
+        valid_ids = {""}
+        for seat in self._draft.seats:
+            if not seat.id:
+                continue
+            valid_ids.add(seat.id)
+            suffix = "" if seat.enabled else " · disabled"
+            self._g_judge.append(seat.id, f"{seat.name} ({seat.kind}{suffix})")
+        self._g_judge.set_active_id(current if current in valid_ids else "")
+
     def _refresh_seat_list(self) -> None:
         _clear_container(self._seat_listbox)
         for idx, seat in enumerate(self._draft.seats):
@@ -496,6 +520,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
             row.add(box)
             self._seat_listbox.add(row)
         self._seat_listbox.show_all()
+        self._refresh_judge_combo()
         if 0 <= self._selected_idx < len(self._draft.seats):
             target_row = self._seat_listbox.get_row_at_index(self._selected_idx)
             if target_row is not None:
@@ -623,6 +648,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
         ]
         seat.system_prompt = _textview_text(self._f_system_prompt)
         self._update_seat_skill_warning(seat.default_skills)
+        self._refresh_judge_combo()
 
     def _on_add_seat(self, *_args) -> None:
         base_id = slugify_seat_id("new-seat")
@@ -647,7 +673,9 @@ class SeatsSkillsDialog(Gtk.Dialog):
     def _on_remove_seat(self, *_args) -> None:
         if not (0 <= self._selected_idx < len(self._draft.seats)):
             return
-        self._draft.seats.pop(self._selected_idx)
+        removed = self._draft.seats.pop(self._selected_idx)
+        if self._draft.general.default_judge_seat_id == removed.id:
+            self._draft.general.default_judge_seat_id = ""
         self._selected_idx = min(self._selected_idx, len(self._draft.seats) - 1)
         self._refresh_seat_list()
 
@@ -719,6 +747,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
             self._g_format.get_active_text() or FORMATS[0]
         )
         self._draft.general.blind_review = self._g_blind.get_active()
+        self._draft.general.default_judge_seat_id = self._g_judge.get_active_id() or ""
         self._draft.general.archive_dir = self._g_archive.get_text().strip()
         self._draft.general.timeout_seconds = int(self._g_timeout.get_value())
         self._draft.general.skill_roots = [
@@ -827,7 +856,7 @@ class Council(Gtk.Window):
         archive_dir: Path | None = None,
         runner: RoundRunner | None = None,
     ) -> None:
-        super().__init__(title="The Council")
+        super().__init__(title="Popol Nah")
         self.set_default_size(840, 720)
         self.set_name("council")
 
@@ -855,7 +884,7 @@ class Council(Gtk.Window):
 
         # Top navigation bar
         nav = Gtk.Box(spacing=8)
-        title_lbl = Gtk.Label(label="The Council", xalign=0)
+        title_lbl = Gtk.Label(label="Popol Nah", xalign=0)
         _add_class(title_lbl, "council-heading")
         nav.pack_start(title_lbl, False, False, 0)
 
@@ -942,6 +971,21 @@ class Council(Gtk.Window):
         ctrl_row.pack_start(self.blind_toggle, False, False, 0)
         self.body.pack_start(ctrl_row, False, False, 0)
 
+        # Aj Pop (blind judge) selector
+        judge_row = Gtk.Box(spacing=8)
+        judge_row.pack_start(Gtk.Label(label="Aj Pop (judge)", xalign=0), False, False, 0)
+        self.judge_combo = Gtk.ComboBoxText()
+        self.judge_combo.get_accessible().set_name("Aj Pop blind judge seat")
+        judge_row.pack_start(self.judge_combo, False, False, 0)
+        judge_hint = Gtk.Label(
+            label="Scores anonymized answers & recommends a verdict you confirm or override",
+            xalign=0,
+            wrap=True,
+        )
+        _add_class(judge_hint, "council-muted")
+        judge_row.pack_start(judge_hint, True, True, 0)
+        self.body.pack_start(judge_row, False, False, 0)
+
         # Workspace grounding path (for read-only CLI seats)
         ws_row = Gtk.Box(spacing=8)
         ws_row.pack_start(Gtk.Label(label="Workspace (CLI)", xalign=0), False, False, 0)
@@ -986,6 +1030,7 @@ class Council(Gtk.Window):
         # Local preview output
         self.result = Gtk.Label(xalign=0, selectable=True, wrap=True)
         self.body.pack_start(self.result, False, False, 0)
+        self.judge_combo.connect("changed", lambda *_: self._clear_planner_status())
         return scroll
 
     def _refresh_config_error_banner(self) -> None:
@@ -1065,6 +1110,37 @@ class Council(Gtk.Window):
         self.rows.show_all()
         for seat in enabled:
             self._update_seat_skill_chip(seat)
+        self._rebuild_judge_combo()
+
+    def _rebuild_judge_combo(self) -> None:
+        if not hasattr(self, "judge_combo"):
+            return
+        previous = self.judge_combo.get_active_id()
+        preferred = (
+            previous
+            if previous is not None
+            else self.config.general.default_judge_seat_id
+        )
+        self.judge_combo.remove_all()
+        self.judge_combo.append("", "None (judge directly)")
+        enabled = self.config.enabled_seats()
+        valid_ids = {""}
+        for seat in enabled:
+            valid_ids.add(seat.id)
+            self.judge_combo.append(
+                seat.id, f"{seat.name} ({_seat_privacy_badge(seat)})"
+            )
+        target = preferred if preferred in valid_ids else self.config.general.default_judge_seat_id
+        self.judge_combo.set_active_id(target if target in valid_ids else "")
+
+    def _selected_judge_seat(self) -> SeatConfig | None:
+        if not hasattr(self, "judge_combo"):
+            return None
+        seat_id = self.judge_combo.get_active_id() or ""
+        if not seat_id:
+            return None
+        seat = self.config.seat_by_id(seat_id)
+        return seat if (seat is not None and seat.enabled) else None
 
     def _active_skills_for_seat(self, seat: SeatConfig) -> list[str]:
         if seat.id in self.skill_overrides:
@@ -1234,9 +1310,15 @@ class Council(Gtk.Window):
             lineup = sep.join(self._format_preview_seat(s) for s in seats)
 
         blind_note = "Blind review: ON (Seat 1..N)" if self.blind_toggle.get_active() else "Blind review: OFF"
+        judge_seat = self._selected_judge_seat()
+        judge_note = (
+            f"\nAj Pop (blind judge): {self._format_preview_seat(judge_seat)}"
+            if judge_seat is not None
+            else "\nAj Pop (judge): You (direct verdict)"
+        )
         stages = " → ".join(ROUNDS[fmt])
         self.result.set_text(
-            f"{fmt} ({blind_note})\n{lineup}\n\n{brief}\n\n{stages}"
+            f"{fmt} ({blind_note})\n{lineup}{judge_note}\n\n{brief}\n\n{stages}"
         )
 
     def _format_preview_seat(self, seat: SeatConfig) -> str:
@@ -1252,8 +1334,11 @@ class Council(Gtk.Window):
         fmt = self.mode.get_active_text() or FORMATS[0]
         selected = self._selected_lineup()
         workspace_path = self.workspace_entry.get_text().strip()
+        judge_seat = self._selected_judge_seat()
 
-        validation = validate_session_start(fmt, brief, selected, workspace_path)
+        validation = validate_session_start(
+            fmt, brief, selected, workspace_path, judge_seat=judge_seat
+        )
         if not validation.ok:
             self._show_validation_errors(validation)
             if not brief:
@@ -1267,6 +1352,7 @@ class Council(Gtk.Window):
             general=self.config.general,
             skill_catalog=self.skill_catalog,
             skill_overrides=self.skill_overrides,
+            judge_seat=judge_seat,
             workspace_path=workspace_path,
             blind_review=self.blind_toggle.get_active(),
         )
@@ -1367,6 +1453,15 @@ class Council(Gtk.Window):
         self._runner.start_round_workers(
             self.session, on_update, only_alias=only_alias
         )
+
+    def _launch_judge_worker(self) -> None:
+        if self.session is None or self.session.judge is None:
+            return
+
+        def on_update() -> None:
+            GLib.idle_add(self._render_runner)
+
+        self._runner.start_judge_worker(self.session, on_update)
 
     def _render_runner(self) -> bool:
         if self.session is None:
@@ -1721,6 +1816,9 @@ class Council(Gtk.Window):
             return
         if self.session.rounds:
             self.session.rounds[-1].frozen = True
+        if self.session.judge is not None and not self.session.judge.prompt:
+            prepare_judge(self.session)
+            self._launch_judge_worker()
         self._viewing_verdict = True
         self._render_runner()
 
@@ -1747,10 +1845,170 @@ class Council(Gtk.Window):
                 card = self._build_verdict_candidate_card(session, p)
                 self._runner_content.pack_start(card, False, False, 0)
 
+        if session.judge is not None:
+            self._render_aj_pop_card(session)
+
         if not session.revealed:
             self._render_verdict_form(session, ordered_participants)
         else:
             self._render_reveal_panel(session)
+
+    def _format_judge_recommendation(self, judge: JudgeState) -> str:
+        rec = judge.recommendation
+        if not rec.has_recommendation:
+            return "No structured verdict line parsed — review ruling below"
+        parts = [str(rec.kind)]
+        if rec.winner_aliases:
+            parts.append(", ".join(rec.winner_aliases))
+        if rec.winner_team:
+            parts.append(rec.winner_team)
+        text = " · ".join(parts)
+        if rec.summary:
+            text += f" — {rec.summary}"
+        return text
+
+    def _render_aj_pop_card(self, session: Session) -> None:
+        judge = session.judge
+        if judge is None:
+            return
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        _add_class(card, "council-card")
+
+        top = Gtk.Box(spacing=8)
+        model_s = f" · {judge.seat.model}" if judge.seat.model else ""
+        hdr = Gtk.Label(
+            label=f"Aj Pop (Blind Judge) · {judge.seat.name}{model_s}",
+            xalign=0,
+            wrap=True,
+        )
+        _add_class(hdr, "council-heading")
+        top.pack_start(hdr, False, False, 0)
+
+        status_badges = {
+            "pending": ("Queued", "council-badge"),
+            "running": ("Deliberating…", "council-badge"),
+            "awaiting_manual": ("Manual ruling needed", "council-badge-warn"),
+            "done": (
+                f"Ruling ready ({judge.duration_ms / 1000.0:.1f}s)"
+                if judge.duration_ms
+                else "Ruling ready",
+                "council-badge-ok",
+            ),
+            "error": ("Error", "council-badge-err"),
+            "skipped": ("Skipped", "council-badge-warn"),
+        }
+        badge_txt, badge_cls = status_badges.get(judge.status, (judge.status, "council-badge"))
+        top.pack_start(_badge(badge_txt, badge_cls), False, False, 0)
+        card.pack_start(top, False, False, 0)
+
+        if judge.status == "running":
+            row = Gtk.Box(spacing=8)
+            lbl = Gtk.Label(
+                label="Aj Pop is scoring the anonymized transcripts… You can wait or skip to judge directly.",
+                xalign=0,
+                wrap=True,
+            )
+            _add_class(lbl, "council-muted")
+            row.pack_start(lbl, True, True, 0)
+            if not session.revealed:
+                skip_btn = Gtk.Button(label="Skip Aj Pop")
+                skip_btn.connect("clicked", lambda *_: self._on_skip_judge())
+                row.pack_start(skip_btn, False, False, 0)
+            card.pack_start(row, False, False, 0)
+        elif judge.status == "awaiting_manual" and not session.revealed:
+            btn_row = Gtk.Box(spacing=8)
+            copy_btn = Gtk.Button(label="Copy Aj Pop prompt")
+            copy_btn.connect(
+                "clicked",
+                lambda *_: _copy_to_clipboard(self, judge.prompt),
+            )
+            btn_row.pack_start(copy_btn, False, False, 0)
+            skip_btn = Gtk.Button(label="Skip Aj Pop")
+            skip_btn.connect("clicked", lambda *_: self._on_skip_judge())
+            btn_row.pack_start(skip_btn, False, False, 0)
+            card.pack_start(btn_row, False, False, 0)
+
+            paste_scroll, paste_view = _make_scrolled_text(
+                "", editable=True, min_height=100, accessible_name="Aj Pop ruling response"
+            )
+            card.pack_start(paste_scroll, False, False, 0)
+
+            err_lbl = Gtk.Label(xalign=0, wrap=True)
+            _add_class(err_lbl, "council-banner-err")
+            err_lbl.set_no_show_all(True)
+            card.pack_start(err_lbl, False, False, 0)
+
+            submit_btn = Gtk.Button(label="Submit Aj Pop ruling")
+            _add_class(submit_btn, "council-primary")
+
+            def on_submit_manual(*_args) -> None:
+                try:
+                    submit_manual_judge_response(session, _textview_text(paste_view))
+                except (ValueError, RuntimeError) as exc:
+                    err_lbl.set_text(str(exc))
+                    err_lbl.show()
+                    return
+                self._render_runner()
+
+            submit_btn.connect("clicked", on_submit_manual)
+            card.pack_start(submit_btn, False, False, 0)
+        elif judge.status == "error":
+            err_lbl = Gtk.Label(label=f"Aj Pop error: {judge.error or 'unknown error'}", xalign=0, wrap=True)
+            _add_class(err_lbl, "council-banner-err")
+            card.pack_start(err_lbl, False, False, 0)
+            if not session.revealed:
+                act = Gtk.Box(spacing=8)
+                retry_btn = Gtk.Button(label="Retry Aj Pop")
+                retry_btn.connect("clicked", lambda *_: self._on_retry_judge())
+                skip_btn = Gtk.Button(label="Skip Aj Pop")
+                skip_btn.connect("clicked", lambda *_: self._on_skip_judge())
+                act.pack_start(retry_btn, False, False, 0)
+                act.pack_start(skip_btn, False, False, 0)
+                card.pack_start(act, False, False, 0)
+        elif judge.status == "skipped":
+            row = Gtk.Box(spacing=8)
+            lbl = Gtk.Label(
+                label="Aj Pop skipped for this session — cast your verdict directly below.",
+                xalign=0,
+                wrap=True,
+            )
+            _add_class(lbl, "council-muted")
+            row.pack_start(lbl, True, True, 0)
+            if not session.revealed:
+                run_btn = Gtk.Button(label="Run Aj Pop")
+                run_btn.connect("clicked", lambda *_: self._on_retry_judge())
+                row.pack_start(run_btn, False, False, 0)
+            card.pack_start(row, False, False, 0)
+        elif judge.status == "done":
+            rec_lbl = Gtk.Label(
+                label=f"Aj Pop recommends: {self._format_judge_recommendation(judge)}",
+                xalign=0,
+                wrap=True,
+                selectable=True,
+            )
+            _add_class(
+                rec_lbl,
+                "council-banner-ok" if judge.recommendation.has_recommendation else "council-muted",
+            )
+            card.pack_start(rec_lbl, False, False, 0)
+            scroll, _ = _make_scrolled_text(judge.response, editable=False, min_height=150)
+            card.pack_start(scroll, False, False, 0)
+
+        self._runner_content.pack_start(card, False, False, 0)
+
+    def _on_skip_judge(self) -> None:
+        if self.session is None or self.session.judge is None:
+            return
+        self._runner.cancel_all()
+        skip_judge(self.session)
+        self._render_runner()
+
+    def _on_retry_judge(self) -> None:
+        if self.session is None or self.session.judge is None:
+            return
+        reset_judge_for_retry(self.session)
+        self._launch_judge_worker()
+        self._render_runner()
 
     def _build_verdict_candidate_card(self, session: Session, participant) -> Gtk.Widget:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -1794,12 +2052,24 @@ class Council(Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         _add_class(box, "council-card")
 
-        hdr = Gtk.Label(
-            label="Record Verdict (identities unlock after casting verdict)"
-            if session.blind_review
-            else "Record Verdict",
-            xalign=0,
+        has_aj_pop_rec = (
+            session.judge is not None
+            and session.judge.status == "done"
+            and session.judge.recommendation.has_recommendation
         )
+        if has_aj_pop_rec:
+            hdr_text = (
+                "Confirm or Override Aj Pop's Verdict (identities unlock after casting verdict)"
+                if session.blind_review
+                else "Confirm or Override Aj Pop's Verdict"
+            )
+        else:
+            hdr_text = (
+                "Record Verdict (identities unlock after casting verdict)"
+                if session.blind_review
+                else "Record Verdict"
+            )
+        hdr = Gtk.Label(label=hdr_text, xalign=0, wrap=True)
         _add_class(hdr, "council-heading")
         box.pack_start(hdr, False, False, 0)
 
@@ -1838,6 +2108,22 @@ class Council(Gtk.Window):
             seat_checks_box.set_visible(kind in ("winner_seat", "tie"))
             team_row.set_visible(kind == "winner_team")
 
+        def apply_aj_pop_recommendation(*_args) -> None:
+            if not has_aj_pop_rec or session.judge is None:
+                return
+            rec = session.judge.recommendation
+            for idx, (opt_kind, _) in enumerate(kind_options):
+                if opt_kind == rec.kind:
+                    kind_combo.set_active(idx)
+                    break
+            for alias, cb in seat_checks.items():
+                cb.set_active(alias in rec.winner_aliases)
+            if rec.winner_team in ("Team A", "Team B"):
+                team_combo.set_active(0 if rec.winner_team == "Team A" else 1)
+            if rec.summary and not _textview_text(notes_view).strip():
+                notes_view.get_buffer().set_text(f"Aj Pop: {rec.summary}")
+            sync_verdict_controls()
+
         kind_combo.connect("changed", sync_verdict_controls)
 
         box.pack_start(Gtk.Label(label="Verdict notes", xalign=0), False, False, 0)
@@ -1850,6 +2136,12 @@ class Council(Gtk.Window):
         _add_class(err_lbl, "council-banner-err")
         err_lbl.set_no_show_all(True)
         box.pack_start(err_lbl, False, False, 0)
+
+        btn_row = Gtk.Box(spacing=8)
+        if has_aj_pop_rec:
+            use_rec_btn = Gtk.Button(label="Use Aj Pop recommendation")
+            use_rec_btn.connect("clicked", apply_aj_pop_recommendation)
+            btn_row.pack_start(use_rec_btn, False, False, 0)
 
         cast_btn = Gtk.Button(
             label="Cast verdict & reveal" if session.blind_review else "Cast verdict & save"
@@ -1880,9 +2172,13 @@ class Council(Gtk.Window):
             self._render_runner()
 
         cast_btn.connect("clicked", on_cast)
-        box.pack_start(cast_btn, False, False, 0)
+        btn_row.pack_start(cast_btn, False, False, 0)
+        box.pack_start(btn_row, False, False, 0)
         self._runner_content.pack_start(box, False, False, 0)
-        GLib.idle_add(lambda: (sync_verdict_controls(), False)[1])
+        if has_aj_pop_rec:
+            GLib.idle_add(lambda: (apply_aj_pop_recommendation(), False)[1])
+        else:
+            GLib.idle_add(lambda: (sync_verdict_controls(), False)[1])
 
     def _render_reveal_panel(self, session: Session) -> None:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -1903,6 +2199,29 @@ class Council(Gtk.Window):
             if verdict.notes:
                 box.pack_start(
                     Gtk.Label(label=f"Notes: {verdict.notes}", xalign=0, wrap=True, selectable=True),
+                    False,
+                    False,
+                    0,
+                )
+            if (
+                session.judge is not None
+                and session.judge.status == "done"
+                and session.judge.recommendation.has_recommendation
+            ):
+                rec = session.judge.recommendation
+                concurred = (
+                    verdict.kind == rec.kind
+                    and set(verdict.winner_aliases) == set(rec.winner_aliases)
+                    and verdict.winner_team == rec.winner_team
+                )
+                alignment = "Concurred with Aj Pop" if concurred else "Overrode Aj Pop"
+                box.pack_start(
+                    Gtk.Label(
+                        label=f"Aj Pop ({session.judge.seat.name}): {alignment} ({self._format_judge_recommendation(session.judge)})",
+                        xalign=0,
+                        wrap=True,
+                        selectable=True,
+                    ),
                     False,
                     False,
                     0,
