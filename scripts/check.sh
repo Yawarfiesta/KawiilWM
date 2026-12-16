@@ -5,6 +5,13 @@ cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)"
 KAWIILWM_ROOT=$PWD
 export KAWIILWM_ROOT
 
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+    tmp_runtime=$(mktemp -d)
+    trap 'rm -rf "$tmp_runtime"' EXIT HUP INT TERM
+    XDG_RUNTIME_DIR=$tmp_runtime
+    export XDG_RUNTIME_DIR
+fi
+
 python3 -B - <<'PY'
 import ast
 import json
@@ -45,14 +52,18 @@ do
 done
 
 if command -v Hyprland >/dev/null 2>&1; then
+    # Hyprland --verify-config emits startup debug logs and a spurious Socket2
+    # bind error even for valid Lua configs; print full output only on failure.
     for profile in compartments creative; do
-        printf 'Checking Hyprland profile %s\n' "$profile"
         config=$(KAWIILWM_PROFILE="$profile" Hyprland --verify-config -c "$PWD/config/hyprland/hyprland.lua" 2>&1) || {
-            printf '%s\n' "$config" >&2
+            printf 'Hyprland profile %s failed:\n%s\n' "$profile" "$config" >&2
             exit 1
         }
-        printf '%s\n' "$config"
-        printf '%s\n' "$config" | grep -Fxq 'config ok'
+        if ! printf '%s\n' "$config" | grep -Fxq 'config ok'; then
+            printf 'Hyprland profile %s did not report config ok:\n%s\n' "$profile" "$config" >&2
+            exit 1
+        fi
+        printf 'Checking Hyprland profile %s: config ok\n' "$profile"
     done
 else
     printf '%s\n' 'Skipped Hyprland config validation (Hyprland unavailable).'

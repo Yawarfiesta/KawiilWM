@@ -302,9 +302,16 @@ class AnimatedPreviewTests(unittest.TestCase):
 
     def test_animated_preview_requires_layered_realms_and_excludes_reduced_motion(self):
         self.assertTrue(preview_realms.parse_args(["--layered-realms", "--animate-pan"]).animate_pan)
-        for args in (["--animate-pan"], ["--layered-realms", "--animate-pan", "--reduced-motion"]):
-            with self.subTest(args=args), self.assertRaises(SystemExit):
-                preview_realms.parse_args(args)
+        cases = (
+            (["--animate-pan"], "--animate-pan requires --layered-realms"),
+            (["--layered-realms", "--animate-pan", "--reduced-motion"], "not allowed with argument --animate-pan"),
+        )
+        for args, expected_error in cases:
+            with self.subTest(args=args):
+                with redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit) as raised:
+                    preview_realms.parse_args(args)
+                self.assertEqual(raised.exception.code, 2)
+                self.assertIn(expected_error, errors.getvalue())
 
 
 class TransitionPlannerTests(unittest.TestCase):
