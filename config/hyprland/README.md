@@ -51,6 +51,7 @@ to adjust labels and routing. Window classes come from `hyprctl clients`.
 | Keys | Action |
 |---|---|
 | Super+T / Super+D | Ghostty / fuzzel |
+| Super+O | Toggle [Overview mode](../../components/overview/README.md) with live Background Transformer |
 | Super+F1 | Open or refocus the [terminal cheat sheet](../../components/cheatsheet/README.md) |
 | Super+Q | Close window |
 | Super+arrows or H J K L | Focus column or window |

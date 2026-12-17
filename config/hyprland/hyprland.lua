@@ -117,6 +117,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/config/waybar/wallpaper_style.py" "$KAWIILWM_ROOT/config/waybar/'
         .. bar_config .. '"')
     hl.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/components/ribbon/shell.py"')
+    hl.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/components/overview/overview.py" --daemon --profile '
+        .. (creative and "creative" or "compartments"))
     hl.exec_cmd("/usr/bin/mako -c \"$KAWIILWM_ROOT/config/mako/config\"")
     local polkit_agent = find_executable({
         "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
@@ -204,6 +206,8 @@ local function bind(keys, dsp, opts) hl.bind(mod .. " + " .. keys, dsp, opts) en
 
 bind("T", hl.dsp.exec_cmd(terminal))
 bind("D", hl.dsp.exec_cmd(launcher))
+bind("O", hl.dsp.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/components/overview/overview.py" --toggle --profile '
+    .. (creative and "creative" or "compartments")))
 bind("F1", function()
     local window = hl.get_windows({ class = cheatsheet_class, mapped = true })[1]
     if window then
