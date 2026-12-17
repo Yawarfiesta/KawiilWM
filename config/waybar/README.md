@@ -18,8 +18,8 @@ fill indicate the active workspace. The window label shortens long
 titles. Both side blocks have top and outside edges. A gold and copper wash
 fans inward from the outside corners, with a small outward spill below each
 island that fades into the desktop. The right group
-shows idle inhibition, audio and microphone levels, network status, the tray,
-Bluetooth, Diagnostics, the clock, and the Tzolk’in date. The Tzolk’in
+shows idle inhibition, audio and microphone volume, network status, the tray,
+Bluetooth, Noise, Diagnostics, the clock, and the Tzolk’in date. The Tzolk’in
 medallion sits at the far right, opposite the Power menu. Click the audio
 levels to open the installed `pavucontrol` mixer.
 
@@ -50,9 +50,12 @@ remains a separate control. See the [Hyprland session guide](../hyprland/README.
 
 **Diagnostics** shows CPU, GPU, and RAM usage with 20 minutes of in-memory
 history. **Bluetooth** lists paired devices and their connection and battery
-status without changing any devices. Click the tab again or press **Escape**
-to close its dropdown. The tabs are aligned for the single-output reference layout. Use the [nested live-layout preview](../../components/diagnostics/README.md)
-to test changes without reloading your live bar.
+status without changing any devices. **Noise**, immediately to the left of
+Diagnostics, measures relative room noise in dBFS. It uses the default
+microphone only while the panel is open. Click a tab again or press
+**Escape** to close its dropdown. The tabs are aligned for the single-output
+reference layout. Use the [nested dropdown preview](../../components/diagnostics/README.md)
+to try Noise without reloading your live bar.
 
 The Tzolk’in indicator polls the [standalone calculator](../../components/tzolkin/README.md)
 every 30 seconds. The number, name, and 32 px limestone day sign update

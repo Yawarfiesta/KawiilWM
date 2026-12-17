@@ -3,14 +3,13 @@
 import sys
 
 from bluetooth import PROPERTIES, paired_devices
-from dropdown import DIAGNOSTICS_CENTER_FROM_RIGHT, Dropdown, Gio, GLib, Gtk
+from dropdown import BLUETOOTH_CENTER_FROM_RIGHT, Dropdown, Gio, GLib, Gtk
 from gi.repository import Pango
 
 
 class Bluetooth(Dropdown):
     def __init__(self):
-        # The Bluetooth tab is 100 px wide and immediately left of Diagnostics.
-        super().__init__("bluetooth", "Bluetooth", DIAGNOSTICS_CENTER_FROM_RIGHT + 100)
+        super().__init__("bluetooth", "Bluetooth", BLUETOOTH_CENTER_FROM_RIGHT)
         self.request = None
         self.manager = None
         self.watches = []

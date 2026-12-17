@@ -7,7 +7,7 @@
   "modules-left": ["custom/power-menu", "niri/workspaces"],
   "modules-right": [
     "custom/preview-idle", "custom/preview-audio", "custom/preview-network",
-    "custom/preview-tray", "custom/bluetooth", "custom/diagnostics", "custom/tzolkin", "clock"
+    "custom/preview-tray", "custom/bluetooth", "custom/noise", "custom/diagnostics", "custom/tzolkin", "clock"
   ],
   "niri/workspaces": {
     "format": "{index}"
@@ -40,8 +40,16 @@
     "tooltip": false
   },
   "custom/bluetooth": {
-    "exec": "exec /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/bluetooth_panel.py\" --serve",
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=preview /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/bluetooth_panel.py\" --serve",
     "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/bluetooth_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/noise": {
+    "exec": "exec /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/noise_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/noise_panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false,

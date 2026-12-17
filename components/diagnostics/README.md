@@ -16,10 +16,24 @@ the panel. It hangs directly below the tab, which takes on the panel's
 shade. Click it again or press **Escape** to close the panel. Close the
 nested window or press **Alt+Shift+Q** inside it to exit the preview.
 
-The neighboring **Bluetooth** tab lists paired devices from BlueZ,
+The **Bluetooth** tab lists paired devices from BlueZ,
 with connection status and battery percentage when BlueZ reports it.
-It updates while open. Opening either tab closes the other. The preview
+It updates while open. Opening a dropdown closes the previous one. The preview
 does not scan, pair, disconnect, or change Bluetooth settings.
+
+The **Noise** tab next to Diagnostics uses the default microphone while
+it's open. It shows a live quarter-second level, an average over up to the
+last 10 seconds, and the highest quarter-second level since opening it.
+Closing the panel stops capture and clears the readings. It does not save
+audio or send it anywhere. It needs `pactl` and `parec` (Fedora:
+`pulseaudio-utils`) with either PipeWire's PulseAudio server or PulseAudio
+itself. If the panel cannot find a microphone, select one as the default
+input in your sound settings and reopen the panel.
+
+The numbers are **dBFS**, relative to the microphone signal's digital
+limit, not calibrated dB SPL or dBA. Use the same microphone position
+and fixed input gain to compare changes over time. For absolute noise
+levels, use a calibrated sound level meter.
 
 The dark ⏻ **Power menu** medallion sits over copper at the far left in both preview modes.
 **Lock**, **Log out**, **Restart**, and **Shut down** are all inert.
@@ -40,7 +54,8 @@ Nothing persists after exit.
 python3 -B -m unittest discover -s components/diagnostics -v
 ```
 
-The default preview uses sample idle, audio, network, and tray labels.
-To test the actual Waybar layout in the same nested window, run
-`sh components/diagnostics/preview.sh --live-layout`. Neither mode changes
-the running live bar or verifies live startup or rollback.
+The default preview uses sample idle, audio, network, and tray labels, but
+Noise uses your real microphone if you open it. To preview the historical
+Niri Waybar layout (without Noise), run
+`sh components/diagnostics/preview.sh --live-layout`. Neither mode changes the
+running live bar or verifies live startup or rollback.

@@ -158,9 +158,10 @@ window#waybar.chaacux-creative #workspaces button.visible {
   padding: 0 8px;
 }
 
-/* Keep the two tabs and the calendar/clock slots stable as labels update.
+/* Keep the status tabs and the calendar/clock slots stable as labels update.
    The 128 px calendar and 78 px clock retain the panel centers in dropdown.py. */
 #custom-diagnostics,
+#custom-noise,
 #custom-bluetooth {
   min-width: 98px;
   min-height: 30px;
@@ -174,11 +175,13 @@ window#waybar.chaacux-creative #workspaces button.visible {
 }
 
 #custom-diagnostics:hover,
+#custom-noise:hover,
 #custom-bluetooth:hover {
   color: @jade;
 }
 
 #custom-diagnostics.open,
+#custom-noise.open,
 #custom-bluetooth.open {
   background-color: @slate;
   border-color: @copper;
@@ -200,6 +203,7 @@ window#waybar.chaacux-creative #workspaces button.visible {
 #network,
 #tray,
 #custom-diagnostics,
+#custom-noise,
 #custom-bluetooth,
 #custom-tzolkin label,
 #clock {

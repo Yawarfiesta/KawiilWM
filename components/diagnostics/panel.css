@@ -26,6 +26,37 @@
   color: @jade;
 }
 
+.noise-title,
+.noise-reading {
+  font-weight: bold;
+}
+
+.noise-reading {
+  color: @jade;
+  font-size: 18px;
+}
+
+.noise-note {
+  color: mix(@limestone, @slate, 0.22);
+  font-size: 90%;
+}
+
+.noise-panel levelbar trough,
+.noise-panel levelbar block {
+  border: none;
+  border-radius: 2px;
+  min-height: 8px;
+}
+
+.noise-panel levelbar trough,
+.noise-panel levelbar block.empty {
+  background-color: @obsidian;
+}
+
+.noise-panel levelbar block.filled {
+  background-color: @jade;
+}
+
 .power-panel button {
   background-color: @obsidian;
   background-image: none;

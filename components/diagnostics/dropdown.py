@@ -1,6 +1,7 @@
 """Shared Waybar tab state and layer-shell placement for dropdowns."""
 
 import json
+import os
 from pathlib import Path
 import signal
 import sys
@@ -14,9 +15,14 @@ from gi.repository import Gdk, Gio, GLib, Gtk, GtkLayerShell
 
 SIGNAL_PATH = "/org/chaacux/WaybarDropdown"
 SIGNAL_INTERFACE = "org.chaacux.WaybarDropdown"
-# Status-group right inset (10 + 1), trailing slots (128 + 78),
-# and half of the 100 px Diagnostics tab. See config/waybar/style.css.
-DIAGNOSTICS_CENTER_FROM_RIGHT = 267
+STATUS_TAB_WIDTH = 100
+STATUS_LAYOUT = os.environ.get("KAWIILWM_WAYBAR_LAYOUT")
+# Right inset (11 px), calendar and clock (206 px), and half a status tab.
+# Hyprland profiles add a 32 px surface margin. See config/waybar/style.css.
+DIAGNOSTICS_CENTER_FROM_RIGHT = 267 + (32 if STATUS_LAYOUT == "hyprland" else 0)
+BLUETOOTH_CENTER_FROM_RIGHT = DIAGNOSTICS_CENTER_FROM_RIGHT + STATUS_TAB_WIDTH * (
+    2 if STATUS_LAYOUT in {"hyprland", "preview"} else 1
+)
 
 
 class Dropdown(Gtk.Application):

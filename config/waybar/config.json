@@ -8,7 +8,7 @@
   "reload_style_on_change": true,
   "modules-right": [
     "idle_inhibitor", "pulseaudio", "network", "tray",
-    "custom/bluetooth", "custom/diagnostics", "clock", "custom/tzolkin"
+    "custom/bluetooth", "custom/noise", "custom/diagnostics", "clock", "custom/tzolkin"
   ],
   "custom/power-menu": {
     "format": "⏻",
@@ -44,15 +44,23 @@
     "tooltip-format": "{ifname} via {gwaddr}"
   },
   "custom/bluetooth": {
-    "exec": "exec /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --serve",
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --serve",
     "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false,
     "tooltip": false
   },
+  "custom/noise": {
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/noise_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/noise_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
   "custom/diagnostics": {
-    "exec": "exec /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --serve",
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --serve",
     "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --toggle",
     "return-type": "json",
     "restart-interval": 2,
