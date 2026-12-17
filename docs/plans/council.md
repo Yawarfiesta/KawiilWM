@@ -136,6 +136,7 @@ system_prompt = ""
 | `[general]` | `archive_dir` | `str` | `"~/.local/share/kawiilwm/council/sessions"` | Expanded via `Path.expanduser()`. |
 | `[general]` | `timeout_seconds` | `int` | `180` | Default per-seat timeout for automated calls (`10`–`1800`). |
 | `[general]` | `skill_roots` | `list[str]` | `["~/.config/kawiilwm/council/skills", "~/.agents/skills"]` | Ordered list of directories scanned for skills. |
+| `[general]` | `theme` | `str` | `"living"` | `"living"` or `"dead"` (Council of the Dead). Changes window text and styling only; prompts are identical in both themes. See [council-master-sheet.md](council-master-sheet.md) Part F. |
 | `[[seats]]` | `id` | `str` | Required, unique | Slug (`[a-z0-9_-]+`) used in config, overrides, and archives. |
 | `[[seats]]` | `name` | `str` | Required | Display name shown in planner and post-reveal verdict. |
 | `[[seats]]` | `kind` | `str` | Required | `"ollama"`, `"api"`, `"cli"`, or `"manual"`. |

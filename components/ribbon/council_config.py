@@ -14,6 +14,7 @@ from typing import Any, Callable, Iterable, Mapping
 SCHEMA_VERSION = 1
 
 FORMATS = ("Cooperation", "Team competition", "Death match")
+THEMES = ("living", "dead")
 SEAT_KINDS = ("ollama", "api", "cli", "manual")
 API_PROVIDERS = ("gemini", "openai_compat", "anthropic")
 WORKSPACE_MODES = ("readonly", "none")
@@ -60,6 +61,7 @@ class GeneralConfig:
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS
     skill_roots: list[str] = field(default_factory=lambda: list(DEFAULT_SKILL_ROOTS))
     default_judge_seat_id: str = ""
+    theme: str = "living"
 
 
 @dataclass
@@ -353,6 +355,10 @@ def validate_config(cfg: CouncilConfig) -> CouncilConfig:
     _expect_timeout(general.timeout_seconds, "general.timeout_seconds")
     _expect_str_list(general.skill_roots, "general.skill_roots", non_empty_items=True)
     _expect_str(general.default_judge_seat_id, "general.default_judge_seat_id")
+    if general.theme not in THEMES:
+        raise ConfigError(
+            f"general.theme must be one of {', '.join(THEMES)} (got {general.theme!r})"
+        )
 
     seen_ids: set[str] = set()
     for idx, seat in enumerate(cfg.seats):
@@ -450,6 +456,11 @@ def parse_config_dict(data: Mapping[str, Any], *, path: Path | None = None) -> C
         default_judge_seat_id=_expect_str(
             raw_general.get("default_judge_seat_id", ""),
             "general.default_judge_seat_id",
+        ),
+        theme=_expect_str(
+            raw_general.get("theme", "living"),
+            "general.theme",
+            allow_empty=False,
         ),
     )
 
@@ -596,6 +607,7 @@ def serialize_config(cfg: CouncilConfig) -> str:
         f"timeout_seconds = {cfg.general.timeout_seconds}",
         f"skill_roots = {_toml_str_list(cfg.general.skill_roots, multiline=True)}",
         f"default_judge_seat_id = {_toml_str(cfg.general.default_judge_seat_id)}",
+        f"theme = {_toml_str(cfg.general.theme)}",
     ]
 
     for seat in cfg.seats:

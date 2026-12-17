@@ -1167,6 +1167,72 @@ class PromptTemplateAndIntegrationTests(unittest.TestCase):
         self.assertEqual(len(council.SEATS), 9)
 
 
+class ThemeTests(unittest.TestCase):
+    def _prompts_for_theme(self, theme: str) -> list[str]:
+        seats = [s for s in cfg_mod.default_seats() if s.kind in ("ollama", "api")][:3]
+        session = eng_mod.create_session(
+            format_name="Cooperation",
+            brief="Design a reliable event loop.",
+            selected_seats=[(seat, None) for seat in seats],
+            general=cfg_mod.GeneralConfig(blind_review=True, theme=theme),
+            skill_catalog=cfg_mod.SkillCatalog(),
+            rng=random.Random(7),
+        )
+        r1 = eng_mod.prepare_round(session, 1)
+        prompts = [r1.entries[a].prompt for a in sorted(r1.entries)]
+        for entry in r1.entries.values():
+            entry.response = f"Proposal from {entry.alias}"
+            entry.status = "done"
+        r2 = eng_mod.prepare_round(session, 2)
+        prompts.extend(r2.entries[a].prompt for a in sorted(r2.entries))
+        return prompts
+
+    def test_theme_never_changes_prompts(self) -> None:
+        living = self._prompts_for_theme("living")
+        dead = self._prompts_for_theme("dead")
+        self.assertEqual(
+            [eng_mod.prompt_sha256(p) for p in living],
+            [eng_mod.prompt_sha256(p) for p in dead],
+        )
+        for prompt in dead:
+            self.assertNotIn("Ancestor", prompt)
+            self.assertNotIn("Xibalba", prompt)
+
+    def test_theme_config_round_trip_default_and_validation(self) -> None:
+        cfg = cfg_mod.default_config()
+        self.assertEqual(cfg.general.theme, "living")
+        cfg.general.theme = "dead"
+        text = cfg_mod.serialize_config(cfg)
+        self.assertIn('theme = "dead"', text)
+        self.assertEqual(cfg_mod.parse_toml_text(text).general.theme, "dead")
+        # Older configs without the key load as the living theme.
+        legacy = text.replace('theme = "dead"\n', "")
+        self.assertEqual(cfg_mod.parse_toml_text(legacy).general.theme, "living")
+        with self.assertRaises(cfg_mod.ConfigError):
+            cfg_mod.parse_toml_text(text.replace('theme = "dead"', 'theme = "zombie"'))
+
+    def test_theme_strings_and_aliases(self) -> None:
+        import council_theme as th
+
+        self.assertEqual(set(th.STRINGS["living"]), set(th.STRINGS["dead"]))
+        self.assertEqual(th.text("living", "advance", n=2, house="Razor House"), "Advance to Round 2")
+        self.assertEqual(th.text("dead", "advance", n=2, house="Razor House"), "Pass on to the Razor House")
+        self.assertEqual(th.text("bogus", "start"), "Start session")
+        self.assertEqual(th.house_for("Death match", 2), "Bat House")
+        self.assertEqual(th.display_alias("dead", "Team A · Seat 2"), "Team A · Ancestor 2")
+        self.assertEqual(th.display_alias("living", "Seat 2"), "Seat 2")
+
+    def test_day_sign_depends_only_on_position_and_date(self) -> None:
+        import council_theme as th
+        from datetime import date
+
+        day = date(2012, 12, 21)
+        self.assertEqual(th.day_sign_for(1, day), "4 Ajaw")
+        self.assertEqual(th.day_sign_for(2, day), "5 Imix’")
+        with self.assertRaises(ValueError):
+            th.day_sign_for(0, day)
+
+
 class FolioCalendarHeaderTests(unittest.TestCase):
     def test_folio_header_shows_gregorian_and_maya_dates(self) -> None:
         md = eng_mod.render_session_markdown(

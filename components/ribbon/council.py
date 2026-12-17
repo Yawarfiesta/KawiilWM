@@ -42,6 +42,7 @@ from council_config import (
     slugify_seat_id,
     validate_config,
 )
+import council_theme
 from council_engine import (
     JudgeState,
     PostVerdictApplyRecord,
@@ -471,6 +472,11 @@ class SeatsSkillsDialog(Gtk.Dialog):
         self._g_judge = Gtk.ComboBoxText()
         self._g_judge.get_accessible().set_name("Default Aj Pop judge seat")
         self._refresh_judge_combo(self._draft.general.default_judge_seat_id)
+        self._g_theme = Gtk.ComboBoxText()
+        self._g_theme.get_accessible().set_name("Display theme")
+        for name in council_theme.THEMES:
+            self._g_theme.append(name, council_theme.THEME_LABELS[name])
+        self._g_theme.set_active_id(council_theme.normalize_theme(self._draft.general.theme))
 
         rows = [
             ("Default format", self._g_format),
@@ -478,6 +484,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
             ("Default Aj Pop (judge)", self._g_judge),
             ("Archive directory", self._g_archive),
             ("Default timeout (s)", self._g_timeout),
+            ("Theme (display only)", self._g_theme),
         ]
         for idx, (lbl, widget) in enumerate(rows):
             grid.attach(Gtk.Label(label=lbl, xalign=0), 0, idx, 1, 1)
@@ -748,6 +755,7 @@ class SeatsSkillsDialog(Gtk.Dialog):
         )
         self._draft.general.blind_review = self._g_blind.get_active()
         self._draft.general.default_judge_seat_id = self._g_judge.get_active_id() or ""
+        self._draft.general.theme = self._g_theme.get_active_id() or "living"
         self._draft.general.archive_dir = self._g_archive.get_text().strip()
         self._draft.general.timeout_seconds = int(self._g_timeout.get_value())
         self._draft.general.skill_roots = [
@@ -856,7 +864,7 @@ class Council(Gtk.Window):
         archive_dir: Path | None = None,
         runner: RoundRunner | None = None,
     ) -> None:
-        super().__init__(title="Popol Nah")
+        super().__init__(title=council_theme.text(None, "window_title"))
         self.set_default_size(840, 720)
         self.set_name("council")
 
@@ -884,14 +892,15 @@ class Council(Gtk.Window):
 
         # Top navigation bar
         nav = Gtk.Box(spacing=8)
-        title_lbl = Gtk.Label(label="Popol Nah", xalign=0)
+        title_lbl = Gtk.Label(label=self._t("window_title"), xalign=0)
         _add_class(title_lbl, "council-heading")
         nav.pack_start(title_lbl, False, False, 0)
+        self._title_lbl = title_lbl
 
         self._nav_planner = Gtk.Button(label="Planner")
         self._nav_runner = Gtk.Button(label="Session")
         self._nav_runner.set_sensitive(False)
-        self._nav_leaderboard = Gtk.Button(label="Leaderboard & History")
+        self._nav_leaderboard = Gtk.Button(label=self._t("nav_leaderboard"))
         self._nav_editor = Gtk.Button(label="Seats & Skills…")
 
         self._nav_planner.connect("clicked", lambda *_: self._switch_page("planner"))
@@ -917,6 +926,29 @@ class Council(Gtk.Window):
         self.show_all()
         self.change_format()
         self._refresh_config_error_banner()
+        self._apply_theme()
+
+    @property
+    def theme(self) -> str:
+        return council_theme.normalize_theme(self.config.general.theme)
+
+    def _t(self, key: str, **values: object) -> str:
+        return council_theme.text(self.theme, key, **values)
+
+    def _alias(self, alias: str) -> str:
+        return council_theme.display_alias(self.theme, alias)
+
+    def _apply_theme(self) -> None:
+        """Relabel the fixed widgets and set the theme's style class."""
+        self.set_title(self._t("window_title"))
+        self._title_lbl.set_text(self._t("window_title"))
+        self._nav_leaderboard.set_label(self._t("nav_leaderboard"))
+        self._brief_lbl.set_text(self._t("brief_label"))
+        self._start_btn.set_label(self._t("start"))
+        ctx = self.get_style_context()
+        for name in council_theme.THEMES:
+            ctx.remove_class(f"theme-{name}")
+        ctx.add_class(f"theme-{self.theme}")
 
     def _effective_archive_dir(self) -> Path:
         if self._archive_dir_override is not None:
@@ -1004,7 +1036,8 @@ class Council(Gtk.Window):
         self._rebuild_planner_rows()
 
         # Shared brief
-        self.body.pack_start(Gtk.Label(label="Shared brief", xalign=0), False, False, 0)
+        self._brief_lbl = Gtk.Label(label=self._t("brief_label"), xalign=0)
+        self.body.pack_start(self._brief_lbl, False, False, 0)
         brief_scroll, self.brief = _make_scrolled_text(
             "", editable=True, min_height=88, accessible_name="Shared brief"
         )
@@ -1015,7 +1048,8 @@ class Council(Gtk.Window):
         action_row = Gtk.Box(spacing=8)
         preview_btn = Gtk.Button(label="Preview session")
         preview_btn.connect("clicked", self.preview)
-        start_btn = Gtk.Button(label="Start session")
+        start_btn = Gtk.Button(label=self._t("start"))
+        self._start_btn = start_btn
         _add_class(start_btn, "council-primary")
         start_btn.connect("clicked", self.start_session)
         action_row.pack_start(preview_btn, False, False, 0)
@@ -1410,6 +1444,9 @@ class Council(Gtk.Window):
             self._rebuild_planner_rows()
             self.change_format()
             self._refresh_config_error_banner()
+            self._apply_theme()
+            if self.session is not None:
+                self._render_runner()
 
         SeatsSkillsDialog(
             self,
@@ -1486,12 +1523,12 @@ class Council(Gtk.Window):
             )
 
         if not session.revealed:
-            abort_btn = Gtk.Button(label="Abort & Save")
+            abort_btn = Gtk.Button(label=self._t("abort_save"))
             _add_class(abort_btn, "council-danger")
             abort_btn.connect("clicked", lambda *_: self._abort_and_save_session())
             self._runner_header.pack_end(abort_btn, False, False, 0)
         else:
-            new_btn = Gtk.Button(label="New session")
+            new_btn = Gtk.Button(label=self._t("new_session"))
             new_btn.connect("clicked", lambda *_: self._switch_page("planner"))
             self._runner_header.pack_end(new_btn, False, False, 0)
         self._runner_header.show_all()
@@ -1499,7 +1536,14 @@ class Council(Gtk.Window):
         # Round navigation pills
         _clear_container(self._round_tabs)
         for rnd in session.rounds:
-            btn = Gtk.Button(label=f"Round {rnd.round_index}: {rnd.stage_name}")
+            btn = Gtk.Button(
+                label=self._t(
+                    "round_tab",
+                    n=rnd.round_index,
+                    stage=rnd.stage_name,
+                    house=council_theme.house_for(session.format_name, rnd.round_index),
+                )
+            )
             if not self._viewing_verdict and self._active_round_view_index == rnd.round_index:
                 _add_class(btn, "council-primary")
             btn.connect(
@@ -1588,7 +1632,12 @@ class Council(Gtk.Window):
                 )
                 self._runner_footer.pack_start(chair_combo, False, False, 0)
 
-                adv_btn = Gtk.Button(label="Advance to Round 3 (Synthesis)")
+                adv_btn = Gtk.Button(
+                    label=self._t(
+                        "advance_synthesis",
+                        house=council_theme.house_for(session.format_name, 3),
+                    )
+                )
                 _add_class(adv_btn, "council-primary")
                 adv_btn.connect(
                     "clicked",
@@ -1602,27 +1651,31 @@ class Council(Gtk.Window):
                 skip_r3.connect("clicked", lambda *_: self._proceed_to_verdict())
                 self._runner_footer.pack_start(skip_r3, False, False, 0)
             else:
-                label = (
-                    f"Advance to Round {next_idx} (with available seats)"
-                    if gate.degraded
-                    else f"Advance to Round {next_idx}"
+                label = self._t(
+                    "advance_degraded" if gate.degraded else "advance",
+                    n=next_idx,
+                    house=council_theme.house_for(session.format_name, next_idx),
                 )
                 adv_btn = Gtk.Button(label=label)
                 _add_class(adv_btn, "council-primary")
                 adv_btn.connect("clicked", lambda *_: self._advance_to_next_round())
                 self._runner_footer.pack_start(adv_btn, False, False, 0)
         elif gate.next_action == "verdict":
-            vbtn = Gtk.Button(label="Proceed to Blind Verdict" if session.blind_review else "Proceed to Verdict")
+            vbtn = Gtk.Button(
+                label=self._t(
+                    "proceed_blind_verdict" if session.blind_review else "proceed_verdict"
+                )
+            )
             _add_class(vbtn, "council-primary")
             vbtn.connect("clicked", lambda *_: self._proceed_to_verdict())
             self._runner_footer.pack_start(vbtn, False, False, 0)
         elif gate.next_action == "fallback_verdict":
-            vbtn = Gtk.Button(label="Proceed straight to Verdict")
+            vbtn = Gtk.Button(label=self._t("proceed_fallback"))
             vbtn.connect("clicked", lambda *_: self._proceed_to_verdict())
             self._runner_footer.pack_start(vbtn, False, False, 0)
         else:
             wait_lbl = Gtk.Label(
-                label="Waiting for automated seats and manual handoffs to complete…",
+                label=self._t("waiting"),
                 xalign=0,
             )
             _add_class(wait_lbl, "council-muted")
@@ -1642,22 +1695,22 @@ class Council(Gtk.Window):
         hdr = Gtk.Box(spacing=8)
         # Blind-lock invariant: automated cards NEVER show real seat/model/provider until reveal.
         if session.blind_review and not session.revealed:
-            display_title = entry.alias
+            display_title = self._alias(entry.alias)
         else:
             model_part = f" · {participant.seat.model}" if participant.seat.model else ""
-            display_title = f"{entry.alias} ({participant.seat.name}{model_part})"
+            display_title = f"{self._alias(entry.alias)} ({participant.seat.name}{model_part})"
 
         title_lbl = Gtk.Label(label=display_title, xalign=0)
         _add_class(title_lbl, "council-heading")
         hdr.pack_start(title_lbl, False, False, 0)
 
-        status_text = {
-            "pending": "Pending",
-            "running": "Running…",
-            "done": f"Done ({entry.duration_ms / 1000.0:.1f}s)" if entry.duration_ms else "Done",
-            "error": "Error",
-            "skipped": "Skipped",
-        }.get(entry.status, entry.status)
+        house = council_theme.house_for(session.format_name, _rnd.round_index)
+        if entry.status in ("pending", "running", "done", "error", "skipped"):
+            status_text = self._t(f"status_{entry.status}", house=house)
+            if entry.status == "done" and entry.duration_ms:
+                status_text += f" ({entry.duration_ms / 1000.0:.1f}s)"
+        else:
+            status_text = entry.status
         status_cls = (
             "council-badge-warn"
             if entry.status in ("error", "skipped")
@@ -1666,11 +1719,11 @@ class Council(Gtk.Window):
         hdr.pack_start(_badge(status_text, status_cls), False, False, 0)
 
         if is_current and entry.status in ("error", "skipped"):
-            retry_btn = Gtk.Button(label="Retry")
+            retry_btn = Gtk.Button(label=self._t("retry"))
             retry_btn.connect("clicked", lambda _b, a=entry.alias: self._retry_seat(a))
             hdr.pack_end(retry_btn, False, False, 0)
         if is_current and entry.status == "error":
-            skip_btn = Gtk.Button(label="Skip seat")
+            skip_btn = Gtk.Button(label=self._t("skip_seat"))
             skip_btn.connect("clicked", lambda _b, a=entry.alias: self._skip_seat(a))
             hdr.pack_end(skip_btn, False, False, 0)
         card.pack_start(hdr, False, False, 0)
@@ -1696,7 +1749,7 @@ class Council(Gtk.Window):
         _add_class(card, "council-card")
 
         hdr = Gtk.Box(spacing=8)
-        alias_lbl = Gtk.Label(label=entry.alias, xalign=0)
+        alias_lbl = Gtk.Label(label=self._alias(entry.alias), xalign=0)
         _add_class(alias_lbl, "council-heading")
         hdr.pack_start(alias_lbl, False, False, 0)
 
@@ -1704,10 +1757,11 @@ class Council(Gtk.Window):
         target_badge = _badge(f"Handoff target: {participant.seat.name} (Web)")
         hdr.pack_start(target_badge, False, False, 0)
 
+        house = council_theme.house_for(session.format_name, _rnd.round_index)
         status_text = {
-            "awaiting_manual": "Awaiting manual response",
-            "done": "Done",
-            "skipped": "Skipped",
+            "awaiting_manual": self._t("status_awaiting"),
+            "done": self._t("status_done", house=house),
+            "skipped": self._t("status_skipped"),
         }.get(entry.status, entry.status)
         hdr.pack_start(
             _badge(
@@ -1755,7 +1809,7 @@ class Council(Gtk.Window):
                 "clicked",
                 lambda _b, a=entry.alias, v=resp_view: self._submit_manual(a, v),
             )
-            skip_btn = Gtk.Button(label="Skip seat for this round")
+            skip_btn = Gtk.Button(label=self._t("skip_seat_round"))
             skip_btn.connect("clicked", lambda _b, a=entry.alias: self._skip_seat(a))
             btns.pack_start(submit_btn, False, False, 0)
             btns.pack_start(skip_btn, False, False, 0)
@@ -2015,7 +2069,7 @@ class Council(Gtk.Window):
         _add_class(card, "council-card")
 
         if session.blind_review and not session.revealed:
-            title = participant.alias
+            title = self._alias(participant.alias)
         else:
             model_s = f" · {participant.seat.model}" if participant.seat.model else ""
             skills_s = (
@@ -2023,7 +2077,7 @@ class Council(Gtk.Window):
                 if participant.active_skills
                 else ""
             )
-            title = f"{participant.alias} → {participant.seat.name}{model_s}{skills_s}"
+            title = f"{self._alias(participant.alias)} → {participant.seat.name}{model_s}{skills_s}"
 
         hdr = Gtk.Label(label=title, xalign=0, wrap=True)
         _add_class(hdr, "council-heading")
@@ -2034,7 +2088,13 @@ class Council(Gtk.Window):
             if entry is None:
                 continue
             r_lbl = Gtk.Label(
-                label=f"Round {rnd.round_index} — {rnd.stage_name}", xalign=0
+                label=self._t(
+                    "round_heading",
+                    n=rnd.round_index,
+                    stage=rnd.stage_name,
+                    house=council_theme.house_for(session.format_name, rnd.round_index),
+                ),
+                xalign=0,
             )
             _add_class(r_lbl, "council-muted")
             card.pack_start(r_lbl, False, False, 0)
@@ -2144,7 +2204,7 @@ class Council(Gtk.Window):
             btn_row.pack_start(use_rec_btn, False, False, 0)
 
         cast_btn = Gtk.Button(
-            label="Cast verdict & reveal" if session.blind_review else "Cast verdict & save"
+            label=self._t("cast_reveal" if session.blind_review else "cast_save")
         )
         _add_class(cast_btn, "council-primary")
 
@@ -2184,7 +2244,7 @@ class Council(Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         _add_class(box, "council-card")
 
-        hdr = Gtk.Label(label="Verdict & Identity Reveal", xalign=0)
+        hdr = Gtk.Label(label=self._t("reveal_heading"), xalign=0)
         _add_class(hdr, "council-heading")
         box.pack_start(hdr, False, False, 0)
 
@@ -2444,7 +2504,7 @@ class Council(Gtk.Window):
         # Leaderboard table
         table_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         _add_class(table_card, "council-card")
-        tbl_hdr = Gtk.Label(label="Blind Leaderboard", xalign=0)
+        tbl_hdr = Gtk.Label(label=self._t("leaderboard_heading"), xalign=0)
         _add_class(tbl_hdr, "council-heading")
         table_card.pack_start(tbl_hdr, False, False, 0)
 
@@ -2478,7 +2538,7 @@ class Council(Gtk.Window):
                 grid.attach(Gtk.Label(label=str(row.consensus_count), xalign=0), 4, row_i, 1, 1)
                 if row.low_sample:
                     grid.attach(
-                        _badge("low sample", "council-badge-muted"), 5, row_i, 1, 1
+                        _badge(self._t("low_sample"), "council-badge-muted"), 5, row_i, 1, 1
                     )
                 else:
                     grid.attach(Gtk.Label(label="", xalign=0), 5, row_i, 1, 1)
@@ -2488,7 +2548,7 @@ class Council(Gtk.Window):
         # Recent sessions history
         hist_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         _add_class(hist_card, "council-card")
-        h_hdr = Gtk.Label(label="Archived Sessions", xalign=0)
+        h_hdr = Gtk.Label(label=self._t("archive_heading"), xalign=0)
         _add_class(h_hdr, "council-heading")
         hist_card.pack_start(h_hdr, False, False, 0)
 
