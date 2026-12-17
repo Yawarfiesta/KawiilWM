@@ -26,6 +26,45 @@ def calculate(day: date) -> tuple[int, str]:
     return number, name
 
 
+HAAB_MONTHS = (
+    "Pop", "Wo’", "Sip", "Sotz’", "Sek", "Xul", "Yaxk’in", "Mol", "Ch’en",
+    "Yax", "Sak’", "Keh", "Mak", "K’ank’in", "Muwan", "Pax", "K’ayab’",
+    "Kumk’u", "Wayeb’",
+)
+
+
+def _elapsed_days(day: date) -> int:
+    return UNIX_EPOCH_JDN + (day - UNIX_EPOCH).days - GMT_CORRELATION
+
+
+def long_count(day: date) -> tuple[int, int, int, int, int]:
+    """Return (b'ak'tun, k'atun, tun, winal, k'in) using GMT 584283."""
+    elapsed = _elapsed_days(day)
+    if elapsed < 0:
+        raise ValueError("date precedes the Long Count epoch")
+    baktun, rest = divmod(elapsed, 144_000)
+    katun, rest = divmod(rest, 7_200)
+    tun, rest = divmod(rest, 360)
+    winal, kin = divmod(rest, 20)
+    return baktun, katun, tun, winal, kin
+
+
+def haab(day: date) -> tuple[int, str]:
+    """Return the Haab' day (0-19, 0-4 in Wayeb') and month name."""
+    # Long Count day zero is 8 Kumk'u: position 17 * 20 + 8 in the year.
+    position = (_elapsed_days(day) + 348) % 365
+    month, number = divmod(position, 20)
+    return number, HAAB_MONTHS[month]
+
+
+def written_date(day: date) -> str:
+    """Return the Long Count, Tzolk'in and Haab' date written out in Latin script."""
+    count = ".".join(str(part) for part in long_count(day))
+    number, name = calculate(day)
+    haab_number, month = haab(day)
+    return f"{count} · {number} {name} {haab_number} {month}"
+
+
 def oslo_today() -> date:
     return datetime.now(ZoneInfo("Europe/Oslo")).date()
 

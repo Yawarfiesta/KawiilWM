@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -2045,6 +2046,48 @@ def _atomic_write_text(target: Path, content: str) -> None:
                 pass
 
 
+def load_tzolkin():
+    """Load the calendar from components/tzolkin without touching sys.path."""
+    path = Path(__file__).resolve().parent.parent / "tzolkin" / "tzolkin.py"
+    spec = importlib.util.spec_from_file_location("kawiilwm_tzolkin", path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# Fixed English names: GTK sets the process locale, which would change %A/%B.
+_WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+_MONTHS = (
+    "January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December",
+)
+
+
+def calendar_header_lines(label: str, stamp: Any) -> list[str]:
+    """Return the Gregorian and written Maya date lines for an ISO timestamp.
+
+    The Maya date uses the session's own local civil date (GMT 584283).
+    Missing or malformed timestamps produce no lines.
+    """
+    try:
+        moment = datetime.fromisoformat(str(stamp))
+        maya = load_tzolkin().written_date(moment.date())
+    except (ValueError, ImportError, OSError):
+        return []
+    weekday = _WEEKDAYS[moment.weekday()]
+    month = _MONTHS[moment.month - 1]
+    gregorian = f"{weekday} {moment.day} {month} {moment.year} · {moment:%H:%M}"
+    offset = moment.strftime("%z")
+    if offset:
+        gregorian += f" (UTC{offset[:3]}:{offset[3:]})"
+    return [
+        f"- **{label} (Gregorian):** {gregorian}",
+        f"- **{label} (Maya):** {maya}",
+    ]
+
+
 def render_session_markdown(data: Mapping[str, Any]) -> str:
     """Render the readable Markdown folio from canonical session JSON data."""
     participants = data.get("participants", [])
@@ -2052,6 +2095,10 @@ def render_session_markdown(data: Mapping[str, Any]) -> str:
 
     lines: list[str] = [
         f"# Popol Nah Session — {data.get('session_id', '')}",
+        "",
+        *calendar_header_lines("Convened", data.get("created_at")),
+        *calendar_header_lines("Closed", data.get("completed_at")),
+        "- **Calendar:** Long Count · Tzolk’in · Haab’ (GMT 584283 correlation)",
         "",
         f"- **Format:** {data.get('format', '')}",
         f"- **Date:** {data.get('created_at', '')}",

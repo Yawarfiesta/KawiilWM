@@ -24,6 +24,21 @@ class TzolkinTests(unittest.TestCase):
             with self.subTest(day=day):
                 self.assertEqual(tzolkin.calculate(day), expected)
 
+    def test_long_count_and_haab(self):
+        # 21 December 2012 closed the 13th b'ak'tun: 13.0.0.0.0 4 Ajaw 3 K'ank'in.
+        self.assertEqual(tzolkin.long_count(date(2012, 12, 21)), (13, 0, 0, 0, 0))
+        self.assertEqual(tzolkin.long_count(date(2012, 12, 20)), (12, 19, 19, 17, 19))
+        self.assertEqual(tzolkin.haab(date(2012, 12, 21)), (3, "K’ank’in"))
+        # The five Wayeb' days roll over into 0 Pop.
+        self.assertEqual(tzolkin.haab(date(2013, 4, 1)), (4, "Wayeb’"))
+        self.assertEqual(tzolkin.haab(date(2013, 4, 2)), (0, "Pop"))
+
+    def test_written_date(self):
+        self.assertEqual(
+            tzolkin.written_date(date(2012, 12, 21)),
+            "13.0.0.0.0 · 4 Ajaw 3 K’ank’in",
+        )
+
     def test_oslo_midnight_in_winter_and_summer(self):
         cases = (
             (datetime(2012, 12, 20, 22, 59, tzinfo=timezone.utc), date(2012, 12, 20)),

@@ -1167,6 +1167,29 @@ class PromptTemplateAndIntegrationTests(unittest.TestCase):
         self.assertEqual(len(council.SEATS), 9)
 
 
+class FolioCalendarHeaderTests(unittest.TestCase):
+    def test_folio_header_shows_gregorian_and_maya_dates(self) -> None:
+        md = eng_mod.render_session_markdown(
+            {
+                "session_id": "20121221-120000-baktun",
+                "created_at": "2012-12-21T12:00:00+01:00",
+                "completed_at": "2012-12-22T00:10:00+01:00",
+                "participants": [],
+                "rounds": [],
+            }
+        )
+        self.assertIn(
+            "- **Convened (Gregorian):** Friday 21 December 2012 · 12:00 (UTC+01:00)", md
+        )
+        self.assertIn("- **Convened (Maya):** 13.0.0.0.0 · 4 Ajaw 3 K’ank’in", md)
+        self.assertIn("- **Closed (Maya):** 13.0.0.0.1 · 5 Imix’ 4 K’ank’in", md)
+        self.assertIn("GMT 584283", md)
+
+    def test_missing_or_bad_timestamps_are_omitted(self) -> None:
+        self.assertEqual(eng_mod.calendar_header_lines("Closed", None), [])
+        self.assertEqual(eng_mod.calendar_header_lines("Closed", "not a date"), [])
+
+
 class AjPopJudgeTests(unittest.TestCase):
     def _make_two_seat_session(
         self,
