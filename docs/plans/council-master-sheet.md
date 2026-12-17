@@ -685,6 +685,13 @@ Commit: feat(council): add a theme switch and Xibalba copy deck
 
 #### Step T2 · Xibalba stylesheet
 
+> **Done 17 December 2026.** Obsidian is the ground (#0d1012 → #080a0b,
+> with a smoky gradient and a faint top-edge highlight on cards and buttons,
+> like volcanic glass). Jade and cinnabar are the only accents. Cinnabar
+> #9E3B2E is used only for borders and fills: as text it is 2.8:1 on
+> obsidian. Warning text uses #e8a597 (8.5:1). Every other text pair
+> measured 6.8:1 or higher. The mat-weave header border is still to do.
+
 ```text
 Goal: add #council.theme-dead styles in ribbon.css, using the F5 palette and
 adding cinnabar. Check the contrast of every text/background pair (WCAG AA)

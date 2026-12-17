@@ -894,6 +894,7 @@ class Council(Gtk.Window):
         nav = Gtk.Box(spacing=8)
         title_lbl = Gtk.Label(label=self._t("window_title"), xalign=0)
         _add_class(title_lbl, "council-heading")
+        _add_class(title_lbl, "council-title")
         nav.pack_start(title_lbl, False, False, 0)
         self._title_lbl = title_lbl
 
