@@ -65,3 +65,11 @@ python3 -B components/overview/overview.py --demo --profile creative
 python3 -B components/overview/overview.py --demo --profile compartments \
   --render-png /tmp/overview-compartments.png
 ```
+
+## Candidate check
+
+On 21 December 2026, an isolated Hyprland candidate opened Overview with
+`Super+O`, accepted navigation and narrowed the display to Claude when
+filtering. Escape dismissed the overlay when the filter was clear. Pressing
+Enter on the filtered Claude card left Media active. Reduced motion and
+moving a window between workspaces still need an interactive check.

@@ -27,6 +27,84 @@ keyboard navigation, capture, return, and static workspace artwork.
    [foundation options](docs/ideas.md#kawiilwm-compositor) before committing to
    a compositor, fork, or plugin.
 
+## Status sheet (19 December 2026)
+
+A per-area record of what is done and what remains after the Hyprland cutover
+(`60d8969`) and the 19 December code review. Update the **Remains** column
+when an item closes; move the evidence into the area's README, not here.
+
+| Area | Done | Remains |
+| --- | --- | --- |
+| **Session (Hyprland + UWSM)** | Cutover applied 16 Dec 2026 with six user-config backups; nested candidate session verified; both profiles pass `hyprctl` config check in `./scripts/check.sh`. | Priority 1: a fresh physical login checklist (portal, app colors, Waybar, app routing, scratchpad, lock, logout, `HDMI-A-1` mirroring). Not yet run. → P1 |
+| **Overview** (`components/overview`, `Super+O`) | Daemon + toggle bind, Background Transformer (reveal, crossfade, parallax pan), 12 tests. 19 Dec cleanup: dropped write-only model fields, merged the duplicate dynamic-card builder, removed the unused `immediate` parameter. | Candidate opened and filtered successfully. Activation from a filtered card needs follow-up. Optional: batch the five `hyprctl -j` calls; replace per-file `sys.path` edits with a shared import helper. → P4, P7 |
+| **Cheat sheet** (`components/cheatsheet`) | Ghostty-hosted sheet with its own window rule and bind. | The key list includes the Project Tree shortcut. Verify the updated sheet in a candidate session. |
+| **Project-tree picker** (`Super+G`) | Special workspace, window rule, and 8 passing tests. The nested candidate opened both the root and a nested shell. | Check the medallion overlap at compact logical sizes. → P6 |
+| **Waybar: Diagnostics, Bluetooth, Power, Noise** | Noise dropdown and wallpaper palette sharing checked in; 23 diagnostics tests. | Candidate-session record for Noise (only unit tests recorded). → P5 |
+| **Council (Popol Nah)** | Council of the Dead theme, Aj Pop judge, Gregorian + Maya folio dates, Long Count. 19 Dec: judge footer parser and worker reviewed, no defects; `load_tzolkin()` cached. | **W1 first:** `readonly` is enforced only by prompt text; `call_cli` runs in the real workspace unsandboxed. Decide whether the provider-backed judge stays exposed (priority 5 says evaluate separately). Then W2–W13 and G1–G8 in the [master sheet](docs/plans/council-master-sheet.md). → P2, P3 |
+| **Tzolk'in** | Long Count and Haab' added; 12 tests. | Imix glyph provenance (`components/tzolkin/glyphs/README.md`). |
+| **SDDM greeter** | Avatars av7–av11; offscreen preview passes at four sizes with the local video. Lunar horizon, rising smoke, and avatar medallion passed the offscreen preview. | Priority 3: candidate review with the concept art; label generated art and invented glyphs. → P6 |
+| **Void / NixOS recipes** | Preview recipes under `vm/` and `docs/void-linux.md`. | Independent session and power verification (priority 4). |
+| **Compositor, compartment advisor, DEV provider workspaces** | Written up in [`docs/ideas.md`](docs/ideas.md). | Proposals only; not scheduled. Verify DEV provider routing in a candidate session before anything else here. |
+
+### Master prompt sheet
+
+Short prompts for the open items above, in the order they should run. Paste
+one at a time from `~/Projects/KawiilWM`. Every step ends with
+`./scripts/check.sh`, a recorded observation in the owning README, and one
+focused Conventional Commit. Council prompts live in
+[`docs/plans/council-master-sheet.md`](docs/plans/council-master-sheet.md)
+Part E and are not repeated here.
+
+> **Shared preamble.** You are working in `~/Projects/KawiilWM`. Follow
+> AGENTS.md. Do not edit live dotfiles, display managers, or services without
+> a backup and explicit approval. Do not touch `prototypes/`. Finish by
+> running `./scripts/check.sh` and reporting exactly what ran and what you
+> observed, including anything you could not test.
+
+**P1 · Fresh login verification (manual, no code).** Log out and sign in to
+the KawiilWM UWSM session. Record pass/fail/not tested for: appearance portal
+and app colors, one Waybar with its panel servers, app routing to
+compartments, scratchpad, lock, logout, and `HDMI-A-1` mirroring. Put the
+results under `config/hyprland/README.md` with the date. Do not fix anything
+in the same step; list failures for follow-up.
+*Accept when:* every line has a recorded result and the session survives one
+lock/unlock and one logout/login.
+
+**P2 · Council read-only sandbox (W1).** Run Part E, Step 1 of the council
+master sheet. *Accept when:* a `readonly` CLI seat cannot create a file in the
+workspace in a test, and preflight fails clearly when `bwrap` is missing.
+
+**P3 · Judge exposure decision (docs only).** Reconcile ROADMAP priority 5
+with `docs/plans/council.md`, which marks the provider-backed Aj Pop judge as
+implemented and started by `council.py`. Either record the judge as accepted
+for the desktop (with the W1 sandbox as its precondition) or gate it behind a
+config flag that defaults off. Update both documents and this sheet.
+*Accept when:* the two documents agree and the default behaviour is stated.
+
+**P4 · Overview candidate check.** Start an isolated nested Hyprland session
+from a scratch directory, press `Super+O`, move across categories and
+sub-workspaces, filter, activate, and close. Take a screenshot with `grim`.
+Record the observations and screenshot path in `components/overview/README.md`.
+*Accept when:* the record covers open, navigate, filter, activate, close, and
+reduced motion, and the live session was untouched.
+
+**P5 · Noise candidate check.** Same nested procedure for the Waybar Noise
+dropdown: open, change a value, close with Escape, confirm Waybar stays
+usable. Record in `components/diagnostics/README.md`.
+*Accept when:* observations and a screenshot are recorded.
+
+**P6 · Follow up on candidate checks.** Verify Project Tree at compact logical
+sizes and review the staged SDDM theme in greeter test mode. Keep the
+observations in each component README.
+
+**P7 · Shared import helper (optional cleanup).** Add one small helper under
+`components/` that resolves the checkout root and loads sibling modules, and
+use it in `components/overview/transformer.py` and
+`components/ribbon/council_engine.py` (`load_tzolkin`) instead of `sys.path`
+edits and ad-hoc `importlib` loaders. Also batch Overview's five `hyprctl -j`
+calls into one `hyprctl --batch` call if refresh latency is noticeable.
+*Accept when:* no component edits `sys.path` at import and all suites pass.
+
 ## Archived ChaacUX acceptance history
 
 KawiilWM now owns the active Hyprland components and themes. The following
@@ -34,7 +112,7 @@ Niri checks describe the earlier ChaacUX desktop. The sibling Chaac Assist works
 the observed setup, and recovery. Each development project owns its own
 toolchain and checks. A checked-in configuration is not proof that it is active.
 
-## Where we are
+### Where we were (Niri, 29 November 2026)
 
 | Area | Status |
 | --- | --- |
