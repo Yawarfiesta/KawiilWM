@@ -21,6 +21,7 @@ def sections(creative):
     return [
         ("Keys", [
             ("Super+F1", "Open or refocus this cheat sheet"),
+            ("Super+G", "Pick a directory in Projects and open a Ghostty shell"),
             ("Super+O", "Toggle Overview and Background Transformer"),
             ("Super+T / Super+D", "Open terminal / launcher"),
             ("Super+H J K L / arrows", "Focus a window or column"),

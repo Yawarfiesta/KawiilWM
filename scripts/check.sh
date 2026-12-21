@@ -46,7 +46,8 @@ for filename in re.findall(r'(?:wallpaper|obsidian) = "/([^"]+)"', creative):
 PY
 
 for suite in components/tzolkin components/diagnostics components/realm-preview \
-    components/ribbon components/overview config/wallpaper prototypes/hyprland-v0.0.2/shell prototypes/hyprland-v0.0.2/council
+    components/ribbon components/overview components/project-tree config/wallpaper \
+    prototypes/hyprland-v0.0.2/shell prototypes/hyprland-v0.0.2/council
 do
     python3 -B -m unittest discover -s "$suite"
 done

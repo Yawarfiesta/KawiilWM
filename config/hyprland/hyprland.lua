@@ -21,6 +21,8 @@ local copper = "rgba(c48b59aa)"
 local terminal = 'ghostty --theme="$KAWIILWM_ROOT/config/ghostty/Xibalba"'
 local cheatsheet_class = "org.kawiilwm.Cheatsheet"
 local cheatsheet_match = "^org\\.kawiilwm\\.Cheatsheet$"
+local tree_class = "org.kawiilwm.ProjectTree"
+local tree_workspace = "project-tree"
 local launcher = 'fuzzel --config "$KAWIILWM_ROOT/config/fuzzel/fuzzel.ini"'
 local creative = os.getenv("KAWIILWM_PROFILE") == "creative"
 
@@ -205,6 +207,24 @@ local mod = "SUPER"
 local function bind(keys, dsp, opts) hl.bind(mod .. " + " .. keys, dsp, opts) end
 
 bind("T", hl.dsp.exec_cmd(terminal))
+local tree_launch
+hl.on("window.open", function(window)
+    if window and window.class == tree_class then tree_launch = nil end
+end)
+bind("G", function()
+    if hl.get_windows({ class = tree_class, mapped = true })[1] then
+        hl.dispatch(hl.dsp.workspace.toggle_special(tree_workspace))
+    elseif not tree_launch then
+        local launch = {}
+        tree_launch = launch
+        hl.timer(function()
+            if tree_launch == launch then tree_launch = nil end
+        end, { timeout = 3000, type = "oneshot" })
+        hl.exec_cmd(terminal .. ' --gtk-single-instance=false --background-opacity=1 --font-size=10'
+            .. ' --class=' .. tree_class .. ' --title="Open a project shell"'
+            .. ' -e /usr/bin/python3 -B "$KAWIILWM_ROOT/components/project-tree/project_tree.py" --scratchpad')
+    end
+end)
 bind("D", hl.dsp.exec_cmd(launcher))
 bind("O", hl.dsp.exec_cmd('/usr/bin/python3 -B "$KAWIILWM_ROOT/components/overview/overview.py" --toggle --profile '
     .. (creative and "creative" or "compartments")))
@@ -288,6 +308,15 @@ hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"), { locked = tr
 -- WINDOW RULES
 ---------------
 hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({
+    name = "project-tree",
+    match = { class = "^org\\.kawiilwm\\.ProjectTree$" },
+    workspace = "special:" .. tree_workspace,
+    float = true,
+    size = { "min(760, monitor_w*0.85)", "min(640, monitor_h*0.75)" },
+    center = true,
+    opaque = true,
+})
 hl.window_rule({
     name = "cheatsheet",
     match = { class = cheatsheet_match },

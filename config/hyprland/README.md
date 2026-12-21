@@ -51,6 +51,7 @@ to adjust labels and routing. Window classes come from `hyprctl clients`.
 | Keys | Action |
 |---|---|
 | Super+T / Super+D | Ghostty / fuzzel |
+| Super+G | Show or hide the [Ghostty project directory picker](../../components/project-tree/README.md) |
 | Super+O | Toggle [Overview mode](../../components/overview/README.md) with live Background Transformer |
 | Super+F1 | Open or refocus the [terminal cheat sheet](../../components/cheatsheet/README.md) |
 | Super+Q | Close window |
@@ -95,5 +96,9 @@ other machines.
 The parser checks option names and types. During the trial verify the
 scrolling commands (`swapcol l`, `colresize +conf`, `fit active`), the four
 wallpaper transitions, the Ribbon's focus controls, and the Power menu.
+Press **Super+G**, expand a folder, and press **Enter** on a nested directory.
+The picker should hide and `pwd` in the new Ghostty window should report that
+directory. Press **Super+G**, **Home**, then **Enter** to check `~/Projects`
+itself.
 The [migration audit](../../docs/migration/README.md#cutover-and-rollback)
 records the live links, optional integrations, and rollback.

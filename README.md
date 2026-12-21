@@ -26,6 +26,9 @@ to exit. The [session guide](config/hyprland/README.md) lists the bindings and
 [dependency inventory](docs/migration/README.md) identifies the required
 packages and host settings.
 
+Press **Super+G** to [open a Ghostty shell](components/project-tree/README.md)
+in `~/Projects` or one of its subfolders.
+
 ## Project layout
 
 | Path | Purpose |
