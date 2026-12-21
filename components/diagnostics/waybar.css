@@ -1,0 +1,16 @@
+@import url("../../config/waybar/style.css");
+
+#custom-preview-idle,
+#custom-preview-audio,
+#custom-preview-network {
+  padding: 0 8px;
+}
+
+#custom-preview-idle,
+#custom-preview-audio,
+#custom-preview-network,
+#custom-preview-tray {
+  margin: 1px 0 9px;
+}
+
+#custom-preview-tray { min-width: 40px; }

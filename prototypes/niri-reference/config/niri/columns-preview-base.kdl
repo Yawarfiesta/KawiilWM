@@ -1,0 +1,27 @@
+hotkey-overlay {
+    skip-at-startup
+}
+
+layout {
+    gaps 32
+    center-focused-column "never"
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        width 5
+        active-color "#4FAE91"
+        inactive-color "#505050"
+    }
+    border { off; }
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"#
+    draw-border-with-background false
+}
+
+binds {
+    Alt+Left { focus-column-left; }
+    Alt+Right { focus-column-right; }
+    Alt+O { toggle-overview; }
+    Alt+Shift+Q { quit skip-confirmation=true; }
+}

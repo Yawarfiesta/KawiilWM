@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Antigravity
+GenericName=AI Code Editor
+Comment=Google Antigravity
+Exec="/home/zzz/antigravity/Antigravity-x64/antigravity" %U
+Icon=/home/zzz/antigravity/icon.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=Antigravity
+Categories=Development;IDE;

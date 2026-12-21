@@ -1,0 +1,4 @@
+[Appearance]
+color_scheme_path=@KAWIILWM_ROOT@/config/qt/chaacux.conf
+custom_palette=true
+style=Fusion

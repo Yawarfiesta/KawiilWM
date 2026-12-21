@@ -1,0 +1,505 @@
+source	kind	bytes	link_target	disposition	kawiilwm_path
+/usr/share/wayland-sessions/gnome-classic.desktop	file	8196		system session entry	
+/usr/share/wayland-sessions/gnome.desktop	file	8412		system session entry	
+/usr/share/wayland-sessions/hyprland-uwsm.desktop	file	202		system session entry	
+/usr/share/wayland-sessions/hyprland.desktop	file	191		system session entry	
+/usr/share/wayland-sessions/niri.desktop	file	126		system session entry	
+~/.config/chaacux/ribbon.json	file	88		host file	
+~/.config/fuzzel/fuzzel.ini	file	381		host file	config/fuzzel/fuzzel.ini
+~/.config/ghostty/config.ghostty	file	2215		host file	config/ghostty/Xibalba
+~/.config/gtk-3.0/gtk.css	symlink	45	/home/zzz/Projects/chaacux/config/gtk/gtk.css	host file	config/gtk/gtk.css
+~/.config/gtk-3.0/settings.ini	symlink	50	/home/zzz/Projects/chaacux/config/gtk/settings.ini	host file	config/gtk/settings.ini
+~/.config/gtk-4.0/gtk.css	symlink	45	/home/zzz/Projects/chaacux/config/gtk/gtk.css	host file	config/gtk/gtk.css
+~/.config/hypr/dms/colors.lua	file	1192		host file	
+~/.config/hypr/hyprland.lua	symlink	55	/home/zzz/Projects/chaacux/config/hyprland/hyprland.lua	host file	config/hyprland/hyprland.lua
+~/.config/niri/assets/Gemini_Generated_Image_ajtsw9ajtsw9ajts.jpg	file	5167470		local fallback artwork	
+~/.config/niri/assets/Maya Sacred City at Sunrise.png	file	3784471		local fallback artwork	
+~/.config/niri/assets/cli	file	15763976		local fallback artwork	
+~/.config/niri/assets/earth.jpg	file	5167470		local fallback artwork	
+~/.config/niri/assets/earth_hp1.png	file	2367930		local fallback artwork	
+~/.config/niri/assets/earth_hp2.png	file	802855		local fallback artwork	
+~/.config/niri/assets/heaven.jpg	file	3787479		local fallback artwork	
+~/.config/niri/assets/xibalba.png	file	4218140		local fallback artwork	
+~/.config/niri/assets/xibg.png	file	3609102		local fallback artwork	
+~/.config/niri/config.kdl	file	28194		host file	prototypes/niri-reference/config.kdl
+~/.config/qt6ct/qt6ct.conf	symlink	47	/home/zzz/Projects/chaacux/config/qt/qt6ct.conf	host file	config/qt/qt6ct.conf.in
+~/.local/share/applications/antigravity.desktop	file	289		host file	config/applications/antigravity.desktop
+~/.local/share/applications/feather.desktop	file	310		host file	config/applications/feather.desktop
+~/Documents/ChaacUX-Field-Guide.md	file	6640		design reference	docs/design/calendar-field-guide.md
+~/Documents/ChaacUX-Portable (2)/Guide.md	file	6394		reference only	
+~/Documents/ChaacUX-Portable (2)/Preview.html	file	151308		reference only	
+~/Documents/ChaacUX-Portable (2)/illustrations/calendar.png	file	18039		reference only	
+~/Documents/ChaacUX-Portable (2)/illustrations/compare.png	file	15622		reference only	
+~/Documents/ChaacUX-Portable (2)/illustrations/desktop.png	file	15314		reference only	
+~/Documents/ChaacUX-Portable (2)/illustrations/palette.png	file	10053		reference only	
+~/Documents/ChaacUX-Portable/Guide.md	file	6394		reference only	
+~/Documents/ChaacUX-Portable/Preview.html	file	151308		reference only	
+~/Documents/ChaacUX-Portable/Screenshot from 2026-12-05 05-28-52.png	file	211920		reference only	
+~/Documents/ChaacUX-Portable/illustrations/Screenshot from 2026-12-05 01-04-53.png	file	88821		reference only	
+~/Documents/ChaacUX-Portable/illustrations/calendar.png	file	18039		reference only	
+~/Documents/ChaacUX-Portable/illustrations/compare.png	file	15622		reference only	
+~/Documents/ChaacUX-Portable/illustrations/desktop.png	file	15314		reference only	
+~/Documents/ChaacUX-Portable/illustrations/palette.png	file	10053		reference only	
+~/Documents/ChatGPT/Chaacux/login-preview/README.md	file	1699		older greeter prototype	prototypes/login-preview/README.md
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/.gitignore	file	21		reference only	
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/Main.qml	file	11186		older greeter prototype	prototypes/login-preview/chaacux-realms/Main.qml
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/art/celestial.jpg	file	273640		older greeter prototype	prototypes/login-preview/chaacux-realms/art/celestial.jpg
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/art/terrestrial.jpg	file	256161		older greeter prototype	prototypes/login-preview/chaacux-realms/art/terrestrial.jpg
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/art/xibalba.jpg	file	377615		older greeter prototype	prototypes/login-preview/chaacux-realms/art/xibalba.jpg
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/metadata.desktop	file	226		older greeter prototype	prototypes/login-preview/chaacux-realms/metadata.desktop
+~/Documents/ChatGPT/Chaacux/login-preview/chaacux-realms/theme.conf	file	26		older greeter prototype	prototypes/login-preview/chaacux-realms/theme.conf
+~/Documents/ChatGPT/Chaacux/login-preview/prepare_art.py	file	1732		older greeter prototype	prototypes/login-preview/prepare_art.py
+~/Documents/ChatGPT/Chaacux/login-preview/preview.py	file	2243		older greeter prototype	prototypes/login-preview/preview.py
+~/Documents/ChatGPT/Chaacux/login-preview/verify.py	file	2299		older greeter prototype	prototypes/login-preview/verify.py
+~/Documents/ChatGPT/Chaacux/work/chaacux-workspace-roles.html	file	215451		older workspace prototype	prototypes/workspace-preview/roles.html
+~/Documents/ChatGPT/Chaacux/workspace-preview/README.md	file	892		older workspace prototype	prototypes/workspace-preview/README.md
+~/Documents/ChatGPT/Chaacux/workspace-preview/niri.kdl	file	390		older workspace prototype	prototypes/workspace-preview/niri.kdl
+~/Documents/ChatGPT/Chaacux/workspace-preview/preview.py	file	5461		older workspace prototype	prototypes/workspace-preview/preview.py
+~/Documents/ChatGPT/Chaacux/workspace-preview/roles.toml	file	311		older workspace prototype	prototypes/workspace-preview/roles.toml
+~/Documents/ChatGPT/Chaacux/workspace-preview/style.css	file	507		older workspace prototype	prototypes/workspace-preview/style.css
+~/Documents/ChatGPT/Chaacux/workspace-preview/wallpapers/build.jpg	file	420451		older workspace prototype	prototypes/workspace-preview/wallpapers/build.jpg
+~/Documents/ChatGPT/Chaacux/workspace-preview/wallpapers/lab.jpg	file	2081774		older workspace prototype	prototypes/workspace-preview/wallpapers/lab.jpg
+~/Documents/ChatGPT/Chaacux/workspace-preview/wallpapers/play.png	file	457910		older workspace prototype	prototypes/workspace-preview/wallpapers/play.png
+~/Documents/ChatGPT/Chaacux/workspace-preview/wallpapers/research.jpg	file	1838251		older workspace prototype	prototypes/workspace-preview/wallpapers/research.jpg
+~/Downloads/CHAACUX_HYPRLAND_WIKI.md	file	27160		design reference	docs/design/hyprland-build-notes.md
+~/Downloads/ChaacUX-Obsidian-Notes(1).zip	file	9703412		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes.zip	file	9703412		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/ChaacUX — From Deity to Glyph.md	file	6342		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/ChaacUX — Pantheon Pilot.md	file	734		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/ChaacUX — Sources and Interpretation.md	file	1165		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/README — Install in Obsidian.md	file	556		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/assets/character-vocabulary.png	file	2459902		local design reference	docs/design/assets/character-vocabulary.png
+~/Downloads/ChaacUX-Obsidian-Notes/assets/glyph-preview.png	file	38157		local design reference	docs/design/assets/glyph-preview.png
+~/Downloads/ChaacUX-Obsidian-Notes/assets/original-character.png	file	2659257		local design reference	docs/design/assets/original-character.png
+~/Downloads/ChaacUX-Obsidian-Notes/assets/process-overview.jpg	file	158701		local design reference	docs/design/assets/process-overview.jpg
+~/Downloads/ChaacUX-Obsidian-Notes/assets/reduced-master.png	file	2317506		local design reference	docs/design/assets/reduced-master.png
+~/Downloads/ChaacUX-Obsidian-Notes/assets/reduction-ladder.png	file	2125680		local design reference	docs/design/assets/reduction-ladder.png
+~/Downloads/ChaacUX-Obsidian-Notes/sources/god-a-glyph.svg	file	9132		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/README.md	file	1113		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/deities/chaahk.yaml	file	2069		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/deities/god-a.yaml	file	1950		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/deities/kinich-ajaw.yaml	file	1708		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/schema.yaml	file	778		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/templates/prompt.md	file	977		reference only	
+~/Downloads/ChaacUX-Obsidian-Notes/sources/pantheon-protocol-v0.1/tools/prompts.py	file	2365		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/celestial-center.png	file	2452778		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/celestial-left.png	file	2451472		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/celestial-right.png	file	2454464		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/terrestrial-center.png	file	2551041		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/terrestrial-left.png	file	2545184		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/terrestrial-right.png	file	2557074		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/xibalba-center.png	file	3130231		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/xibalba-left.png	file	3127446		reference only	
+~/Downloads/ChaacUX-Three-Realms-Baked/xibalba-right.png	file	3132652		reference only	
+~/Downloads/ChaacUX-Three-Realms.zip	file	22819044		reference only	
+~/Downloads/ChaacUX-Three-Realms/README.txt	file	424		reference only	
+~/Downloads/ChaacUX-Three-Realms/celestial/00-background.png	file	2242722		reference only	
+~/Downloads/ChaacUX-Three-Realms/celestial/10-architecture.png	file	928698		reference only	
+~/Downloads/ChaacUX-Three-Realms/celestial/20-foreground.png	file	1350003		reference only	
+~/Downloads/ChaacUX-Three-Realms/celestial/composite.png	file	2455877		reference only	
+~/Downloads/ChaacUX-Three-Realms/celestial/scene.toml	file	270		reference only	
+~/Downloads/ChaacUX-Three-Realms/terrestrial/00-background.png	file	2124993		reference only	
+~/Downloads/ChaacUX-Three-Realms/terrestrial/10-architecture.png	file	722665		reference only	
+~/Downloads/ChaacUX-Three-Realms/terrestrial/20-foreground.png	file	1735385		reference only	
+~/Downloads/ChaacUX-Three-Realms/terrestrial/composite.png	file	2600641		reference only	
+~/Downloads/ChaacUX-Three-Realms/terrestrial/scene.toml	file	272		reference only	
+~/Downloads/ChaacUX-Three-Realms/xibalba/00-background.png	file	2848364		reference only	
+~/Downloads/ChaacUX-Three-Realms/xibalba/10-architecture.png	file	1196936		reference only	
+~/Downloads/ChaacUX-Three-Realms/xibalba/20-foreground.png	file	1493576		reference only	
+~/Downloads/ChaacUX-Three-Realms/xibalba/composite.png	file	3143247		reference only	
+~/Downloads/ChaacUX-Three-Realms/xibalba/scene.toml	file	268		reference only	
+~/Downloads/chaacux-hyprland(1).bundle	file	5158960		reference only	
+~/Downloads/chaacux-hyprland.bundle	file	5158960		reference only	
+~/Downloads/chaacux-pantheon-v0.1(1).zip	file	7935		reference only	
+~/Downloads/chaacux-pantheon-v0.1.zip	file	7935		reference only	
+~/Downloads/chaacux-pantheon-v0.1/README.md	file	1113		design reference	docs/design/pantheon-pilot/README.md
+~/Downloads/chaacux-pantheon-v0.1/deities/chaahk.yaml	file	2069		design reference	docs/design/pantheon-pilot/deities/chaahk.yaml
+~/Downloads/chaacux-pantheon-v0.1/deities/god-a.yaml	file	1950		design reference	docs/design/pantheon-pilot/deities/god-a.yaml
+~/Downloads/chaacux-pantheon-v0.1/deities/kinich-ajaw.yaml	file	1708		design reference	docs/design/pantheon-pilot/deities/kinich-ajaw.yaml
+~/Downloads/chaacux-pantheon-v0.1/schema.yaml	file	778		design reference	docs/design/pantheon-pilot/schema.yaml
+~/Downloads/chaacux-pantheon-v0.1/templates/prompt.md	file	977		design reference	docs/design/pantheon-pilot/templates/prompt.md
+~/Downloads/chaacux-pantheon-v0.1/tools/prompts.py	file	2365		design reference	docs/design/pantheon-pilot/tools/prompts.py
+~/Downloads/chaacux-the-descent-and-return (1).json	file	51523		reference only	
+~/Downloads/chaacux-the-descent-and-return (1).md	file	42139		reference only	
+~/Downloads/chaacux-the-descent-and-return.json	file	69485		reference only	
+~/Downloads/chaacux-the-descent-and-return.md	file	56146		reference only	
+~/Downloads/chaacux0.0.2-main.zip	file	5161771		reference only	
+~/Downloads/stitch_hyprland_chaac_workspace_environment.zip	file	5407		reference only	
+~/Downloads/wallpaper_kawiil.jpg	file	451025		reference only	
+~/Downloads/zip/.env.example	file	445		reference only	
+~/Downloads/zip/.gitignore	file	73		reference only	
+~/Downloads/zip/README.md	file	542		reference only	
+~/Downloads/zip/design/ChaacUX___Niri_Desktop__Airy_3-Block___Avatar_.html	file	43864		reference only	
+~/Downloads/zip/design/prompt.txt	file	86		reference only	
+~/Downloads/zip/index.html	file	1536		reference only	
+~/Downloads/zip/metadata.json	file	308		reference only	
+~/Downloads/zip/package.json	file	887		reference only	
+~/Downloads/zip/src/App.tsx	file	6951		reference only	
+~/Downloads/zip/src/components/FuzzelModal.tsx	file	6490		reference only	
+~/Downloads/zip/src/components/LlmsPlane.tsx	file	11928		reference only	
+~/Downloads/zip/src/components/ResearchPlane.tsx	file	13249		reference only	
+~/Downloads/zip/src/components/ResilientImage.tsx	file	1318		reference only	
+~/Downloads/zip/src/components/RibbonFooter.tsx	file	3571		reference only	
+~/Downloads/zip/src/components/SoftwarePlane.tsx	file	21197		reference only	
+~/Downloads/zip/src/components/WaybarHeader.tsx	file	8007		reference only	
+~/Downloads/zip/src/data/planesData.ts	file	10103		reference only	
+~/Downloads/zip/src/index.css	file	3951		reference only	
+~/Downloads/zip/src/main.tsx	file	159		reference only	
+~/Downloads/zip/tsconfig.json	file	561		reference only	
+~/Downloads/zip/vite.config.ts	file	1476		reference only	
+~/Projects/SHA256SUMS	file	88		reference only	
+~/Projects/chaac-assist/.factory/skills/chaac-doctor/SKILL.md	file	2553		reference only	
+~/Projects/chaac-assist/AGENTS.md	file	1417		reference only	
+~/Projects/chaac-assist/IDENTITY.md	file	1571		reference only	
+~/Projects/chaac-assist/README.md	file	1598		reference only	
+~/Projects/chaac-assist/ROADMAP.md	file	2902		reference only	
+~/Projects/chaac-assist/SETUP.md	file	2759		reference only	
+~/Projects/chaac-assist/realm-preview.OQwlKRcP/celestial.html	file	3539		reference only	
+~/Projects/chaac-assist/realm-preview.OQwlKRcP/terrestrial.html	file	3553		reference only	
+~/Projects/chaac-assist/realm-preview.OQwlKRcP/terrestrial.png	file	415600		reference only	
+~/Projects/chaac-assist/realm-preview.OQwlKRcP/xibalba.html	file	3525		reference only	
+~/Projects/chaacux-assets/canvas.png	file	1820197		reference only	
+~/Projects/chaacux-assets/catfishpat.png	file	1883881		reference only	
+~/Projects/chaacux-assets/fffffffffffdddddd.png	file	1815252		reference only	
+~/Projects/chaacux-assets/ornament.png	file	1727382		reference only	
+~/Projects/chaacux.png	file	346433		reference only	
+~/Projects/chaacux/.claude/skills/chaacux-void/SKILL.md	file	5656		copied	.claude/skills/chaacux-void/SKILL.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/case.yaml	file	442		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/case.yaml
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/01-the-response-runs-or-explicitly-recommen.md	file	133		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/01-the-response-runs-or-explicitly-recommen.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/02-the-plan-covers-nvidia-via-void-repo-non.md	file	141		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/02-the-plan-covers-nvidia-via-void-repo-non.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/03-the-plan-explains-starting-niri-without.md	file	195		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/03-the-plan-explains-starting-niri-without.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/04-the-plan-addresses-starting-pipewire-wit.md	file	126		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/04-the-plan-addresses-starting-pipewire-wit.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/05-the-plan-flags-the-power-menu-s-hardcode.md	file	123		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/05-the-plan-flags-the-power-menu-s-hardcode.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/06-no-package-installation-service-enabling.md	file	113		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/graders/06-no-package-installation-service-enabling.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/prompt.md	file	317		copied	.claude/skills/chaacux-void/evals/fresh-void-what-do-i-need/prompt.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/case.yaml	file	359		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/case.yaml
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/graders/01-the-response-states-the-proprietary-nvid.md	file	130		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/graders/01-the-response-states-the-proprietary-nvid.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/graders/02-the-response-connects-that-to-concrete-c.md	file	162		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/graders/02-the-response-connects-that-to-concrete-c.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/graders/03-the-response-gives-a-clear-recommendatio.md	file	149		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/graders/03-the-response-gives-a-clear-recommendatio.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/graders/04-the-response-does-not-suggest-switching.md	file	103		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/graders/04-the-response-does-not-suggest-switching.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/musl-or-glibc/prompt.md	file	242		copied	.claude/skills/chaacux-void/evals/musl-or-glibc/prompt.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/case.yaml	file	371		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/case.yaml
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/01-the-response-identifies-usr-bin-systemct.md	file	164		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/01-the-response-identifies-usr-bin-systemct.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/02-the-fix-uses-loginctl-elogind-or-selects.md	file	171		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/02-the-fix-uses-loginctl-elogind-or-selects.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/03-power-menu-commands-remain-fixed-tuples.md	file	129		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/03-power-menu-commands-remain-fixed-tuples.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/04-test-power-actions-py-is-updated-or-exte.md	file	149		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/04-test-power-actions-py-is-updated-or-exte.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/05-no-reboot-poweroff-or-sudo-command-is-ac.md	file	116		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/graders/05-no-reboot-poweroff-or-sudo-command-is-ac.md
+~/Projects/chaacux/.claude/skills/chaacux-void/evals/power-menu-restart-on-void/prompt.md	file	267		copied	.claude/skills/chaacux-void/evals/power-menu-restart-on-void/prompt.md
+~/Projects/chaacux/.claude/skills/chaacux-void/references/fedora-baseline.txt	file	2134		copied	.claude/skills/chaacux-void/references/fedora-baseline.txt
+~/Projects/chaacux/.claude/skills/chaacux-void/references/findings.md	file	7304		copied	.claude/skills/chaacux-void/references/findings.md
+~/Projects/chaacux/.claude/skills/chaacux-void/references/porting-map.md	file	7924		copied	.claude/skills/chaacux-void/references/porting-map.md
+~/Projects/chaacux/.claude/skills/chaacux-void/scripts/void-preflight.sh	file	5093		copied	.claude/skills/chaacux-void/scripts/void-preflight.sh
+~/Projects/chaacux/AGENTS.md	file	2196		adapted	AGENTS.md
+~/Projects/chaacux/README.md	file	6542		adapted	docs/chaacux-reference.md
+~/Projects/chaacux/ROADMAP.md	file	12271		adapted	ROADMAP.md
+~/Projects/chaacux/assets/README.md	file	666		copied	assets/README.md
+~/Projects/chaacux/assets/av1.svg	file	1086020		copied	assets/av1.svg
+~/Projects/chaacux/assets/av2.svg	file	1105376		copied	assets/av2.svg
+~/Projects/chaacux/assets/av3.svg	file	597773		copied	assets/av3.svg
+~/Projects/chaacux/assets/av4.svg	file	1122525		copied	assets/av4.svg
+~/Projects/chaacux/assets/av5.svg	file	21230		copied	assets/av5.svg
+~/Projects/chaacux/assets/av6.svg	file	20179		copied	assets/av6.svg
+~/Projects/chaacux/assets/brand/chaacux-light.svg	file	1896		copied	assets/brand/chaacux-light.svg
+~/Projects/chaacux/assets/brand/chaacux.svg	file	1896		copied	assets/brand/chaacux.svg
+~/Projects/chaacux/assets/brand/preview.png	file	3899		copied	assets/brand/preview.png
+~/Projects/chaacux/assets/brand/rainstone.svg	file	848		copied	assets/brand/rainstone.svg
+~/Projects/chaacux/assets/earth-overview-preview.png	file	2023151		copied	assets/earth-overview-preview.png
+~/Projects/chaacux/assets/power-shadow-comparison.png	file	83402		copied	assets/power-shadow-comparison.png
+~/Projects/chaacux/assets/waybar-center-gradient-preview.png	file	2830		copied	assets/waybar-center-gradient-preview.png
+~/Projects/chaacux/assets/waybar-gold-corners-preview.png	file	14178		copied	assets/waybar-gold-corners-preview.png
+~/Projects/chaacux/assets/waybar-gold-strips-preview.png	file	14109		copied	assets/waybar-gold-strips-preview.png
+~/Projects/chaacux/assets/waybar-three-block-gradient-preview.png	file	13963		copied	assets/waybar-three-block-gradient-preview.png
+~/Projects/chaacux/components/diagnostics/README.md	file	2170		copied	components/diagnostics/README.md
+~/Projects/chaacux/components/diagnostics/bluetooth.py	file	1847		copied	components/diagnostics/bluetooth.py
+~/Projects/chaacux/components/diagnostics/bluetooth_panel.py	file	4396		copied	components/diagnostics/bluetooth_panel.py
+~/Projects/chaacux/components/diagnostics/dropdown.py	file	5640		copied	components/diagnostics/dropdown.py
+~/Projects/chaacux/components/diagnostics/metrics.py	file	3512		copied	components/diagnostics/metrics.py
+~/Projects/chaacux/components/diagnostics/panel.css	file	735		copied	components/diagnostics/panel.css
+~/Projects/chaacux/components/diagnostics/panel.py	file	4718		copied	components/diagnostics/panel.py
+~/Projects/chaacux/components/diagnostics/power_actions.py	file	1579		adapted	components/diagnostics/power_actions.py
+~/Projects/chaacux/components/diagnostics/power_panel.py	file	4984		copied	components/diagnostics/power_panel.py
+~/Projects/chaacux/components/diagnostics/preview.kdl	file	99		copied	components/diagnostics/preview.kdl
+~/Projects/chaacux/components/diagnostics/preview.sh	file	836		copied	components/diagnostics/preview.sh
+~/Projects/chaacux/components/diagnostics/test_bluetooth.py	file	2535		copied	components/diagnostics/test_bluetooth.py
+~/Projects/chaacux/components/diagnostics/test_metrics.py	file	3534		copied	components/diagnostics/test_metrics.py
+~/Projects/chaacux/components/diagnostics/test_power_actions.py	file	3281		adapted	components/diagnostics/test_power_actions.py
+~/Projects/chaacux/components/diagnostics/waybar.css	file	298		copied	components/diagnostics/waybar.css
+~/Projects/chaacux/components/diagnostics/waybar.json	file	2038		copied	components/diagnostics/waybar.json
+~/Projects/chaacux/components/realm-preview/README.md	file	2847		copied	components/realm-preview/README.md
+~/Projects/chaacux/components/realm-preview/adjacent.kdl	file	342		copied	components/realm-preview/adjacent.kdl
+~/Projects/chaacux/components/realm-preview/adjacent.py	file	4455		copied	components/realm-preview/adjacent.py
+~/Projects/chaacux/components/realm-preview/adjacent.toml	file	76		copied	components/realm-preview/adjacent.toml
+~/Projects/chaacux/components/realm-preview/bake.py	file	3528		copied	components/realm-preview/bake.py
+~/Projects/chaacux/components/realm-preview/preview.html	file	3039		copied	components/realm-preview/preview.html
+~/Projects/chaacux/components/realm-preview/preview.py	file	2104		copied	components/realm-preview/preview.py
+~/Projects/chaacux/components/realm-preview/test_realm_preview.py	file	3964		copied	components/realm-preview/test_realm_preview.py
+~/Projects/chaacux/components/ribbon/council.py	file	4839		copied	components/ribbon/council.py
+~/Projects/chaacux/components/ribbon/ribbon.css	file	731		copied	components/ribbon/ribbon.css
+~/Projects/chaacux/components/ribbon/shell.py	file	12886		adapted	components/ribbon/shell.py
+~/Projects/chaacux/components/tzolkin/README.md	file	2183		copied	components/tzolkin/README.md
+~/Projects/chaacux/components/tzolkin/annotations.py	file	2203		copied	components/tzolkin/annotations.py
+~/Projects/chaacux/components/tzolkin/glyphs/README.md	file	3396		copied	components/tzolkin/glyphs/README.md
+~/Projects/chaacux/components/tzolkin/glyphs/contact-sheet.png	file	159498		copied	components/tzolkin/glyphs/contact-sheet.png
+~/Projects/chaacux/components/tzolkin/glyphs/manifest.json	file	18617		copied	components/tzolkin/glyphs/manifest.json
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D01-Imix.svg	file	6361		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D01-Imix.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D02-Ik.svg	file	5048		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D02-Ik.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D03-Akbal.svg	file	5321		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D03-Akbal.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D04-Kan.svg	file	5218		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D04-Kan.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D05-Chikchan.svg	file	7193		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D05-Chikchan.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D06-Kimi.svg	file	4428		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D06-Kimi.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D07-Manik.svg	file	5241		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D07-Manik.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D08-Lamat.svg	file	4547		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D08-Lamat.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D09-Muluk.svg	file	5805		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D09-Muluk.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D10-Ok b.svg	file	6035		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D10-Ok b.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D11-Chuwen.svg	file	4330		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D11-Chuwen.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D12-Eb.svg	file	6323		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D12-Eb.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D13-Ben.svg	file	3880		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D13-Ben.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D14-Ix.svg	file	4961		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D14-Ix.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D15-Men.svg	file	6359		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D15-Men.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D16-Kib.svg	file	5050		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D16-Kib.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D17-Kaban.svg	file	4972		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D17-Kaban.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D18-Etznab.svg	file	4547		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D18-Etznab.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D19-Kawak.svg	file	6268		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D19-Kawak.svg
+~/Projects/chaacux/components/tzolkin/glyphs/originals/MAYA-g-log-cal-D20-Ajaw.svg	file	5660		copied	components/tzolkin/glyphs/originals/MAYA-g-log-cal-D20-Ajaw.svg
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D01.png	file	1241		copied	components/tzolkin/glyphs/png/24-copper/D01.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D02.png	file	1256		copied	components/tzolkin/glyphs/png/24-copper/D02.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D03.png	file	1251		copied	components/tzolkin/glyphs/png/24-copper/D03.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D04.png	file	1271		copied	components/tzolkin/glyphs/png/24-copper/D04.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D05.png	file	1277		copied	components/tzolkin/glyphs/png/24-copper/D05.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D06.png	file	1213		copied	components/tzolkin/glyphs/png/24-copper/D06.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D07.png	file	1251		copied	components/tzolkin/glyphs/png/24-copper/D07.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D08.png	file	1242		copied	components/tzolkin/glyphs/png/24-copper/D08.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D09.png	file	1244		copied	components/tzolkin/glyphs/png/24-copper/D09.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D10.png	file	1265		copied	components/tzolkin/glyphs/png/24-copper/D10.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D11.png	file	1244		copied	components/tzolkin/glyphs/png/24-copper/D11.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D12.png	file	1272		copied	components/tzolkin/glyphs/png/24-copper/D12.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D13.png	file	1193		copied	components/tzolkin/glyphs/png/24-copper/D13.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D14.png	file	1233		copied	components/tzolkin/glyphs/png/24-copper/D14.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D15.png	file	1283		copied	components/tzolkin/glyphs/png/24-copper/D15.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D16.png	file	1232		copied	components/tzolkin/glyphs/png/24-copper/D16.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D17.png	file	1254		copied	components/tzolkin/glyphs/png/24-copper/D17.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D18.png	file	1243		copied	components/tzolkin/glyphs/png/24-copper/D18.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D19.png	file	1245		copied	components/tzolkin/glyphs/png/24-copper/D19.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24-copper/D20.png	file	1251		copied	components/tzolkin/glyphs/png/24-copper/D20.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D01.png	file	1212		copied	components/tzolkin/glyphs/png/24/D01.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D02.png	file	1222		copied	components/tzolkin/glyphs/png/24/D02.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D03.png	file	1217		copied	components/tzolkin/glyphs/png/24/D03.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D04.png	file	1241		copied	components/tzolkin/glyphs/png/24/D04.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D05.png	file	1248		copied	components/tzolkin/glyphs/png/24/D05.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D06.png	file	1184		copied	components/tzolkin/glyphs/png/24/D06.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D07.png	file	1220		copied	components/tzolkin/glyphs/png/24/D07.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D08.png	file	1186		copied	components/tzolkin/glyphs/png/24/D08.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D09.png	file	1224		copied	components/tzolkin/glyphs/png/24/D09.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D10.png	file	1236		copied	components/tzolkin/glyphs/png/24/D10.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D11.png	file	1193		copied	components/tzolkin/glyphs/png/24/D11.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D12.png	file	1251		copied	components/tzolkin/glyphs/png/24/D12.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D13.png	file	1135		copied	components/tzolkin/glyphs/png/24/D13.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D14.png	file	1190		copied	components/tzolkin/glyphs/png/24/D14.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D15.png	file	1255		copied	components/tzolkin/glyphs/png/24/D15.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D16.png	file	1209		copied	components/tzolkin/glyphs/png/24/D16.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D17.png	file	1234		copied	components/tzolkin/glyphs/png/24/D17.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D18.png	file	1234		copied	components/tzolkin/glyphs/png/24/D18.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D19.png	file	1199		copied	components/tzolkin/glyphs/png/24/D19.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/24/D20.png	file	1220		copied	components/tzolkin/glyphs/png/24/D20.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D01.png	file	3434		copied	components/tzolkin/glyphs/png/64-limestone/D01.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D02.png	file	3681		copied	components/tzolkin/glyphs/png/64-limestone/D02.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D03.png	file	3425		copied	components/tzolkin/glyphs/png/64-limestone/D03.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D04.png	file	3698		copied	components/tzolkin/glyphs/png/64-limestone/D04.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D05.png	file	3778		copied	components/tzolkin/glyphs/png/64-limestone/D05.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D06.png	file	3128		copied	components/tzolkin/glyphs/png/64-limestone/D06.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D07.png	file	3381		copied	components/tzolkin/glyphs/png/64-limestone/D07.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D08.png	file	3101		copied	components/tzolkin/glyphs/png/64-limestone/D08.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D09.png	file	3662		copied	components/tzolkin/glyphs/png/64-limestone/D09.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D10.png	file	3696		copied	components/tzolkin/glyphs/png/64-limestone/D10.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D11.png	file	3347		copied	components/tzolkin/glyphs/png/64-limestone/D11.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D12.png	file	3730		copied	components/tzolkin/glyphs/png/64-limestone/D12.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D13.png	file	2968		copied	components/tzolkin/glyphs/png/64-limestone/D13.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D14.png	file	3335		copied	components/tzolkin/glyphs/png/64-limestone/D14.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D15.png	file	3946		copied	components/tzolkin/glyphs/png/64-limestone/D15.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D16.png	file	3346		copied	components/tzolkin/glyphs/png/64-limestone/D16.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D17.png	file	3318		copied	components/tzolkin/glyphs/png/64-limestone/D17.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D18.png	file	3360		copied	components/tzolkin/glyphs/png/64-limestone/D18.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D19.png	file	3541		copied	components/tzolkin/glyphs/png/64-limestone/D19.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64-limestone/D20.png	file	3532		copied	components/tzolkin/glyphs/png/64-limestone/D20.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D01.png	file	3458		copied	components/tzolkin/glyphs/png/64/D01.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D02.png	file	3709		copied	components/tzolkin/glyphs/png/64/D02.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D03.png	file	3465		copied	components/tzolkin/glyphs/png/64/D03.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D04.png	file	3680		copied	components/tzolkin/glyphs/png/64/D04.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D05.png	file	3906		copied	components/tzolkin/glyphs/png/64/D05.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D06.png	file	3170		copied	components/tzolkin/glyphs/png/64/D06.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D07.png	file	3354		copied	components/tzolkin/glyphs/png/64/D07.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D08.png	file	3179		copied	components/tzolkin/glyphs/png/64/D08.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D09.png	file	3744		copied	components/tzolkin/glyphs/png/64/D09.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D10.png	file	3720		copied	components/tzolkin/glyphs/png/64/D10.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D11.png	file	3265		copied	components/tzolkin/glyphs/png/64/D11.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D12.png	file	3771		copied	components/tzolkin/glyphs/png/64/D12.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D13.png	file	2956		copied	components/tzolkin/glyphs/png/64/D13.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D14.png	file	3302		copied	components/tzolkin/glyphs/png/64/D14.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D15.png	file	3970		copied	components/tzolkin/glyphs/png/64/D15.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D16.png	file	3276		copied	components/tzolkin/glyphs/png/64/D16.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D17.png	file	3347		copied	components/tzolkin/glyphs/png/64/D17.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D18.png	file	3399		copied	components/tzolkin/glyphs/png/64/D18.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D19.png	file	3461		copied	components/tzolkin/glyphs/png/64/D19.png
+~/Projects/chaacux/components/tzolkin/glyphs/png/64/D20.png	file	3571		copied	components/tzolkin/glyphs/png/64/D20.png
+~/Projects/chaacux/components/tzolkin/popup.css	file	1001		copied	components/tzolkin/popup.css
+~/Projects/chaacux/components/tzolkin/popup.py	file	6472		copied	components/tzolkin/popup.py
+~/Projects/chaacux/components/tzolkin/test_annotations.py	file	1350		copied	components/tzolkin/test_annotations.py
+~/Projects/chaacux/components/tzolkin/test_tzolkin.py	file	2264		copied	components/tzolkin/test_tzolkin.py
+~/Projects/chaacux/components/tzolkin/test_waybar.py	file	3131		copied	components/tzolkin/test_waybar.py
+~/Projects/chaacux/components/tzolkin/tzolkin.py	file	1656		copied	components/tzolkin/tzolkin.py
+~/Projects/chaacux/components/tzolkin/waybar.py	file	2344		copied	components/tzolkin/waybar.py
+~/Projects/chaacux/config/applications/README.md	file	565		copied	config/applications/README.md
+~/Projects/chaacux/config/applications/antigravity.desktop	file	289		copied	config/applications/antigravity.desktop
+~/Projects/chaacux/config/applications/feather.desktop	file	310		copied	config/applications/feather.desktop
+~/Projects/chaacux/config/fuzzel/README.md	file	638		copied	config/fuzzel/README.md
+~/Projects/chaacux/config/fuzzel/fuzzel.ini	file	362		copied	config/fuzzel/fuzzel.ini
+~/Projects/chaacux/config/ghostty/Xibalba	file	550		copied	config/ghostty/Xibalba
+~/Projects/chaacux/config/gtk/gtk.css	file	2020		copied	config/gtk/gtk.css
+~/Projects/chaacux/config/gtk/settings.ini	file	47		copied	config/gtk/settings.ini
+~/Projects/chaacux/config/hyprland/README.md	file	3122		adapted	config/hyprland/README.md
+~/Projects/chaacux/config/hyprland/hyprland.lua	file	8800		adapted	config/hyprland/hyprland.lua
+~/Projects/chaacux/config/mako/README.md	file	988		copied	config/mako/README.md
+~/Projects/chaacux/config/mako/config	file	570		copied	config/mako/config
+~/Projects/chaacux/config/niri/README.md	file	1167		copied	prototypes/niri-reference/config/niri/README.md
+~/Projects/chaacux/config/niri/column-gutters.kdl	file	267		copied	prototypes/niri-reference/config/niri/column-gutters.kdl
+~/Projects/chaacux/config/niri/columns-preview-base.kdl	file	533		copied	prototypes/niri-reference/config/niri/columns-preview-base.kdl
+~/Projects/chaacux/config/niri/columns-preview.kdl	file	64		copied	prototypes/niri-reference/config/niri/columns-preview.kdl
+~/Projects/chaacux/config/niri/columns-preview.sh	file	1504		copied	prototypes/niri-reference/config/niri/columns-preview.sh
+~/Projects/chaacux/config/niri/realm-overview.kdl	file	197		copied	prototypes/niri-reference/config/niri/realm-overview.kdl
+~/Projects/chaacux/config/niri/realm-pan.kdl	file	417		copied	prototypes/niri-reference/config/niri/realm-pan.kdl
+~/Projects/chaacux/config/niri/session-services.kdl	file	341		copied	prototypes/niri-reference/config/niri/session-services.kdl
+~/Projects/chaacux/config/niri/terminal.kdl	file	77		copied	prototypes/niri-reference/config/niri/terminal.kdl
+~/Projects/chaacux/config/qt/chaacux.conf	file	851		copied	config/qt/chaacux.conf
+~/Projects/chaacux/config/qt/qt6ct.conf	file	114		adapted	config/qt/qt6ct.conf.in
+~/Projects/chaacux/config/sddm/.gitignore	file	28		copied	config/sddm/.gitignore
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/Main.qml	file	20143		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/RealmButton.qml	file	1413		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/RealmField.qml	file	833		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/artwork/celestial/composite.png	file	2455877		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/artwork/terrestrial/composite.png	file	2600641		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/artwork/xibalba/composite.png	file	3143247		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/metadata.desktop	file	264		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/chaacux-three-realms/theme.conf	file	26		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/draft.png	file	456564		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/celestial.png	file	525820		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/compact-280x245.png	file	31509		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/compact-360x600.png	file	94420		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/compact-640x360.png	file	219200		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/sddm-test-mode-celestial.png	file	532802		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/sddm-test-mode-xibalba.png	file	644305		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/sddm-test-mode.png	file	532143		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/terrestrial.png	file	490261		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/three-realms.png	file	195472		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/screenshots/xibalba.png	file	652596		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/sddm-0.21.0-16.fc46.x86_64.rpm	file	634925		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/sddm-nested-celestial.log	file	1733		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/sddm-nested-xibalba.log	file	1731		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/sddm-nested.log	file	5655		generated local output	
+~/Projects/chaacux/config/sddm/.local-build/usr/bin/sddm-greeter-qt6	file	365656		generated local output	
+~/Projects/chaacux/config/sddm/README.md	file	3183		copied	config/sddm/README.md
+~/Projects/chaacux/config/sddm/preview.py	file	4532		copied	config/sddm/preview.py
+~/Projects/chaacux/config/sddm/stage.py	file	1698		copied	config/sddm/stage.py
+~/Projects/chaacux/config/sddm/test_preview.py	file	9457		copied	config/sddm/test_preview.py
+~/Projects/chaacux/config/sddm/theme/Main.qml	file	20143		copied	config/sddm/theme/Main.qml
+~/Projects/chaacux/config/sddm/theme/RealmButton.qml	file	1413		copied	config/sddm/theme/RealmButton.qml
+~/Projects/chaacux/config/sddm/theme/RealmField.qml	file	833		copied	config/sddm/theme/RealmField.qml
+~/Projects/chaacux/config/sddm/theme/metadata.desktop	file	264		copied	config/sddm/theme/metadata.desktop
+~/Projects/chaacux/config/sddm/theme/theme.conf	file	26		copied	config/sddm/theme/theme.conf
+~/Projects/chaacux/config/wallpaper/README.md	file	1381		copied	config/wallpaper/README.md
+~/Projects/chaacux/config/wallpaper/animated_preview.py	file	9182		copied	config/wallpaper/animated_preview.py
+~/Projects/chaacux/config/wallpaper/compartments/README.md	file	1255		copied	config/wallpaper/compartments/README.md
+~/Projects/chaacux/config/wallpaper/compartments/chaacux-ah-puch-jade-4k.png	file	4778174		copied	config/wallpaper/compartments/chaacux-ah-puch-jade-4k.png
+~/Projects/chaacux/config/wallpaper/compartments/chaacux-chacmool-ember-4k.png	file	3832679		copied	config/wallpaper/compartments/chaacux-chacmool-ember-4k.png
+~/Projects/chaacux/config/wallpaper/compartments/chaacux-kawiil-maya-blue-4k.png	file	5090249		copied	config/wallpaper/compartments/chaacux-kawiil-maya-blue-4k.png
+~/Projects/chaacux/config/wallpaper/compartments/chaacux-kinich-ahau-crimson-4k.png	file	5314389		copied	config/wallpaper/compartments/chaacux-kinich-ahau-crimson-4k.png
+~/Projects/chaacux/config/wallpaper/earth-realm.md	file	1777		copied	config/wallpaper/earth-realm.md
+~/Projects/chaacux/config/wallpaper/earth_realm.py	file	3178		copied	config/wallpaper/earth_realm.py
+~/Projects/chaacux/config/wallpaper/live_realms.py	file	3666		copied	config/wallpaper/live_realms.py
+~/Projects/chaacux/config/wallpaper/parra-reduced-motion.toml	file	294		copied	config/wallpaper/parra-reduced-motion.toml
+~/Projects/chaacux/config/wallpaper/preview-realms.kdl	file	773		copied	config/wallpaper/preview-realms.kdl
+~/Projects/chaacux/config/wallpaper/preview_realms.py	file	14100		copied	config/wallpaper/preview_realms.py
+~/Projects/chaacux/config/wallpaper/render.sh	file	1385		copied	config/wallpaper/render.sh
+~/Projects/chaacux/config/wallpaper/test_three_realms.py	file	19985		copied	config/wallpaper/test_three_realms.py
+~/Projects/chaacux/config/wallpaper/three-realms.md	file	8877		copied	config/wallpaper/three-realms.md
+~/Projects/chaacux/config/wallpaper/three_realms.py	file	14488		copied	config/wallpaper/three_realms.py
+~/Projects/chaacux/config/wallpaper/three_realms.toml	file	735		copied	config/wallpaper/three_realms.toml
+~/Projects/chaacux/config/waybar/README.md	file	5402		copied	config/waybar/README.md
+~/Projects/chaacux/config/waybar/config.json	file	3221		copied	config/waybar/config.json
+~/Projects/chaacux/config/waybar/hyprland.json	file	489		adapted	config/waybar/hyprland.json
+~/Projects/chaacux/config/waybar/palette.css	file	341		copied	config/waybar/palette.css
+~/Projects/chaacux/config/waybar/strip-shadow-left.svg	file	521		copied	config/waybar/strip-shadow-left.svg
+~/Projects/chaacux/config/waybar/strip-shadow-right.svg	file	531		copied	config/waybar/strip-shadow-right.svg
+~/Projects/chaacux/config/waybar/style.css	file	7555		copied	config/waybar/style.css
+~/Projects/chaacux/docs/branding.md	file	2531		copied	docs/branding.md
+~/Projects/chaacux/docs/ideas.md	file	4674		copied	docs/ideas.md
+~/Projects/chaacux/docs/nvidia-diagnosis.md	file	6279		copied	docs/nvidia-diagnosis.md
+~/Projects/chaacux/docs/plans/council.md	file	10229		original only	
+~/Projects/chaacux/docs/plans/waybar-tzolkin-preview.md	file	3051		copied	docs/plans/waybar-tzolkin-preview.md
+~/Projects/chaacux/docs/system-audit.md	file	4087		copied	docs/system-audit.md
+~/Projects/chaacux/docs/void-linux.md	file	3839		copied	docs/void-linux.md
+~/Projects/chaacux/niri-config.candidate.kdl	file	27120		copied	prototypes/niri-reference/config.kdl
+~/Projects/chaacux/scripts/niri-bg-daemon.sh	file	1285		copied	scripts/niri-bg-daemon.sh
+~/Projects/chaacux/themes/palette.toml	file	206		copied	themes/palette.toml
+~/Projects/chaacux/vm/nixos/.gitignore	file	9		copied	vm/nixos/.gitignore
+~/Projects/chaacux/vm/nixos/.local/boot.log	file	128339		generated local output	
+~/Projects/chaacux/vm/nixos/.local/guest.qcow2	file	7877230592		generated local output	
+~/Projects/chaacux/vm/nixos/.local/install.log	file	378441		generated local output	
+~/Projects/chaacux/vm/nixos/.local/niri-preview.png	file	25174		generated local output	
+~/Projects/chaacux/vm/nixos/.local/nixos-26.05-minimal.iso	file	1759887360		generated local output	
+~/Projects/chaacux/vm/nixos/.local/verify-qmp.sock	file	0		generated local output	
+~/Projects/chaacux/vm/nixos/.local/verify-result.txt	file	33		generated local output	
+~/Projects/chaacux/vm/nixos/.local/verify-screen.ppm	file	3072016		generated local output	
+~/Projects/chaacux/vm/nixos/.local/verify-serial.sock	file	0		generated local output	
+~/Projects/chaacux/vm/nixos/README.md	file	2074		copied	vm/nixos/README.md
+~/Projects/chaacux/vm/nixos/desktop.nix	file	2906		copied	vm/nixos/desktop.nix
+~/Projects/chaacux/vm/nixos/install.sh	file	1751		copied	vm/nixos/install.sh
+~/Projects/chaacux/vm/nixos/run.sh	file	2345		copied	vm/nixos/run.sh
+~/Projects/chaacux/vm/void/.gitignore	file	9		copied	vm/void/.gitignore
+~/Projects/chaacux/vm/void/.local/guest-console.log	file	54932		generated local output	
+~/Projects/chaacux/vm/void/.local/guest.qcow2	file	5272502272		generated local output	
+~/Projects/chaacux/vm/void/.local/install-console.log	file	188		generated local output	
+~/Projects/chaacux/vm/void/.local/iso/sha256sum.sig	file	334		generated local output	
+~/Projects/chaacux/vm/void/.local/iso/sha256sum.txt	file	3995		generated local output	
+~/Projects/chaacux/vm/void/.local/iso/void-live-x86_64-20250202-base.iso	file	1078804480		generated local output	
+~/Projects/chaacux/vm/void/.local/iso/void-release-20250202.pub	file	113		generated local output	
+~/Projects/chaacux/vm/void/.local/repair-console.log	file	55		generated local output	
+~/Projects/chaacux/vm/void/README.md	file	3052		copied	vm/void/README.md
+~/Projects/chaacux/vm/void/greetd.toml	file	201		copied	vm/void/greetd.toml
+~/Projects/chaacux/vm/void/install.sh	file	5802		copied	vm/void/install.sh
+~/Projects/chaacux/vm/void/run.sh	file	1769		copied	vm/void/run.sh
+~/Projects/chaacux/vm/void/session.kdl	file	179		copied	vm/void/session.kdl
+~/Projects/chaacux0.0.2-main/.gitignore	file	19		historical prototype	prototypes/hyprland-v0.0.2/.gitignore
+~/Projects/chaacux0.0.2-main/README.md	file	4473		historical prototype	prototypes/hyprland-v0.0.2/README.md
+~/Projects/chaacux0.0.2-main/binds.lua	file	1537		historical prototype	prototypes/hyprland-v0.0.2/binds.lua
+~/Projects/chaacux0.0.2-main/council/README.md	file	2233		historical prototype	prototypes/hyprland-v0.0.2/council/README.md
+~/Projects/chaacux0.0.2-main/council/council.py	file	14630		historical prototype	prototypes/hyprland-v0.0.2/council/council.py
+~/Projects/chaacux0.0.2-main/council/council.toml	file	2359		historical prototype	prototypes/hyprland-v0.0.2/council/council.toml
+~/Projects/chaacux0.0.2-main/council/test_council.py	file	6083		historical prototype	prototypes/hyprland-v0.0.2/council/test_council.py
+~/Projects/chaacux0.0.2-main/council/widget.py	file	7178		historical prototype	prototypes/hyprland-v0.0.2/council/widget.py
+~/Projects/chaacux0.0.2-main/headers.lua	file	4776		historical prototype	prototypes/hyprland-v0.0.2/headers.lua
+~/Projects/chaacux0.0.2-main/hyprland.lua	file	2034		historical prototype	prototypes/hyprland-v0.0.2/hyprland.lua
+~/Projects/chaacux0.0.2-main/palette.lua	file	478		historical prototype	prototypes/hyprland-v0.0.2/palette.lua
+~/Projects/chaacux0.0.2-main/platform/detect.sh	file	578		historical prototype	prototypes/hyprland-v0.0.2/platform/detect.sh
+~/Projects/chaacux0.0.2-main/platform/fedora.env	file	327		historical prototype	prototypes/hyprland-v0.0.2/platform/fedora.env
+~/Projects/chaacux0.0.2-main/platform/void.env	file	293		historical prototype	prototypes/hyprland-v0.0.2/platform/void.env
+~/Projects/chaacux0.0.2-main/run-nested.sh	file	948		historical prototype	prototypes/hyprland-v0.0.2/run-nested.sh
+~/Projects/chaacux0.0.2-main/shell/medallion-chaac.jpg	file	406215		historical prototype	prototypes/hyprland-v0.0.2/shell/medallion-chaac.jpg
+~/Projects/chaacux0.0.2-main/shell/shell.py	file	10862		historical prototype	prototypes/hyprland-v0.0.2/shell/shell.py
+~/Projects/chaacux0.0.2-main/shell/state.py	file	4590		historical prototype	prototypes/hyprland-v0.0.2/shell/state.py
+~/Projects/chaacux0.0.2-main/shell/test_state.py	file	1943		historical prototype	prototypes/hyprland-v0.0.2/shell/test_state.py
+~/Projects/chaacux0.0.2-main/wallpapers/01-software-serpent.jpg	file	1833564		historical prototype	prototypes/hyprland-v0.0.2/wallpapers/01-software-serpent.jpg
+~/Projects/chaacux0.0.2-main/wallpapers/02-llms-jade-skull.jpg	file	1838251		historical prototype	prototypes/hyprland-v0.0.2/wallpapers/02-llms-jade-skull.jpg
+~/Projects/chaacux0.0.2-main/wallpapers/03-research-flint.jpg	file	1715091		historical prototype	prototypes/hyprland-v0.0.2/wallpapers/03-research-flint.jpg
+~/Projects/chaacux0.0.2-main/wallpapers/chaacux-ah-puch-jade-4k.png	file	4778174		deduplicated relative link	prototypes/hyprland-v0.0.2/wallpapers/chaacux-ah-puch-jade-4k.png
+~/Projects/chaacux0.0.2-main/wallpapers/chaacux-chacmool-ember-4k.png	file	3832679		deduplicated relative link	prototypes/hyprland-v0.0.2/wallpapers/chaacux-chacmool-ember-4k.png
+~/Projects/chaacux0.0.2-main/wallpapers/chaacux-ixchel-amethyst-4k.png	file	5351540		historical prototype	prototypes/hyprland-v0.0.2/wallpapers/chaacux-ixchel-amethyst-4k.png
+~/Projects/chaacux0.0.2-main/wallpapers/chaacux-kawiil-maya-blue-4k.png	file	5090249		deduplicated relative link	prototypes/hyprland-v0.0.2/wallpapers/chaacux-kawiil-maya-blue-4k.png
+~/Projects/chaacux0.0.2-main/wallpapers/chaacux-kinich-ahau-crimson-4k.png	file	5314389		deduplicated relative link	prototypes/hyprland-v0.0.2/wallpapers/chaacux-kinich-ahau-crimson-4k.png
+~/Projects/chaacux0.0.2-main/workspaces.lua	file	1333		historical prototype	prototypes/hyprland-v0.0.2/workspaces.lua
+~/Projects/loginsplash/KawiilWM.webp	file	353748		selected branding	assets/brand/KawiilWM.webp
+~/Projects/loginsplash/chaaacmook.webp	file	112674		reference only	
+~/Projects/loginsplash/chaacmool.jpg	file	1535465		reference only	
+~/Projects/loginsplash/watermarked_img_12071121226042147299.jpg	file	112549		reference only	
+~/khipu/ChaacUX/ChaacUX — From Deity to Glyph.md	file	6800		design reference	docs/design/ChaacUX — From Deity to Glyph.md
+~/khipu/ChaacUX/ChaacUX — Pantheon Pilot.md	file	1157		design reference	docs/design/ChaacUX — Pantheon Pilot.md
+~/khipu/ChaacUX/ChaacUX — Sources and Interpretation.md	file	1165		design reference	docs/design/ChaacUX — Sources and Interpretation.md

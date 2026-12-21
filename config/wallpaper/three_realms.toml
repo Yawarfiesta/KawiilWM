@@ -1,0 +1,24 @@
+# Default ChaacUX Three Realms workspace wallpaper mapping.
+# Paths expand ~ and environment variables; relative realm image paths resolve under pack_dir.
+# Original artwork stays local and is never committed to this repository.
+
+[general]
+pack_dir = "~/Downloads/ChaacUX-Three-Realms"
+framing = "fit"               # "fit" (1920x1080 obsidian canvas) or "native" (pass source directly to Parra)
+canvas_width = 1920
+canvas_height = 1080
+canvas_color = "#111619"      # ChaacUX obsidian from themes/palette.toml
+
+[workspaces]
+1 = "celestial"
+2 = "terrestrial"
+3 = "xibalba"
+
+[realms.celestial]
+image = "celestial/composite.png"
+
+[realms.terrestrial]
+image = "terrestrial/composite.png"
+
+[realms.xibalba]
+image = "xibalba/composite.png"

@@ -1,0 +1,59 @@
+@import url("../../config/waybar/palette.css");
+
+#tzolkin-popup,
+#tzolkin-panel {
+  background-color: @obsidian;
+  color: @limestone;
+}
+
+#tzolkin-panel {
+  border: 1px solid @copper;
+  border-top-color: mix(@copper, @limestone, 0.40);
+  padding: 22px 28px 18px;
+}
+
+#tzolkin-glyph {
+  color: @copper;
+}
+
+#tzolkin-heading {
+  color: @limestone;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+#tzolkin-notes {
+  border-top: 1px solid @bronze;
+  border-bottom: 1px solid @bronze;
+  padding: 6px 0 8px;
+}
+
+#tzolkin-notes button.link {
+  border: 1px solid transparent;
+  background-color: transparent;
+  padding: 0;
+  min-height: 0;
+}
+
+#tzolkin-note-heading {
+  color: @copper;
+  font-weight: bold;
+}
+
+#tzolkin-panel button {
+  color: @limestone;
+  background-color: @slate;
+  background-image: none;
+  border: 1px solid @bronze;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#tzolkin-panel button.link,
+#tzolkin-panel button.link label {
+  color: @jade;
+}
+
+#tzolkin-panel button:focus {
+  border-color: @jade;
+}

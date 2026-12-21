@@ -1,0 +1,28 @@
+# ChaacUX notifications for mako.
+# Colors mirror themes/palette.toml (obsidian, limestone, jade, copper).
+# Launched from the Hyprland startup config with `mako -c <this file>`.
+
+font=sans-serif 11
+anchor=top-right
+layer=overlay
+outer-margin=8
+margin=6
+padding=12,14
+width=380
+max-visible=4
+default-timeout=7000
+
+background-color=#111619EE
+text-color=#E5DDC9FF
+border-color=#4FAE91FF
+border-size=2
+border-radius=6
+progress-color=over #243238FF
+
+[urgency=low]
+border-color=#624922FF
+default-timeout=4000
+
+[urgency=critical]
+border-color=#C48B59FF
+default-timeout=0

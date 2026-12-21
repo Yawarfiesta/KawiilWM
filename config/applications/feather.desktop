@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Feather Wallet
+GenericName=Monero Wallet
+Comment=A free Monero desktop wallet
+Exec="/home/zzz/feather/feather-2.9.1.AppImage" %U
+Icon=/home/zzz/feather/feather.png
+Terminal=false
+StartupNotify=false
+StartupWMClass=feather
+Categories=Network;
+Keywords=crypto;currency;XMR;

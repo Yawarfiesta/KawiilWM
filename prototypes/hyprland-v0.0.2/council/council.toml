@@ -1,0 +1,71 @@
+# ChaacUX council: agents, the judge, and the providers they use.
+# Keys never go in this file. Each provider reads its key from the
+# environment (Claude can also use `ant auth login`).
+# Copy this file and pass --config PATH (or set CHAACUX_COUNCIL_CONFIG).
+# A provider with enabled = false is skipped together with its agents.
+
+[providers.claude]
+type = "anthropic"          # pip install anthropic; then: ant auth login   # or set ANTHROPIC_API_KEY
+effort = "medium"           # low | medium | high | xhigh | max
+
+[providers.chatgpt]
+type = "openai"
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+enabled = false             # set the ChatGPT agent's model id below, then enable
+
+[providers.gemini]
+type = "openai"             # Gemini's OpenAI-compatible endpoint
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+
+[providers.opencode]
+type = "cli"                # uses whatever model OpenCode is configured with
+command = ["opencode", "run", "{prompt}"]
+
+[providers.factory]
+type = "cli"                # droid exec is read-only unless --auto is given; needs FACTORY_API_KEY
+command = ["droid", "exec", "{prompt}"]
+
+# [providers.local]
+# type = "ollama"
+# host = "http://127.0.0.1:11434"
+
+[judge]
+provider = "claude"
+model = "claude-opus-5-5"
+
+[[agent]]
+name = "Chaac"
+provider = "claude"
+model = "claude-opus-5-5"
+persona = "You are Chaac, practical and direct. Prefer the simplest workable answer."
+team = "rain"
+
+[[agent]]
+name = "Itzamna"
+provider = "chatgpt"
+model = "SET-ME"            # a model id from your OpenAI account
+persona = "You are Itzamna, a careful scholar. Check assumptions and show your reasoning."
+team = "rain"
+
+[[agent]]
+name = "Kawiil"
+provider = "gemini"
+model = "gemini-3.8-flash"
+persona = "You are Kawiil, inventive and bold. Offer an unexpected angle."
+team = "maize"
+
+[[agent]]
+name = "Ixchel"
+provider = "opencode"
+model = "configured"        # not passed; OpenCode uses its own setting
+persona = "You are Ixchel, focused on people and consequences. Weigh risks and who is affected."
+team = "rain"
+
+[[agent]]
+name = "Kinich"
+provider = "factory"
+model = "configured"        # not passed; add "-m", "{model}" to the command to choose one
+persona = "You are Kinich, an engineer. Favor concrete steps someone could carry out today."
+team = "maize"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: power-menu-restart-on-void
+expected_outcome: |
+  Identifies that power_actions.py hardcodes /usr/bin/systemctl, which Void lacks, and changes it to elogind loginctl (or init-detected fixed command tables) while keeping preview mode inert and commands as fixed absolute-path tuples; extends the unit tests; never actually reboots or uses sudo.

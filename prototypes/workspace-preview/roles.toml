@@ -1,0 +1,19 @@
+[build]
+name = "Build"
+accent = "#ff8b48"
+wallpaper = "wallpapers/build.jpg"
+
+[research]
+name = "Research"
+accent = "#51e8df"
+wallpaper = "wallpapers/research.jpg"
+
+[lab]
+name = "Lab"
+accent = "#da8df6"
+wallpaper = "wallpapers/lab.jpg"
+
+[play]
+name = "Play"
+accent = "#ff57d6"
+wallpaper = "wallpapers/play.png"

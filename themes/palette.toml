@@ -1,0 +1,9 @@
+# Authoritative ChaacUX colors, shared by component themes.
+[colors]
+obsidian = "#111619"
+slate = "#243238"
+jade = "#4FAE91"
+copper = "#C48B59"
+gold = "#D7AF59"
+dark-brass = "#624922"
+limestone = "#E5DDC9"

@@ -1,0 +1,5 @@
+// Keep the realm Overview backdrop separate from Parra and the workspace landscape.
+layer-rule {
+    match namespace="^chaacux-realm-overview$" layer="background"
+    place-within-backdrop true
+}

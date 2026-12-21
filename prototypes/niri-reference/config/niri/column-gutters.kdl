@@ -1,0 +1,12 @@
+// Candidate only. Preview before merging these settings into the live layout.
+layout {
+    gaps 56
+    focus-ring { off; }
+    border {
+        on
+        width 3
+        active-color "#4FAE91"
+        inactive-color "#C48B59"
+        urgent-color "#9B0000"
+    }
+}

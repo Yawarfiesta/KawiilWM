@@ -1,0 +1,9 @@
+
+# Local builds, VM images, and prototype artwork
+__pycache__/
+*.py[cod]
+.local/
+.local-build/
+/prototypes/login-preview/chaacux-realms/art/
+/prototypes/workspace-preview/wallpapers/
+/docs/design/assets/

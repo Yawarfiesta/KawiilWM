@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6">
+  <!-- Bottom-left corner of the 33 px strip, cropped to its cast shadow. -->
+  <defs>
+    <rect id="strip" y="-29" width="20" height="33" rx="4"/>
+    <mask id="outside" maskUnits="userSpaceOnUse" x="0" y="0" width="6" height="6">
+      <rect width="6" height="6" fill="white"/>
+      <use href="#strip" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#outside)">
+    <use href="#strip" x="1.414" y="1.414" fill="black"/>
+  </g>
+</svg>

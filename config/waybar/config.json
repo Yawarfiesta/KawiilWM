@@ -1,0 +1,92 @@
+{
+  "name": "chaacux",
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "height": 52,
+  "fixed-center": true,
+  "reload_style_on_change": true,
+  "modules-right": [
+    "idle_inhibitor", "pulseaudio", "network", "tray",
+    "custom/bluetooth", "custom/noise", "custom/diagnostics", "clock", "custom/tzolkin"
+  ],
+  "custom/power-menu": {
+    "format": "⏻",
+    "tooltip-format": "Power menu",
+    "exec": "exec /usr/bin/env CHAACUX_POWER_ACTIONS=live /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/power_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/power_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "Awake",
+      "deactivated": "Idle OK"
+    }
+  },
+  "pulseaudio": {
+    "format": "Vol {volume}% · {format_source}",
+    "format-muted": "Vol muted · {format_source}",
+    "format-bluetooth": "BT {volume}% · {format_source}",
+    "format-bluetooth-muted": "BT muted · {format_source}",
+    "format-source": "Mic {volume}%",
+    "format-source-muted": "Mic muted",
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "Wi-Fi {signalStrength}%",
+    "format-ethernet": "Ethernet",
+    "format-linked": "No IP",
+    "format-disconnected": "Offline",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format": "{ifname} via {gwaddr}"
+  },
+  "custom/bluetooth": {
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/bluetooth_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/noise": {
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/noise_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/noise_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/diagnostics": {
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=hyprland /usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/diagnostics/panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/tzolkin": {
+    "exec": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/tzolkin/waybar.py\" --limestone",
+    "interval": 30,
+    "hide-empty-text": true,
+    "return-type": "json",
+    "icon": true,
+    "swap-icon-label": true,
+    "icon-size": 32,
+    "icon-spacing": 3,
+    "max-length": 14,
+    "on-click": "/usr/bin/python3 -B \"${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/components/tzolkin/popup.py\"",
+    "exec-on-event": false
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%Y-%m-%d}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6
+  }
+}

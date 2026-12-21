@@ -1,0 +1,3 @@
+// Void has no PipeWire user units; the session starts it. PipeWire then
+// launches WirePlumber and pipewire-pulse via /etc/pipewire/pipewire.conf.d.
+spawn-at-startup "pipewire"

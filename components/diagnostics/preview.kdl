@@ -1,0 +1,7 @@
+hotkey-overlay {
+    skip-at-startup
+}
+
+binds {
+    Alt+Shift+Q { quit skip-confirmation=true; }
+}

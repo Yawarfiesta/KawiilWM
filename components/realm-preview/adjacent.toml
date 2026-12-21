@@ -1,0 +1,6 @@
+[compositor]
+vertical = "none"
+horizontal = "none"
+
+[zoom]
+crop-ratio = 1.0

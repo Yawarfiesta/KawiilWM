@@ -1,0 +1,282 @@
+@import url("palette.css");
+
+window#waybar {
+  background-color: transparent;
+  /* The lower outside corners sit on the bar's 10 px insets. Paint the
+     spill on the bar window so the island boxes don't clip it. */
+  background-image:
+    radial-gradient(circle 8px at center, alpha(@island-dominant, .52), alpha(@island-accent, .16) 50%, transparent),
+    radial-gradient(circle 8px at center, alpha(@island-dominant, .52), alpha(@island-accent, .16) 50%, transparent);
+  background-repeat: no-repeat;
+  background-size: 16px 16px, 16px 16px;
+  background-position: left 33px, right 33px;
+  color: @limestone;
+  font-family: sans-serif;
+  font-size: 13px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background-color: @obsidian;
+  border: 1px solid @bronze;
+  margin: 7px 10px 4px;
+}
+
+.modules-center {
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+window#waybar.chaacux-creative .modules-center {
+  background: none;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+
+.modules-center,
+#custom-power-menu,
+#custom-tzolkin image {
+  box-shadow: 1.414px 1.414px 0 #000;
+}
+
+/* Paint the 33 px strip inside the taller clickable box. The transparent
+   borders and margins keep the medallion insets and dropdown offsets aligned. */
+.modules-left,
+.modules-right {
+  background-color: transparent;
+  border-width: 0 3px 0 1px;
+  border-color: transparent;
+  margin-right: 8px;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: calc(100% - 2px) 1px, 1px 32px,
+    calc(100% - 3px) 32px, calc(100% - 3px) 32px, calc(100% - 3px) 32px;
+}
+
+/* The warm washes fan inward from the two outer corners. Fade the top line
+   and dark backing toward the center and leave the bottom edge unframed. */
+.modules-left {
+  background-position: 0 0, 0 1px, 1px 1px, 1px 1px, 1px 1px;
+  background-image:
+    linear-gradient(to right, @island-accent, @island-edge 60%, transparent),
+    linear-gradient(to bottom, @island-accent, @island-edge 55%, transparent),
+    radial-gradient(ellipse farthest-side at left top, alpha(@island-accent, .56), alpha(@island-dominant, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at left bottom, alpha(@island-dominant, .50), alpha(@island-shade, .26) 35%, transparent 76%),
+    linear-gradient(to right, alpha(@obsidian, .96) calc(100% - 12px), transparent);
+}
+
+.modules-right {
+  background-position: 0 0, calc(100% - 2px) 1px, 0 1px, 0 1px, 0 1px;
+  background-image:
+    linear-gradient(to left, @island-accent, @island-edge 60%, transparent),
+    linear-gradient(to bottom, @island-accent, @island-edge 55%, transparent),
+    radial-gradient(ellipse farthest-side at right top, alpha(@island-accent, .56), alpha(@island-dominant, .26) 35%, transparent 80%),
+    radial-gradient(ellipse farthest-side at right bottom, alpha(@island-dominant, .50), alpha(@island-shade, .26) 35%, transparent 76%),
+    linear-gradient(to left, alpha(@obsidian, .96) calc(100% - 12px), transparent);
+}
+
+#custom-power-menu {
+  background-color: @obsidian;
+  background-image:
+    linear-gradient(@bronze, @bronze),
+    linear-gradient(@bronze, @bronze),
+    linear-gradient(@bronze, @bronze),
+    linear-gradient(@bronze, @bronze),
+    linear-gradient(to right, alpha(@copper, 0.42), transparent);
+  background-repeat: no-repeat;
+  background-size: 4px 1px, 2px 1px, 4px 1px, 2px 1px, 100% 100%;
+  background-position: 3px 18px, 4px 17px, calc(100% - 3px) 18px, calc(100% - 4px) 17px, center;
+  border: 2px solid @copper;
+  border-radius: 50%;
+  color: @limestone;
+  font-size: 20px;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0 9px 1px 10px;
+}
+
+#custom-power-menu:hover,
+#custom-power-menu:focus,
+#custom-power-menu.open {
+  background-color: @slate;
+  border-color: mix(@copper, @limestone, 0.45);
+}
+
+#window {
+  padding: 0 14px;
+}
+
+#workspaces {
+  margin: 1px 0 9px;
+}
+
+#workspaces button {
+  background: none;
+  border: 0;
+  border-right: 1px solid @slate;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: @limestone;
+  min-width: 24px;
+  padding: 0 4px;
+  text-shadow: none;
+}
+
+#workspaces button:last-child {
+  border-right: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+#workspaces button:hover,
+#workspaces button:focus {
+  background-color: @slate;
+}
+
+#workspaces button.active,
+window#waybar.chaacux-creative #workspaces button.visible {
+  border-bottom-color: @jade;
+  color: @jade;
+}
+
+#workspaces button.focused {
+  background-color: @slate;
+  font-weight: bold;
+}
+
+#workspaces button.urgent {
+  border-bottom-color: @copper;
+  color: @copper;
+}
+
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#tray {
+  padding: 0 8px;
+}
+
+/* Keep the status tabs and the calendar/clock slots stable as labels update.
+   The 128 px calendar and 78 px clock retain the panel centers in dropdown.py. */
+#custom-diagnostics,
+#custom-noise,
+#custom-bluetooth {
+  min-width: 98px;
+  min-height: 30px;
+  padding: 0;
+  background-color: @obsidian;
+  border-color: @bronze;
+  border-style: solid;
+  border-width: 0 1px;
+  color: @limestone;
+  font-weight: bold;
+}
+
+#custom-diagnostics:hover,
+#custom-noise:hover,
+#custom-bluetooth:hover {
+  color: @jade;
+}
+
+#custom-diagnostics.open,
+#custom-noise.open,
+#custom-bluetooth.open {
+  background-color: @slate;
+  border-color: @copper;
+  color: @limestone;
+}
+
+#custom-tzolkin {
+  min-width: 127px;
+  padding-left: 1px;
+  background-image: linear-gradient(@bronze, @bronze);
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-size: 1px 33px;
+  color: mix(@jade, @limestone, 0.40);
+}
+
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#tray,
+#custom-diagnostics,
+#custom-noise,
+#custom-bluetooth,
+#custom-tzolkin label,
+#clock {
+  margin: 1px 0 9px;
+}
+
+#custom-tzolkin label {
+  min-width: 70px;
+  padding: 0 2px;
+}
+
+#custom-tzolkin image {
+  background-color: @obsidian;
+  background-image: linear-gradient(to left, mix(@obsidian, @copper, 0.42), @obsidian);
+  border: 2px solid @copper;
+  border-radius: 50%;
+  padding: 2px;
+  margin-right: 10px;
+}
+
+#custom-tzolkin:hover image,
+#custom-tzolkin:focus image {
+  background-color: @slate;
+  background-image: linear-gradient(to left, mix(@slate, @copper, 0.42), @slate);
+  border-color: mix(@copper, @limestone, 0.45);
+}
+
+#custom-tzolkin.glyph-unavailable image {
+  opacity: 0;
+}
+
+#clock,
+#tray {
+  border-left: 1px solid @slate;
+}
+
+#clock {
+  min-width: 77px;
+  font-weight: bold;
+}
+
+/* GTK renders tray menus in a separate popup window. */
+menu {
+  background-color: @obsidian;
+  color: @limestone;
+  border: 1px solid @copper;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+menu menuitem {
+  color: @limestone;
+  border-radius: 3px;
+  padding: 5px 10px;
+}
+
+menu menuitem:hover,
+menu menuitem:selected {
+  background-color: @slate;
+  color: @limestone;
+}
+
+menu menuitem:disabled {
+  color: mix(@limestone, @obsidian, 0.32);
+}
+
+menu separator {
+  background-color: @bronze;
+  min-height: 1px;
+  margin: 3px 5px;
+}
+
+#idle_inhibitor.activated,
+#network.disconnected {
+  color: @copper;
+}

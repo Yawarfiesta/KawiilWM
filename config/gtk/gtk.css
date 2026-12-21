@@ -1,0 +1,54 @@
+/* ChaacUX dark colours for GTK 4 (libadwaita) and GTK 3.
+ *
+ * Values come from themes/palette.toml: obsidian and slate surfaces,
+ * limestone text, jade accent, gold warnings. Error/destructive colours keep
+ * Adwaita's red so danger stays recognisable.
+ *
+ * Installed as symlinks:
+ *   ~/.config/gtk-4.0/gtk.css -> config/gtk/gtk.css
+ *   ~/.config/gtk-3.0/gtk.css -> config/gtk/gtk.css
+ * Remove the symlinks to return to stock Adwaita.
+ */
+
+/* Accent: jade */
+@define-color accent_color #4FAE91;
+@define-color accent_bg_color #4FAE91;
+@define-color accent_fg_color #111619;
+
+/* Status */
+@define-color success_color #4FAE91;
+@define-color success_bg_color #4FAE91;
+@define-color success_fg_color #111619;
+@define-color warning_color #D7AF59;
+@define-color warning_bg_color #D7AF59;
+@define-color warning_fg_color #111619;
+
+/* Surfaces: obsidian windows, slate raised areas, limestone text */
+@define-color window_bg_color #111619;
+@define-color window_fg_color #E5DDC9;
+@define-color view_bg_color #111619;
+@define-color view_fg_color #E5DDC9;
+@define-color headerbar_bg_color #243238;
+@define-color headerbar_fg_color #E5DDC9;
+@define-color headerbar_backdrop_color @window_bg_color;
+@define-color sidebar_bg_color #243238;
+@define-color sidebar_fg_color #E5DDC9;
+@define-color sidebar_backdrop_color @sidebar_bg_color;
+@define-color secondary_sidebar_bg_color #111619;
+@define-color secondary_sidebar_fg_color #E5DDC9;
+@define-color card_bg_color #243238;
+@define-color card_fg_color #E5DDC9;
+@define-color popover_bg_color #243238;
+@define-color popover_fg_color #E5DDC9;
+@define-color dialog_bg_color #111619;
+@define-color dialog_fg_color #E5DDC9;
+@define-color overview_bg_color #243238;
+@define-color overview_fg_color #E5DDC9;
+
+/* GTK 3 (Adwaita) names */
+@define-color theme_bg_color #111619;
+@define-color theme_fg_color #E5DDC9;
+@define-color theme_base_color #111619;
+@define-color theme_text_color #E5DDC9;
+@define-color theme_selected_bg_color #4FAE91;
+@define-color theme_selected_fg_color #111619;

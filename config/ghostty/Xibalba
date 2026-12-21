@@ -1,0 +1,24 @@
+# ChaacUX palette source: themes/palette.toml
+background = #111619
+foreground = #E5DDC9
+selection-background = #243238
+selection-foreground = #E5DDC9
+
+# ANSI black is a muted gray so it remains visible as text on Obsidian.
+palette = 0=#748185
+palette = 1=#D7807C
+palette = 2=#4FAE91
+palette = 3=#C48B59
+palette = 4=#81A7CC
+palette = 5=#BB94BC
+palette = 6=#67B7C1
+palette = 7=#C9C2B1
+
+palette = 8=#929E9F
+palette = 9=#F1A19A
+palette = 10=#83D0AE
+palette = 11=#E7BC77
+palette = 12=#A5C5EA
+palette = 13=#D8B4D8
+palette = 14=#94D5DA
+palette = 15=#E5DDC9

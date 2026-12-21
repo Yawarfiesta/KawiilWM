@@ -1,0 +1,18 @@
+{
+  "include": ["${KAWIILWM_ROOT:-$HOME/Projects/KawiilWM}/config/waybar/config.json"],
+  "name": "chaacux-creative",
+  "fixed-center": false,
+  "margin-top": 14,
+  "margin-left": 32,
+  "margin-right": 32,
+  "modules-left": ["custom/power-menu", "hyprland/workspaces"],
+  "modules-center": [],
+  "modules-right": ["custom/bluetooth", "custom/noise", "custom/diagnostics", "clock", "custom/tzolkin"],
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "sort-by": "id",
+    "all-outputs": false,
+    "disable-scroll": true,
+    "tooltips": { "default": "{name}" }
+  }
+}

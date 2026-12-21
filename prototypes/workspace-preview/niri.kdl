@@ -1,0 +1,17 @@
+hotkey-overlay { skip-at-startup; }
+prefer-no-csd
+animations { off; }
+
+workspace "build"
+workspace "research"
+workspace "lab"
+workspace "play"
+
+binds {
+    Alt+1 { focus-workspace "build"; }
+    Alt+2 { focus-workspace "research"; }
+    Alt+3 { focus-workspace "lab"; }
+    Alt+4 { focus-workspace "play"; }
+    Alt+O { toggle-overview; }
+    Alt+Shift+Q { quit skip-confirmation=true; }
+}

@@ -1,0 +1,25 @@
+Direct executable	RPM owner and version
+/usr/bin/Hyprland	hyprland 0.57.2-7.fc46
+/usr/bin/hyprctl	hyprland 0.57.2-7.fc46
+/usr/bin/start-hyprland	hyprland 0.57.2-7.fc46
+/usr/bin/waybar	waybar 0.16.0-2.fc46
+/usr/bin/mako	mako 1.11.0-2.fc45
+/usr/bin/awww	awww 0.12.1-0.1.fc45
+/usr/bin/awww-daemon	awww 0.12.1-0.1.fc45
+/usr/libexec/kf6/polkit-kde-authentication-agent-1	polkit-kde 6.8.4-1.fc46
+/usr/bin/python3	python3 3.15.3-1.fc46
+/usr/bin/fuzzel	fuzzel 1.15.0-1.fc46
+/usr/bin/ghostty	ghostty 1.4.0-3.fc46
+/usr/bin/swaylock	swaylock 1.8.6-1.fc46
+/usr/bin/grim	grim 1.5.0-4.fc45
+/usr/bin/wl-copy	wl-clipboard 2.3.0-2.fc45
+/usr/bin/wpctl	wireplumber 0.5.19-1.fc46
+/usr/bin/playerctl	playerctl 2.4.1-13.fc45
+/usr/bin/pavucontrol	pavucontrol 6.2-2.fc45
+/usr/bin/xdg-open	xdg-utils 1.2.1-6.fc45
+/usr/bin/nvidia-smi	xorg-x11-drv-nvidia-cuda 620.85.02-1.fc46
+/usr/bin/systemctl	systemd-tools 263~rc3-1.fc46
+/usr/bin/loginctl	systemd 263~rc3-1.fc46
+/usr/bin/niri	niri 26.04-5.fc46
+/usr/bin/swaybg	swaybg 1.2.2-2.fc45
+/usr/bin/qemu-system-x86_64	qemu-system-x86-core 11.2.0-0.5.rc1.fc46

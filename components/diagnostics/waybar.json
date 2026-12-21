@@ -1,0 +1,66 @@
+{
+  "name": "chaacux-diagnostics-preview",
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "height": 52,
+  "modules-left": ["custom/power-menu", "niri/workspaces"],
+  "modules-right": [
+    "custom/preview-idle", "custom/preview-audio", "custom/preview-network",
+    "custom/preview-tray", "custom/bluetooth", "custom/noise", "custom/diagnostics", "custom/tzolkin", "clock"
+  ],
+  "niri/workspaces": {
+    "format": "{index}"
+  },
+  "custom/power-menu": {
+    "format": "⏻",
+    "tooltip-format": "Power menu",
+    "exec": "exec /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/power_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/power_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false
+  },
+  "custom/preview-idle": {"format": "Idle OK", "tooltip": false},
+  "custom/preview-audio": {"format": "Vol 90% · Mic 100%", "tooltip": false},
+  "custom/preview-network": {"format": "Ethernet", "tooltip": false},
+  "custom/preview-tray": {"format": "Tray", "tooltip": false},
+  "custom/tzolkin": {
+    "exec": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/../tzolkin/waybar.py\" --limestone",
+    "interval": 30,
+    "return-type": "json",
+    "icon": true,
+    "swap-icon-label": true,
+    "icon-size": 32,
+    "icon-spacing": 3,
+    "max-length": 14
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip": false
+  },
+  "custom/bluetooth": {
+    "exec": "exec /usr/bin/env KAWIILWM_WAYBAR_LAYOUT=preview /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/bluetooth_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/bluetooth_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/noise": {
+    "exec": "exec /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/noise_panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/noise_panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  },
+  "custom/diagnostics": {
+    "exec": "exec /usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/panel.py\" --serve",
+    "on-click": "/usr/bin/python3 -B \"$CHAACUX_DIAGNOSTICS_DIR/panel.py\" --toggle",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": false
+  }
+}

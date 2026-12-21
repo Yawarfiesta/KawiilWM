@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChaacUX · {name}</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; background: #101010; color: #eee8da; font: 1rem system-ui; }}
+  main {{ max-width: 100rem; margin: auto; padding: clamp(1rem, 4vw, 4rem); }}
+  h1 {{ margin: 0 0 .5rem; font: 2.5rem Georgia, serif; }}
+  p {{ color: #cbc4b5; }}
+  #scene {{ position: relative; overflow: hidden; isolation: isolate; aspect-ratio: {width}/{height}; }}
+  #scene img {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+  .layer {{
+    transform: translateX(calc(var(--position, 0) * var(--travel))) scale({scale});
+    transition: transform 360ms ease-out;
+  }}
+  #scene:not(.layered) .layer, #scene.layered .fallback {{ visibility: hidden; }}
+  .controls {{ display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }}
+  button {{ background: #282725; color: inherit; border: 1px solid #827b70; border-radius: .3rem; padding: .55rem .8rem; font: inherit; }}
+  button[aria-pressed="true"] {{ background: #28473e; border-color: #8bc4b1; }}
+  button:focus-visible {{ outline: 2px solid #eee8da; outline-offset: 2px; }}
+  button:disabled {{ opacity: .6; }}
+  @media (prefers-reduced-motion: reduce) {{ .layer {{ transition: none; }} }}
+</style>
+<main>
+  <h1>{name}</h1>
+  <p>ChaacUX realm preview · Simulated workspace and Overview transitions</p>
+  <div id="scene" role="img" aria-label="{name} panorama">
+    <img class="fallback" src="{fallback}" alt="">
+    {layers}
+  </div>
+  <div class="controls" role="group" aria-label="Preview position">
+    <button type="button" data-position="-1" aria-pressed="false" disabled>Workspace 1</button>
+    <button type="button" data-position="0" aria-pressed="false" disabled>Overview</button>
+    <button type="button" data-position="1" aria-pressed="false" disabled>Workspace 2</button>
+    <button type="button" data-position="static" aria-pressed="true" disabled>Static composite</button>
+  </div>
+  <p id="status" role="status">Static composite</p>
+</main>
+<script>
+  const scene = document.querySelector('#scene');
+  const buttons = [...document.querySelectorAll('button[data-position]')];
+  const status = document.querySelector('#status');
+
+  function select(button) {{
+    const position = button.dataset.position;
+    scene.classList.toggle('layered', position !== 'static');
+    scene.style.setProperty('--position', position === 'static' ? '0' : position);
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    status.textContent = button.textContent;
+  }}
+
+  Promise.all([...scene.querySelectorAll('.layer')].map(image => image.decode())).then(() => {{
+    for (const button of buttons) {{
+      button.disabled = false;
+      button.addEventListener('click', () => select(button));
+    }}
+    select(buttons[1]);
+  }}).catch(() => {{
+    status.textContent = 'A layer could not load. Showing the static composite.';
+  }});
+</script>

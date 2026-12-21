@@ -1,0 +1,8 @@
+binds {
+    Mod+Alt+Left repeat=false hotkey-overlay-title="Pan realm left" {
+        spawn-sh "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/config/wallpaper/live_realms.py\" --pan left"
+    }
+    Mod+Alt+Right repeat=false hotkey-overlay-title="Pan realm right" {
+        spawn-sh "/usr/bin/python3 -B \"${CHAACUX_ROOT:-$HOME/Projects/chaacux}/config/wallpaper/live_realms.py\" --pan right"
+    }
+}

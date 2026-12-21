@@ -1,0 +1,20 @@
+// Isolated nested Niri config for previewing ChaacUX Three Realms.
+// Workspaces 1-3 map to Celestial, Terrestrial, and Xibalba; workspace 4 tests restore.
+hotkey-overlay { skip-at-startup; }
+
+workspace "Celestial"
+workspace "Terrestrial"
+workspace "Xibalba"
+workspace "Fallback"
+
+binds {
+    Alt+1 { focus-workspace 1; }
+    Alt+2 { focus-workspace 2; }
+    Alt+3 { focus-workspace 3; }
+    Alt+4 { focus-workspace 4; }
+    Alt+Up { focus-workspace-up; }
+    Alt+Down { focus-workspace-down; }
+    Alt+Left repeat=false { spawn-sh "\"$CHAACUX_PREVIEW_PYTHON\" -B \"$CHAACUX_PREVIEW_SCRIPT\" --pan left"; }
+    Alt+Right repeat=false { spawn-sh "\"$CHAACUX_PREVIEW_PYTHON\" -B \"$CHAACUX_PREVIEW_SCRIPT\" --pan right"; }
+    Alt+Shift+Q { quit skip-confirmation=true; }
+}

@@ -1,0 +1,17 @@
+/* Mirror the authoritative colors in themes/palette.toml. */
+@define-color obsidian #111619;
+@define-color slate #243238;
+@define-color jade #4FAE91;
+@define-color copper #C48B59;
+@define-color gold #D7AF59;
+@define-color dark-brass #624922;
+@define-color limestone #E5DDC9;
+
+/* Waybar compartment divider. */
+@define-color bronze #8D6948;
+
+/* Defaults for the wallpaper-driven accents on both bars. */
+@define-color island-dominant @copper;
+@define-color island-accent @gold;
+@define-color island-edge @bronze;
+@define-color island-shade @dark-brass;

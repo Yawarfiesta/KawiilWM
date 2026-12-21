@@ -1,0 +1,36 @@
+id: god-a
+names:
+  primary: "God A"
+  alternatives: ["Schellhas God A", "Kisin/Cizin (identification discussed; not treated as exact universal synonym)"]
+classification:
+  convention: "Modern scholarly classification of a Maya death deity"
+  region: "Codical Maya imagery, with related Classic representations"
+  period: "Keep Classic and Postclassic attestations distinct"
+historical:
+  attributes:
+    - feature: "Skeletal face and visible bony spine"
+      confidence: high
+      evidence: "Codical descriptions and academic discussion of God A"
+    - feature: "Dark patches or spots on body"
+      confidence: high
+      evidence: "Dresden Codex depictions, described in God A scholarship"
+    - feature: "Grinning teeth and diminished fleshy nose"
+      confidence: medium
+      evidence: "Classic descriptions of manuscript God A; details vary"
+  source_urls:
+    - https://imagetextjournal.com/god-a-stinks-synesthesia-in-the-maya-afterlife/
+    - https://www.gutenberg.org/cache/epub/18013/pg18013-images.html
+interpretation:
+  associations: ["Death", "Decay", "Embodied mortality and underworld relations"]
+  cautions: ["God A is not automatically identical with every named lord of Xibalba", "Our earlier shell-adorned elegant character is an original interpretation, not a reconstructed ancient depiction"]
+art_direction:
+  polarity: 0.8
+  palette: ["bone ivory", "charcoal", "oxidized jade", "muted terracotta", "shell gold"]
+  mood: "Elegant corruption; playful menace without turning into generic horror"
+  inventions: ["Long expressive fingers", "Theatrical ribbons", "Asymmetric shell ornamentation"]
+reduction:
+  invariants: ["Skeletal cranial silhouette", "Exposed vertebral structure", "Dark spots", "Distinct grin"]
+  removable_details: ["Number of dangling shell pendants", "Fine textile bands", "Tiny highlights"]
+  glyph_anchor: "Spotted skeletal head and stepped vertebrae; pendant optional"
+workflow:
+  approved_stage: glyph

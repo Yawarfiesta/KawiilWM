@@ -1,0 +1,169 @@
+@import url("../../config/waybar/palette.css");
+
+#chaacux-medallion { background-color: transparent; }
+#council { background: #211e1a; color: #f4e9d5; }
+#chaacux-ribbon {
+ background-color: transparent;
+ background-image:
+  linear-gradient(to right, @island-accent, @island-edge 22%, @island-edge 78%, @island-accent),
+  linear-gradient(to bottom, @island-accent, @island-edge 45%, transparent),
+  linear-gradient(to bottom, @island-accent, @island-edge 45%, transparent),
+  radial-gradient(ellipse farthest-side at left top, alpha(@island-accent, .48), alpha(@island-dominant, .27) 32%, transparent 82%),
+  radial-gradient(ellipse farthest-side at right top, alpha(@island-accent, .48), alpha(@island-dominant, .27) 32%, transparent 82%),
+  linear-gradient(to bottom, alpha(@obsidian, .98) 70%, transparent);
+ background-origin: border-box;
+ background-repeat: no-repeat;
+ background-size: 100% 1px, 1px 100%, 1px 100%, 42% 100%, 42% 100%, 100% 100%;
+ background-position: top, left top, right top, left top, right top, top;
+ border: 1px solid transparent;
+ padding: 2px 8px;
+ color: @limestone;
+}
+#chaacux-ribbon button, #chaacux-medallion button {
+ background: #28221b; color: #e9d3b0; border: 1px solid #987348; padding: 2px 8px; min-height: 22px;
+}
+#chaacux-ribbon button { background: @obsidian; color: @limestone; border-color: @island-edge; }
+#chaacux-medallion #avatar { border: 0; border-radius: 50%; padding: 0; background: transparent; box-shadow: none; }
+#chaacux-medallion #satellite { border-radius: 50%; padding: 0; font-weight: bold; }
+#chaacux-medallion #caption { color: #f3dfbf; background: #201c18; font-size: 10px; }
+#chaacux-ribbon button:hover, #chaacux-medallion button:hover { color: #acf2d8; }
+
+/* Popol Nah (The Council) UI */
+#council button {
+ background: #2b241d; color: #f0dec0; border: 1px solid #8a6845; border-radius: 4px; padding: 4px 10px;
+}
+#council button:hover { border-color: #c9a16d; color: #acf2d8; }
+#council button:disabled { opacity: 0.45; }
+#council .council-primary {
+ background: #3b2d1d; border-color: #c9a16d; color: #fff4df; font-weight: bold;
+}
+#council .council-danger {
+ background: #3a1f1c; border-color: #b85c4f; color: #ffd9d2;
+}
+#council .council-card {
+ background: #29241e; border: 1px solid #594632; border-radius: 6px; padding: 10px;
+}
+#council .council-banner-warn {
+ background: #3a2d1a; border: 1px solid #c28e3c; border-radius: 6px; padding: 8px 10px; color: #ffe4b5;
+}
+#council .council-banner-err {
+ background: #3d211d; border: 1px solid #c45b4d; border-radius: 6px; padding: 8px 10px; color: #ffd6cf;
+}
+#council .council-banner-ok {
+ background: #1d332a; border: 1px solid #4fae91; border-radius: 6px; padding: 8px 10px; color: #ccf7e6;
+}
+#council .council-badge {
+ background: #342c24; border: 1px solid #755b3f; border-radius: 10px; padding: 1px 7px; font-size: 11px; color: #e5cfa9;
+}
+#council .council-badge-ok {
+ background: #1d332a; border: 1px solid #4fae91; border-radius: 10px; padding: 1px 7px; font-size: 11px; color: #ccf7e6;
+}
+#council .council-badge-err {
+ background: #44221d; border: 1px solid #c45b4d; border-radius: 10px; padding: 1px 7px; font-size: 11px; color: #ffd6cf;
+}
+#council .council-badge-warn {
+ background: #453118; border: 1px solid #d19a42; border-radius: 10px; padding: 1px 7px; font-size: 11px; color: #ffd996;
+}
+#council .council-badge-blind {
+ background: #1f332c; border: 1px solid #5ca88d; border-radius: 10px; padding: 1px 8px; font-size: 11px; color: #b9f5df;
+}
+#council .council-badge-muted {
+ background: #2a2621; border: 1px solid #52483e; border-radius: 10px; padding: 1px 7px; font-size: 11px; color: #a89b89;
+}
+#council .council-muted { color: #b5a690; font-size: 12px; }
+#council .council-heading { font-weight: bold; font-size: 14px; color: #f9ebd0; }
+#council textview, #council textview text {
+ background: #191613; color: #f4e9d5;
+}
+
+/* Popol Nah · Council of the Dead (theme = "dead")
+ * Obsidian is the ground: black volcanic glass, near-black with a cool smoky
+ * sheen, a faint top-edge highlight and sharp edges like fractured glass.
+ * Jade (life, rebirth, the blind lock) and cinnabar (the tomb, errors) are
+ * the only accents. Cinnabar #9E3B2E is never used as text: it is 2.8:1 on
+ * obsidian. Warning text uses the lighter #e8a597 (8.5:1). Palette:
+ * themes/palette.toml, plus cinnabar. Contrast checked against WCAG AA. */
+#council.theme-dead {
+ background-color: #0d1012;
+ background-image: linear-gradient(165deg, #182024 0%, #0d1012 38%, #080a0b 70%, #111619 100%);
+ color: #E5DDC9;
+}
+#council.theme-dead .council-heading { color: #E5DDC9; letter-spacing: 0.5px; }
+#council.theme-dead .council-muted { color: #9aa5a1; }
+#council.theme-dead .council-title { color: #4FAE91; font-size: 15px; }
+
+#council.theme-dead button {
+ background-image: linear-gradient(to bottom, #1d272b, #111619);
+ color: #d9d2c0; border: 1px solid #2c383d; border-radius: 2px;
+ box-shadow: inset 0 1px rgba(229, 221, 201, 0.08), 0 1px 2px rgba(0, 0, 0, 0.7);
+ transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+#council.theme-dead button:hover {
+ border-color: #4FAE91; color: #e6f7f0;
+ box-shadow: inset 0 1px rgba(229, 221, 201, 0.12), 0 0 6px rgba(79, 174, 145, 0.35);
+}
+#council.theme-dead button:focus { border-color: #4FAE91; }
+#council.theme-dead .council-primary {
+ background-image: linear-gradient(to bottom, #245a4a, #1c4a3d 55%, #143a30);
+ border-color: #4FAE91; color: #e6f7f0;
+}
+#council.theme-dead .council-danger {
+ background-image: linear-gradient(to bottom, #4a1812, #3b1410);
+ border-color: #9E3B2E; color: #f6d3cb;
+}
+#council.theme-dead .council-danger:hover { box-shadow: 0 0 6px rgba(158, 59, 46, 0.5); }
+
+#council.theme-dead .council-card {
+ background-image: linear-gradient(to bottom, #1a2125, #121719 30%, #0e1214);
+ border: 1px solid #263034; border-radius: 3px;
+ box-shadow: inset 0 1px rgba(229, 221, 201, 0.07), 0 3px 8px rgba(0, 0, 0, 0.65);
+}
+
+#council.theme-dead .council-banner-ok {
+ background: #10241e; border: 1px solid #4FAE91; border-radius: 3px; color: #9fe3cb;
+}
+#council.theme-dead .council-banner-warn {
+ background: #151b1e; border: 1px solid #9E3B2E; border-radius: 3px; color: #e8a597;
+}
+#council.theme-dead .council-banner-err {
+ background: #4a1812; border: 1px solid #9E3B2E; border-radius: 3px; color: #f6d3cb;
+}
+
+#council.theme-dead .council-badge {
+ background: #151b1e; border: 1px solid #33413f; border-radius: 2px; color: #d9d2c0;
+}
+#council.theme-dead .council-badge-ok,
+#council.theme-dead .council-badge-blind {
+ background: #10241e; border: 1px solid #4FAE91; border-radius: 2px; color: #9fe3cb;
+}
+#council.theme-dead .council-badge-warn {
+ background: #151b1e; border: 1px solid #9E3B2E; border-radius: 2px; color: #e8a597;
+}
+#council.theme-dead .council-badge-err {
+ background: #4a1812; border: 1px solid #9E3B2E; border-radius: 2px; color: #f6d3cb;
+}
+#council.theme-dead .council-badge-muted {
+ background: #101416; border: 1px solid #263034; border-radius: 2px; color: #9aa5a1;
+}
+
+#council.theme-dead textview,
+#council.theme-dead textview text { background: #080a0b; color: #E5DDC9; }
+#council.theme-dead entry {
+ background: #080a0b; color: #E5DDC9; border: 1px solid #263034; border-radius: 2px;
+ box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+#council.theme-dead entry:focus { border-color: #4FAE91; }
+#council.theme-dead selection,
+#council.theme-dead *:selected { background-color: #1c4a3d; color: #e6f7f0; }
+#council.theme-dead scrollbar slider { background-color: #2c383d; min-width: 6px; border-radius: 3px; }
+#council.theme-dead scrollbar slider:hover { background-color: #4FAE91; }
+#council.theme-dead button:disabled {
+ background-image: linear-gradient(to bottom, #111619, #0d1012);
+ color: #5d6866; border-color: #1d2528; box-shadow: none;
+}
+#council.theme-dead check,
+#council.theme-dead radio {
+ background-image: none; background-color: #080a0b; border: 1px solid #2c383d; color: #e6f7f0;
+}
+#council.theme-dead check:checked,
+#council.theme-dead radio:checked { background-color: #1c4a3d; border-color: #4FAE91; }

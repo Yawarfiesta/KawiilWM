@@ -1,0 +1,10 @@
+# Reduced-motion Parra 0.2.1 configuration for ChaacUX Three Realms.
+# Disables compositor-driven parallax scrolling and zoom crop while keeping
+# Parra's default non-empty workspace blur and Overview clear behavior.
+
+[compositor]
+vertical = "none"
+horizontal = "none"
+
+[zoom]
+crop-ratio = 1.0

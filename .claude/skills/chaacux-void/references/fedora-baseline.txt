@@ -1,0 +1,59 @@
+
+== System ==
+  INFO     distro: Fedora Linux 46 (Workstation Edition Prerelease)
+  WARN     not Void (fedora); results describe this host, not the Void target
+  INFO     kernel: 7.4.0-0.rc4.261125g4dce97c6c265.35.fc46.x86_64
+  INFO     libc: glibc 2.44.9000
+  INFO     init: systemd
+
+== runit services (enabled = linked in /var/service) ==
+  INFO     /var/service absent (not a runit system)
+
+== Session ==
+  OK       XDG_SESSION_TYPE=wayland
+  OK       XDG_CURRENT_DESKTOP=niri
+  OK       XDG_RUNTIME_DIR=/run/user/1000
+  OK       WAYLAND_DISPLAY=wayland-1
+  OK       NIRI_SOCKET=/run/user/1000/niri.wayland-1.4985.sock
+  OK       DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+
+== Binaries ==
+  OK       niri (/usr/bin/niri)
+  OK       waybar (/usr/bin/waybar)
+  OK       swaybg (/usr/bin/swaybg)
+  OK       swaylock (/usr/bin/swaylock)
+  OK       fuzzel (/usr/bin/fuzzel)
+  OK       mako (/usr/bin/mako)
+  OK       ghostty (/usr/bin/ghostty)
+  OK       xwayland-satellite (/usr/bin/xwayland-satellite)
+  OK       python3 (/usr/bin/python3)
+  OK       dbus-run-session (/usr/bin/dbus-run-session)
+  OK       loginctl (/usr/bin/loginctl)
+  OK       systemctl (/usr/bin/systemctl)
+  OK       pipewire (/usr/bin/pipewire)
+  OK       wireplumber (/usr/bin/wireplumber)
+  OK       bluetoothctl (/usr/bin/bluetoothctl)
+  OK       nvidia-smi (/usr/bin/nvidia-smi)
+  OK       parra (/home/zzz/.local/bin/parra)
+
+== Python GTK introspection (Tzolk'in, Diagnostics) ==
+  OK       Gtk 3.0
+  OK       Gdk 3.0
+  OK       GtkLayerShell 0.1
+  OK       GdkPixbuf 2.0
+  OK       Rsvg 2.0
+
+== NVIDIA ==
+  OK       nvidia module loaded (620.73.04)
+  OK       nvidia_drm modeset=Y
+  OK       nvidia-smi query works (Diagnostics GPU graph)
+
+== Niri config ==
+  OK       valid: /home/zzz/.config/niri/config.kdl
+  OK       valid: /home/zzz/Projects/chaacux/niri-config.candidate.kdl
+
+== Repo distro assumptions (/home/zzz/Projects/chaacux) ==
+  INFO     power_actions.py uses /usr/bin/systemctl (present here)
+  OK       waybar config's /usr/bin/python3 exists
+
+Preflight done (read-only). Record Void-relevant results in references/findings.md.

@@ -1,0 +1,462 @@
+[
+  {
+    "index": 1,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D01-Imix.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/MAYA-g-log-cal-D01-Imix.svg",
+    "sha256": "b1d9e2f7bb082966f564726bc23e641d52314e8f529ecf2d9f5d85e1ad1e8fb8",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D01-Imix.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Imix’",
+    "svg": "originals/MAYA-g-log-cal-D01-Imix.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D01.png",
+      "24": "png/24/D01.png"
+    }
+  },
+  {
+    "index": 2,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D02-Ik.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/MAYA-g-log-cal-D02-Ik.svg",
+    "sha256": "9397e8026514fb3118be5419868aabbd1a9cfea2dd0d3a198a8853f449d3b087",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D02-Ik.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Ik’",
+    "svg": "originals/MAYA-g-log-cal-D02-Ik.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D02.png",
+      "24": "png/24/D02.png"
+    }
+  },
+  {
+    "index": 3,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D03-Akbal.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/MAYA-g-log-cal-D03-Akbal.svg",
+    "sha256": "707ded37c79bfb432aeafadd185d856f133829f9975f602df8e2106680a59e7d",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D03-Akbal.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Ak’b’al",
+    "svg": "originals/MAYA-g-log-cal-D03-Akbal.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D03.png",
+      "24": "png/24/D03.png"
+    }
+  },
+  {
+    "index": 4,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D04-Kan.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/MAYA-g-log-cal-D04-Kan.svg",
+    "sha256": "b42e1573f046de5046ce6cd61b13b0004b8be9e57a72fe889e36795f11593876",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D04-Kan.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "K’an",
+    "svg": "originals/MAYA-g-log-cal-D04-Kan.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D04.png",
+      "24": "png/24/D04.png"
+    }
+  },
+  {
+    "index": 5,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D05-Chikchan.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/MAYA-g-log-cal-D05-Chikchan.svg",
+    "sha256": "ec1368917f447aae7a2dc102a63327a52ea9bfdbc114f691ca1f109f7bfd0aa9",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D05-Chikchan.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Chikchan",
+    "svg": "originals/MAYA-g-log-cal-D05-Chikchan.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D05.png",
+      "24": "png/24/D05.png"
+    }
+  },
+  {
+    "index": 6,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D06-Kimi.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/MAYA-g-log-cal-D06-Kimi.svg",
+    "sha256": "d725099dc81fc4aa0d5788bf30bd6ea4c7913c86519982afee327eaf714368c0",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D06-Kimi.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Kimi",
+    "svg": "originals/MAYA-g-log-cal-D06-Kimi.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D06.png",
+      "24": "png/24/D06.png"
+    }
+  },
+  {
+    "index": 7,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D07-Manik.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/MAYA-g-log-cal-D07-Manik.svg",
+    "sha256": "b37869c1bd53abbb758f2cca70cc7796a96ec2ddfeff822cdc40c88040ef05fd",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D07-Manik.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Manik’",
+    "svg": "originals/MAYA-g-log-cal-D07-Manik.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D07.png",
+      "24": "png/24/D07.png"
+    }
+  },
+  {
+    "index": 8,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D08-Lamat.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/MAYA-g-log-cal-D08-Lamat.svg",
+    "sha256": "ec2565eba3d5b2ce9d396ee5e8185bca215c85c53b4887e5e24fb60c80d6c6b7",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D08-Lamat.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Lamat",
+    "svg": "originals/MAYA-g-log-cal-D08-Lamat.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D08.png",
+      "24": "png/24/D08.png"
+    }
+  },
+  {
+    "index": 9,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D09-Muluk.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/MAYA-g-log-cal-D09-Muluk.svg",
+    "sha256": "5ab721a40033bc3d1845475c3a11b2b49f4216f2bcf28ca07e9117536050f776",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D09-Muluk.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Muluk",
+    "svg": "originals/MAYA-g-log-cal-D09-Muluk.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D09.png",
+      "24": "png/24/D09.png"
+    }
+  },
+  {
+    "index": 10,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D10-Ok_b.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/MAYA-g-log-cal-D10-Ok_b.svg",
+    "sha256": "e3a503d0d7c46182284de6a050cb15319cf45ee1db621ecfccd11715c74a391f",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D10-Ok.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Ok",
+    "svg": "originals/MAYA-g-log-cal-D10-Ok b.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D10.png",
+      "24": "png/24/D10.png"
+    }
+  },
+  {
+    "index": 11,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D11-Chuwen.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/MAYA-g-log-cal-D11-Chuwen.svg",
+    "sha256": "03be0da54e9d1a9fb23fcc499f10b6fc175b3840342e38cf083a25c519cbcbd3",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D11-Chuwen.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Chuwen",
+    "svg": "originals/MAYA-g-log-cal-D11-Chuwen.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D11.png",
+      "24": "png/24/D11.png"
+    }
+  },
+  {
+    "index": 12,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D12-Eb.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/MAYA-g-log-cal-D12-Eb.svg",
+    "sha256": "f79ba10195a986624d427693434ba85621e78e9fc12fe10e9f30e22276f6d6de",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D12-Eb.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Eb’",
+    "svg": "originals/MAYA-g-log-cal-D12-Eb.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D12.png",
+      "24": "png/24/D12.png"
+    }
+  },
+  {
+    "index": 13,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D13-Ben.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/MAYA-g-log-cal-D13-Ben.svg",
+    "sha256": "c131cb882d006cb60da2f5c74c89628ba371fc6beeef96e628b0e413d00c7627",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D13-Ben.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "B’en",
+    "svg": "originals/MAYA-g-log-cal-D13-Ben.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D13.png",
+      "24": "png/24/D13.png"
+    }
+  },
+  {
+    "index": 14,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D14-Ix.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/MAYA-g-log-cal-D14-Ix.svg",
+    "sha256": "d0d0d4f8132a94749227c9b0f62a8e3d0e335566738d7362e9fe6170f1808157",
+    "svg_source_field": "Own work",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D14-Ix.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Ix",
+    "svg": "originals/MAYA-g-log-cal-D14-Ix.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D14.png",
+      "24": "png/24/D14.png"
+    }
+  },
+  {
+    "index": 15,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D15-Men.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/MAYA-g-log-cal-D15-Men.svg",
+    "sha256": "bff59ffeeffac36c2c932fac273e962bded4f2de0b32eac5a015b7d7bb861116",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D15-Men.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Men",
+    "svg": "originals/MAYA-g-log-cal-D15-Men.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D15.png",
+      "24": "png/24/D15.png"
+    }
+  },
+  {
+    "index": 16,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D16-Kib.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/MAYA-g-log-cal-D16-Kib.svg",
+    "sha256": "54ad8fc8408abecafacd73c3ba402f8c14c880ba4d107a5102a07913e0eb8c28",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D16-Kib.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "K’ib’",
+    "svg": "originals/MAYA-g-log-cal-D16-Kib.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D16.png",
+      "24": "png/24/D16.png"
+    }
+  },
+  {
+    "index": 17,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D17-Kaban.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/MAYA-g-log-cal-D17-Kaban.svg",
+    "sha256": "16cec38ceab5b2607613a027ff74c880912f6b8dd181c2d1a8accd55ffe4348d",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D17-Kaban.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Kab’an",
+    "svg": "originals/MAYA-g-log-cal-D17-Kaban.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D17.png",
+      "24": "png/24/D17.png"
+    }
+  },
+  {
+    "index": 18,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D18-Etznab.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/MAYA-g-log-cal-D18-Etznab.svg",
+    "sha256": "7d00859e36a6ce9b7e501fe71236d04b192bb34a4f6019edf5b5de6c38b180a7",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D18-Etznab.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Etz’nab’",
+    "svg": "originals/MAYA-g-log-cal-D18-Etznab.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D18.png",
+      "24": "png/24/D18.png"
+    }
+  },
+  {
+    "index": 19,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D19-Kawak.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/MAYA-g-log-cal-D19-Kawak.svg",
+    "sha256": "6160995cf515855a0b933d330514fc9880a4d70ac81cd9f3cd004246293a01bb",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D19-Kawak.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Kawak",
+    "svg": "originals/MAYA-g-log-cal-D19-Kawak.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D19.png",
+      "24": "png/24/D19.png"
+    }
+  },
+  {
+    "index": 20,
+    "commons_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D20-Ajaw.svg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/MAYA-g-log-cal-D20-Ajaw.svg",
+    "sha256": "30663f26ef352b60a7a7b6ac013f396759f78a3769842a59fd41699262dffcf7",
+    "svg_source_field": "SVG image created using ImageMagick and Potrace based on the PNG version by User:CJLL Wright .",
+    "predecessor_page": "https://commons.wikimedia.org/wiki/File:MAYA-g-log-cal-D20-Ajaw.png",
+    "predecessor_licenses": [
+      "GFDL",
+      "CC BY-SA 3.0",
+      "CC BY 2.5"
+    ],
+    "day_name": "Ajaw",
+    "svg": "originals/MAYA-g-log-cal-D20-Ajaw.svg",
+    "svg_creator": "Bluebalam",
+    "raster_predecessor_creator_credited_by_svg_page": "CJLL Wright",
+    "svg_license": "CC BY-SA 4.0",
+    "svg_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "previews": {
+      "64": "png/64/D20.png",
+      "24": "png/24/D20.png"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+// ChaacUX session services: notifications and the polkit password prompt.
+// These replace the services DankMaterialShell used to provide.
+// Included from ~/.config/niri/config.kdl.
+
+spawn-at-startup "/usr/bin/mako" "-c" "/home/zzz/Projects/KawiilWM/config/mako/config"
+spawn-at-startup "/usr/libexec/kf6/polkit-kde-authentication-agent-1"

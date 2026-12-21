@@ -1,0 +1,29 @@
+# ChaacUX Pantheon Protocol v0.1 — specification/example shape
+id: deity-id
+names:
+  primary: ""
+  alternatives: []
+classification:
+  convention: ""          # e.g. Schellhas God A, not automatically an ancient self-name
+  region: ""
+  period: ""
+historical:
+  attributes:              # evidence must be attribute-specific
+    - feature: ""
+      confidence: high      # high | medium | tentative
+      evidence: ""
+  source_urls: []
+interpretation:
+  associations: []
+  cautions: []
+art_direction:
+  polarity: 0.5             # 0 lucid/spacious, 1 dense/baroque; not historical
+  palette: []
+  mood: ""
+  inventions: []
+reduction:
+  invariants: []
+  removable_details: []
+  glyph_anchor: ""
+workflow:
+  approved_stage: research  # research | master | reduced | icon | glyph
