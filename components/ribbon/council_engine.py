@@ -5,6 +5,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
+import functools
 import hashlib
 import importlib.util
 import json
@@ -2046,6 +2047,7 @@ def _atomic_write_text(target: Path, content: str) -> None:
                 pass
 
 
+@functools.lru_cache(maxsize=1)
 def load_tzolkin():
     """Load the calendar from components/tzolkin without touching sys.path."""
     path = Path(__file__).resolve().parent.parent / "tzolkin" / "tzolkin.py"
