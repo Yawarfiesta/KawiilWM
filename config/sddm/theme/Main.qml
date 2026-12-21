@@ -157,6 +157,29 @@ Item {
         }
     }
 
+    // Low, large glooming Moon with a gentle hover, partially eclipsed (~1/3)
+    // by a dark silhouetted stepped Mayan pyramid behind the rising smoke.
+    LunarHorizon {
+        id: lunarHorizon
+        anchors.fill: parent
+        animated: root.animated
+        unit: root.unit
+        compact: root.compact
+        canvasColor: root.canvas
+        accent: root.accent
+    }
+
+    // Low-rising ambient smoke with neonized Maya-blue and ember highlights
+    // emerging from the lower edge, kept behind the sign-in form and footer.
+    RisingSmoke {
+        id: risingSmoke
+        anchors.fill: parent
+        animated: root.animated
+        unit: root.unit
+        mayaBlue: root.accent
+        copper: root.copper
+    }
+
     Flickable {
         id: body
         objectName: "body"
@@ -176,11 +199,11 @@ Item {
             id: authColumn
             objectName: "authColumn"
             x: root.compact ? Math.round((body.width - width) / 2) : root.margin
-            y: Math.max(root.px(root.compact ? 16 : 24), Math.round((body.height - height) / 2))
+            y: Math.max(root.px(root.compact ? 14 : 16), Math.round((body.height - height) / 2))
             width: root.compact
                    ? Math.min(body.width - 2 * root.margin, root.px(360))
                    : Math.min(root.px(304), Math.round(body.width * 0.42))
-            spacing: root.px(root.compact ? 12 : 16)
+            spacing: root.px(root.compact ? 10 : 12)
 
             Column {
                 id: identity
@@ -223,7 +246,7 @@ Item {
                 id: panel
                 objectName: "panel"
                 width: parent.width
-                height: form.height + 2 * root.px(18)
+                height: form.height + 2 * root.px(15)
                 radius: root.px(6)
                 color: root.surface
                 border.color: root.borderSubtle
@@ -250,15 +273,32 @@ Item {
                     anchors.top: parent.top
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    anchors.margins: root.px(18)
-                    spacing: root.px(7)
+                    anchors.margins: root.px(15)
+                    spacing: root.px(6)
 
-                    Text {
+                    Item {
                         width: parent.width
-                        text: qsTr("Sign in")
-                        color: root.limestone
-                        font.family: "Noto Serif"
-                        font.pixelSize: root.px(23)
+                        height: Math.max(signInTitle.implicitHeight, userAvatar.height)
+
+                        Text {
+                            id: signInTitle
+                            anchors.left: parent.left
+                            anchors.right: userAvatar.left
+                            anchors.rightMargin: root.px(10)
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: qsTr("Sign in")
+                            color: root.limestone
+                            font.family: "Noto Serif"
+                            font.pixelSize: root.px(23)
+                            elide: Text.ElideRight
+                        }
+
+                        AvatarMedallion {
+                            id: userAvatar
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            unit: root.unit
+                        }
                     }
                     Text {
                         text: qsTr("Account")

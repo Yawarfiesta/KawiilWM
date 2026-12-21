@@ -1,11 +1,16 @@
 # KawiilWM SDDM greeter
 
-A Qt 6 SDDM candidate built around the KawiilWM obsidian palette and a looping
-16:9 Maya-inspired voxel sculpture animation. The clock and opaque sign-in form
-occupy a left-aligned column in the dark obsidian negative space, leaving the
-animated figure on the right half unobstructed. On narrow windows the column
-centers over a protective scrim, and on short windows focus scrolls the form
-into view while the motion toggle and Power button stay fixed in the footer.
+A Qt 6 SDDM candidate built around the KawiilWM obsidian palette, a looping
+16:9 Maya-inspired voxel sculpture animation, a distant low hovering glooming
+Moon partially eclipsed by a far silhouetted stepped Mayan pyramid flanked by
+layered jungle trees, palms, and bushes, and a lightweight low-rising smoke
+veil with neonized Maya-blue and ember-copper highlights along the floor edge.
+The clock and opaque sign-in form (with the KawiilWM Mayan avatar medallion in
+its header) occupy a left-aligned column in the dark obsidian negative space,
+leaving the animated figure on the right half unobstructed. On narrow windows
+the column centers over a protective scrim, and on short windows focus scrolls
+the form into view while the motion toggle and Power button stay fixed in the
+footer.
 
 The staged video is generated modern Maya-inspired concept art kept outside Git
 (like the earlier Three Realms panoramas).
@@ -94,3 +99,7 @@ motion toggling and form persistence, compact scrolling, simulated sign-in,
 power confirmation and cancellation, and `theme.conf.user` `Animated`
 overrides. Pass `--synthetic` when running on a host without the local video.
 The screenshot directory is ignored by Git.
+
+On 21 December 2026, the offscreen preview passed at all four sizes using
+the local concept video. The motion toggle paused the horizon and smoke
+with the video, and the staged avatar appeared in the sign-in form.

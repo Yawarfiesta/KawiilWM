@@ -150,9 +150,15 @@ def test_interactions(view, theme, screenshots):
 
     panel = find(view, "panel")
     auth_column = find(view, "authColumn")
+    avatar = find(view, "avatarMedallion")
+    avatar_image = find(view, "avatarImage")
+    jungle = find(view, "jungleCanopy")
     assert panel.property("color") == QColor("#111619")
     assert panel.property("color").alpha() == 255
     assert auth_column.x() + auth_column.width() < root.width() * 0.48
+    assert avatar.property("visible") is True
+    assert avatar_image.property("visible") is True
+    assert jungle.property("visible") is True
 
     screen = backdrop_matches(view, theme)
     if screenshots:
@@ -192,11 +198,27 @@ def test_interactions(view, theme, screenshots):
     assert session.property("currentIndex") == 1, session.property("currentIndex")
 
     # Toggle motion off and back on while preserving form state.
+    smoke = find(view, "risingSmoke")
+    horizon = find(view, "lunarHorizon")
+    assert smoke.property("motionActive") is True
+    assert horizon.property("motionActive") is True
+    assert wait_until(lambda: smoke.property("elapsed") > 0.0 and horizon.property("elapsed") > 0.0), (
+        smoke.property("elapsed"),
+        horizon.property("elapsed"),
+    )
+
     key(view, K.Key_Tab)
     focused(view, "motionToggle")
     key(view, K.Key_Space)
     assert root.property("animated") is False
     assert wait_until(lambda: root.property("videoPlaying") is False)
+    assert smoke.property("motionActive") is False
+    assert horizon.property("motionActive") is False
+    frozen_elapsed = smoke.property("elapsed")
+    frozen_hover = horizon.property("elapsed")
+    QTest.qWait(120)
+    assert smoke.property("elapsed") == frozen_elapsed
+    assert horizon.property("elapsed") == frozen_hover
     if screenshots:
         assert view.grabWindow().save(str(screenshots / "paused-1024x576.png"))
     assert (account.property("text"), password.property("text"), session.property("currentText")) == (
@@ -207,6 +229,11 @@ def test_interactions(view, theme, screenshots):
     mouse(view, "motionToggle")
     assert root.property("animated") is True
     assert wait_until(lambda: root.property("videoPlaying") is True)
+    assert smoke.property("motionActive") is True
+    assert horizon.property("motionActive") is True
+    assert wait_until(
+        lambda: smoke.property("elapsed") > frozen_elapsed and horizon.property("elapsed") > frozen_hover
+    )
 
     mouse(view, "submit")
     QTest.qWait(300)
