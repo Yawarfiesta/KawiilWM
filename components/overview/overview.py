@@ -251,10 +251,10 @@ def run_interactive(args: argparse.Namespace) -> int:
         drawing.queue_draw()
         ensure_tick()
 
-    def close_overview(*, immediate: bool = False) -> None:
+    def close_overview() -> None:
         if not state["open"] and not window.get_visible():
             return
-        if immediate or not animate:
+        if not animate:
             transformer.set_reveal(0.0, now_us())
             finish_close()
             return

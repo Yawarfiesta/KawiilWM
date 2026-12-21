@@ -128,20 +128,11 @@ class WorkspaceCard:
     is_subworkspace: bool = False
     private: bool = False
     scene_dir: Path | None = None
-    monitor: str = ""
     active: bool = False
-    occupied: bool = False
     clients: list[ClientTile] = field(default_factory=list)
-    special_name: str | None = None
-
-    @property
-    def target_spec(self) -> str:
-        return self.special_name if self.special_name else str(self.id)
 
     @property
     def display_number(self) -> str:
-        if self.special_name:
-            return "SP"
         return f"{self.id:02d}"
 
     def matches_filter(self, query: str) -> bool:
@@ -171,9 +162,7 @@ class OverviewSnapshot:
 
     profile: str
     active_workspace_id: int
-    focused_monitor: str
     cards: list[WorkspaceCard]
-    categories: tuple[CategorySpec, ...]
 
 
 def _friendly_class(app_class: str) -> str:
@@ -297,6 +286,20 @@ def _normalize_client(
     )
 
 
+def _dynamic_card(ws_id: int, name: str) -> WorkspaceCard:
+    """Card for a live workspace that has no entry in the profile's base catalog."""
+    fallback_wall = OBSIDIAN_WALL if OBSIDIAN_WALL.is_file() else None
+    return WorkspaceCard(
+        id=ws_id,
+        name=name,
+        shortcut=str(ws_id) if ws_id <= 9 else "",
+        wallpaper=fallback_wall,
+        category="dynamic",
+        group="Dynamic",
+        scene_dir=_adjacent_scene_dir(fallback_wall),
+    )
+
+
 def build_snapshot(
     profile: str,
     *,
@@ -310,29 +313,31 @@ def build_snapshot(
     cards = base_cards(profile)
     by_id: dict[int, WorkspaceCard] = {card.id: card for card in cards}
 
-    monitors_by_name: dict[str, dict] = {}
-    monitors_by_id: dict[str, dict] = {}
-    focused_monitor_name = ""
+    def card_for(ws_id: int, ws_name: object) -> WorkspaceCard:
+        card = by_id.get(ws_id)
+        if card is None:
+            card = _dynamic_card(ws_id, str(ws_name or f"Workspace {ws_id}"))
+            by_id[ws_id] = card
+            cards.append(card)
+        return card
+
+    # Hyprland reports client geometry per monitor, keyed by either id or name.
+    combined_monitors: dict[str, dict] = {}
     fallback_monitor = {"x": 0, "y": 0, "width": 1920, "height": 1080, "scale": 1.0, "transform": 0}
     for mon in monitors:
-        name = str(mon.get("name", ""))
-        if name:
-            monitors_by_name[name] = mon
         if "id" in mon:
-            monitors_by_id[str(mon["id"])] = mon
-        if mon.get("focused"):
-            focused_monitor_name = name
-            fallback_monitor = mon
-    if not focused_monitor_name and monitors:
+            combined_monitors[str(mon["id"])] = mon
+        if mon.get("name"):
+            combined_monitors[str(mon["name"])] = mon
+    focused_monitor = next((mon for mon in monitors if mon.get("focused")), None)
+    if focused_monitor is not None:
+        fallback_monitor = focused_monitor
+    elif monitors:
         fallback_monitor = monitors[0]
-        focused_monitor_name = str(fallback_monitor.get("name", ""))
 
     active_ws_id = int((active_workspace or {}).get("id", 0))
-    if not active_ws_id:
-        for mon in monitors:
-            if mon.get("focused"):
-                active_ws_id = int((mon.get("activeWorkspace") or {}).get("id", 1))
-                break
+    if not active_ws_id and focused_monitor is not None:
+        active_ws_id = int((focused_monitor.get("activeWorkspace") or {}).get("id", 1))
     if not active_ws_id:
         active_ws_id = 1
 
@@ -340,30 +345,9 @@ def build_snapshot(
 
     for ws in workspaces:
         ws_id = int(ws.get("id", 0))
-        if ws_id <= 0:
-            continue
-        card = by_id.get(ws_id)
-        if card is None:
-            ws_name = str(ws.get("name") or f"Workspace {ws_id}")
-            fallback_wall = OBSIDIAN_WALL if OBSIDIAN_WALL.is_file() else None
-            card = WorkspaceCard(
-                id=ws_id,
-                name=ws_name,
-                shortcut=str(ws_id) if ws_id <= 9 else "",
-                wallpaper=fallback_wall,
-                category="dynamic",
-                group="Dynamic",
-                is_subworkspace=False,
-                private=False,
-                scene_dir=_adjacent_scene_dir(fallback_wall),
-            )
-            by_id[ws_id] = card
-            cards.append(card)
-        card.monitor = str(ws.get("monitor", card.monitor))
-        if int(ws.get("windows", 0)) > 0:
-            card.occupied = True
+        if ws_id > 0:
+            card_for(ws_id, ws.get("name"))
 
-    combined_monitors = {**monitors_by_id, **monitors_by_name}
     for raw in clients:
         if not raw.get("mapped", True):
             continue
@@ -371,20 +355,7 @@ def build_snapshot(
         ws_id = int(ws_info.get("id", 0))
         if ws_id <= 0:
             continue
-        card = by_id.get(ws_id)
-        if card is None:
-            ws_name = str(ws_info.get("name") or f"Workspace {ws_id}")
-            fallback_wall = OBSIDIAN_WALL if OBSIDIAN_WALL.is_file() else None
-            card = WorkspaceCard(
-                id=ws_id,
-                name=ws_name,
-                shortcut=str(ws_id) if ws_id <= 9 else "",
-                wallpaper=fallback_wall,
-                category="dynamic",
-                group="Dynamic",
-            )
-            by_id[ws_id] = card
-            cards.append(card)
+        card = card_for(ws_id, ws_info.get("name"))
         tile = _normalize_client(
             raw,
             combined_monitors,
@@ -393,7 +364,6 @@ def build_snapshot(
             private_workspace=card.private,
         )
         card.clients.append(tile)
-        card.occupied = True
 
     # Preserve canonical category-lane order (root then sub-workspaces).
     ordered = flatten_lanes(build_lanes(cards, profile))
@@ -401,13 +371,7 @@ def build_snapshot(
         card.active = card.id == active_ws_id
         card.clients.sort(key=lambda item: (item.floating, item.nx, item.ny))
 
-    return OverviewSnapshot(
-        profile=profile,
-        active_workspace_id=active_ws_id,
-        focused_monitor=focused_monitor_name,
-        cards=ordered,
-        categories=category_specs(profile),
-    )
+    return OverviewSnapshot(profile=profile, active_workspace_id=active_ws_id, cards=ordered)
 
 
 def _hyprctl_json(subcommand: str, timeout: float = 1.5) -> object:
